@@ -11,12 +11,21 @@ function stripeEnabled() {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
 }
 
+function useStripeFor(pkg: any) {
+  return pkg.billingType === "one_time" && stripeEnabled();
+}
+
 function buildWhatsAppMessage(order: any, pkg: any) {
+  const amountLine = pkg.billingType === "performance" && pkg.priceCents > 0
+    ? `Rate: ${formatMoney(pkg.priceCents, order.currency)} per unique verified review (negotiable)`
+    : pkg.billingType === "custom_quote" || pkg.priceCents === 0
+      ? "Pricing: custom quote — negotiable"
+      : `Amount: ${formatMoney(order.amountCents, order.currency)}`;
   const lines = [
     `New BulkReviewer order`,
     `Order: ${order.publicRef}`,
     `Package: ${pkg.name}`,
-    `Amount: ${formatMoney(order.amountCents, order.currency)}`,
+    amountLine,
     `Name: ${order.customerName}`,
     `Email: ${order.customerEmail}`,
     order.customerPhone ? `Phone: ${order.customerPhone}` : null,
@@ -54,11 +63,11 @@ export async function POST(request: Request) {
     currency: pkg.currency,
     status: "pending_payment",
     paymentStatus: "pending",
-    paymentProvider: stripeEnabled() ? "stripe" : "whatsapp",
+    paymentProvider: useStripeFor(pkg) ? "stripe" : "whatsapp",
     notes: parsed.data.notes || null,
   }).returning();
 
-  if (!stripeEnabled()) {
+  if (!useStripeFor(pkg)) {
     const [config] = await db.select().from(siteConfig).where(eq(siteConfig.id, 1)).limit(1);
     const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
     const message = encodeURIComponent(buildWhatsAppMessage(order, pkg));

@@ -5,7 +5,17 @@ import { getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 
 function isQuoteOnly(pkg: any) {
-  return pkg.priceCents === 0 || pkg.billingType === "custom_quote" || pkg.billingType === "performance";
+  return pkg.priceCents === 0 || pkg.billingType === "custom_quote";
+}
+
+function isPerformance(pkg: any) {
+  return pkg.billingType === "performance";
+}
+
+function priceLabel(pkg: any) {
+  if (isPerformance(pkg)) return pkg.priceCents > 0 ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review` : "Per-review rate";
+  if (isQuoteOnly(pkg)) return "Custom quote";
+  return formatMoney(pkg.priceCents, pkg.currency);
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,20 +46,21 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   <p className="mt-2 text-sm text-slate-500">{pkg.deliveryTime || "Custom timeline"}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-slate-950">{quoteOnly ? "Custom" : formatMoney(pkg.priceCents, pkg.currency)}</p>
-                  <p className="text-xs uppercase tracking-[0.16em] text-slate-500">{pkg.billingType.replace("_", " ")}</p>
+                  <p className="text-2xl font-bold text-slate-950">{priceLabel(pkg)}</p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-slate-500">{isPerformance(pkg) ? "performance based" : pkg.billingType.replace("_", " ")}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-600">{pkg.description}</p>
               <ul className="mt-5 space-y-2 text-sm text-slate-700">
                 {(pkg.features as string[]).map((feature: any) => <li key={feature} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />{feature}</li>)}
               </ul>
-              {quoteOnly ? (
+              {quoteOnly || isPerformance(pkg) ? (
                 <div className="mt-6 flex flex-col gap-3">
-                  <Link href="/checkout/custom-quote" className="btn-primary w-full">Request custom quote</Link>
                   {whatsapp ? (
-                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Please share pricing and availability.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full"><MessageCircle className="h-4 w-4" /> Chat on WhatsApp</a>
-                  ) : null}
+                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable — please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><MessageCircle className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
+                  ) : (
+                    <Link href="/contact" className="btn-primary w-full">{isPerformance(pkg) ? "Contact us" : "Request custom quote"}</Link>
+                  )}
                 </div>
               ) : (
                 <Link href={`/checkout/${pkg.slug}`} className="btn-primary mt-6 w-full">Buy package</Link>
