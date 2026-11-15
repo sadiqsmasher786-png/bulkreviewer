@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, Clock3, MessageCircle, PackageCheck } from "lucide-react";
 import { getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 
@@ -34,6 +34,21 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm leading-6 text-blue-900">
           <strong>Project-based & negotiable.</strong> We improve your business presence with custom scope. Contact us on WhatsApp to discuss volume, timeline, and pricing.
         </div>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {[
+          { icon: PackageCheck, title: "Choose a package", text: "Pick the package that matches your goal below." },
+          { icon: MessageCircle, title: "Send your order", text: "Checkout online or message us on WhatsApp with your details." },
+          { icon: Clock3, title: "We deliver", text: "We confirm scope, complete the work, and share reports." },
+        ].map((item: any) => (
+          <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><item.icon className="h-5 w-5" /></div>
+            <div>
+              <p className="text-sm font-bold text-slate-950">{item.title}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">{item.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         {service.packages.map((pkg: any) => {

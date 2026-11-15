@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { invoices, leads, orders, serviceCategories, servicePackages, services, siteConfig, users } from "@/db/schema";
 
@@ -23,9 +23,19 @@ export async function getServiceBySlug(slug: string) {
   return { ...service, packages };
 }
 
+export async function getPublishedPackages() {
+  if (!db) return emptyArray;
+  return db.select().from(servicePackages).where(eq(servicePackages.isPublished, true)).orderBy(asc(servicePackages.sortOrder), asc(servicePackages.priceCents));
+}
+
 export async function getAllServiceCategories() {
   if (!db) return emptyArray;
   return db.select().from(serviceCategories).where(eq(serviceCategories.isPublished, true)).orderBy(asc(serviceCategories.sortOrder), asc(serviceCategories.name));
+}
+
+export async function getPublishedPackagesForServices(serviceIds: number[]) {
+  if (!db || serviceIds.length === 0) return emptyArray;
+  return db.select().from(servicePackages).where(and(eq(servicePackages.isPublished, true), inArray(servicePackages.serviceId, serviceIds))).orderBy(asc(servicePackages.priceCents));
 }
 
 export async function getFeaturedServices() {

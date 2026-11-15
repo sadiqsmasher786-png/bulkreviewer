@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSiteConfig } from "@/lib/queries";
+import { MobileNav } from "@/components/MobileNav";
 
 export async function Header() {
   const config = await getSiteConfig();
@@ -16,7 +17,8 @@ export async function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <Link href="/login" className="hidden text-sm font-semibold text-slate-600 hover:text-blue-600 sm:block">Sign in</Link>
-          <Link href="/services" className="btn-primary !px-4 !py-2 text-sm">View services</Link>
+          <Link href="/services" className="btn-primary hidden !px-4 !py-2 text-sm sm:inline-flex">View services</Link>
+          <MobileNav />
         </div>
       </div>
     </header>
