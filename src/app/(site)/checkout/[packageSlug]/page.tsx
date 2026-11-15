@@ -31,7 +31,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
             </div>
             <span className="badge badge-blue">{pkg.billingType.replace("_", " ")}</span>
           </div>
-          <p className="mt-4 text-sm leading-6 text-slate-600">Secure checkout is handled by Stripe. After payment, your order appears in your client account.</p>
+          <p className="mt-4 text-sm leading-6 text-slate-600">{process.env.STRIPE_SECRET_KEY ? "Secure checkout is handled by Stripe. After payment, your order appears in your client account." : "Submit your order and we’ll continue the conversation on WhatsApp."}</p>
           <form action="/api/checkout" method="post" className="mt-6 space-y-4">
             <input type="hidden" name="packageSlug" value={pkg.slug} />
             <div><label className="label">Full name</label><input name="customerName" className="input" required /></div>
@@ -39,7 +39,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
             <div><label className="label">Phone</label><input name="customerPhone" className="input" /></div>
             <div><label className="label">Company</label><input name="companyName" className="input" /></div>
             <div><label className="label">Project notes</label><textarea name="notes" className="input min-h-28" /></div>
-            <button className="btn-primary w-full" type="submit">Continue to Stripe</button>
+            <button className="btn-primary w-full" type="submit">{process.env.STRIPE_SECRET_KEY ? "Continue to Stripe" : "Send order via WhatsApp"}</button>
           </form>
           <p className="mt-4 text-xs text-slate-500">Need something custom? <Link href="/contact" className="text-blue-600 hover:underline">Request a quote</Link>.</p>
         </div>

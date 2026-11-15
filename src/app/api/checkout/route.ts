@@ -1,11 +1,30 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/drizzle";
-import { invoices, orders, payments, servicePackages, users } from "@/db/schema";
+import { invoices, orders, payments, servicePackages, siteConfig, users } from "@/db/schema";
 import { checkoutSchema } from "@/lib/validators";
 import { getSession } from "@/lib/auth";
 import { getStripe } from "@/lib/stripe";
 import { formatMoney, publicRef } from "@/lib/utils";
+
+function stripeEnabled() {
+  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
+}
+
+function buildWhatsAppMessage(order: any, pkg: any) {
+  const lines = [
+    `New BulkReviewer order`,
+    `Order: ${order.publicRef}`,
+    `Package: ${pkg.name}`,
+    `Amount: ${formatMoney(order.amountCents, order.currency)}`,
+    `Name: ${order.customerName}`,
+    `Email: ${order.customerEmail}`,
+    order.customerPhone ? `Phone: ${order.customerPhone}` : null,
+    order.companyName ? `Company: ${order.companyName}` : null,
+    order.notes ? `Notes: ${order.notes}` : null,
+  ].filter(Boolean);
+  return lines.join("\n");
+}
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -35,9 +54,17 @@ export async function POST(request: Request) {
     currency: pkg.currency,
     status: "pending_payment",
     paymentStatus: "pending",
-    paymentProvider: "stripe",
+    paymentProvider: stripeEnabled() ? "stripe" : "whatsapp",
     notes: parsed.data.notes || null,
   }).returning();
+
+  if (!stripeEnabled()) {
+    const [config] = await db.select().from(siteConfig).where(eq(siteConfig.id, 1)).limit(1);
+    const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+    const message = encodeURIComponent(buildWhatsAppMessage(order, pkg));
+    const url = whatsapp ? `https://wa.me/${whatsapp}?text=${message}` : `/account/orders/${order.publicRef}`;
+    return NextResponse.redirect(url, 303);
+  }
 
   const stripe = getStripe();
   const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
