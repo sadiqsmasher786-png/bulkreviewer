@@ -2,8 +2,19 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
-import { getServicePackageBySlug } from "@/lib/queries";
+import { getPublishedPackages, getServicePackageBySlug } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const pkgs = await getPublishedPackages();
+    return pkgs.map((p: any) => ({ packageSlug: p.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },

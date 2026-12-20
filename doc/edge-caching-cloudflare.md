@@ -9,8 +9,8 @@ Next.js sets `Cache-Control` per route automatically. What each route type sends
 | Route type | Examples | Cache-Control | Edge behavior |
 | --- | --- | --- | --- |
 | Static pages | `/about`, `/guides`, `/tools/*`, legal pages | `s-maxage=31536000` | CDN caches for 1 year |
-| ISR pages (`revalidate = 3600`) | `/`, `/services`, `/services/[slug]`, `/google-reviews`, `/sitemap.xml` | `s-maxage=3600, stale-while-revalidate` | CDN caches for 1 hour, serves stale while regenerating |
-| Dynamic pages | `/checkout/*`, `/account`, `/admin`, `/api/*` | `private, no-cache, no-store` | Never cached |
+| ISR pages (`revalidate = 3600`) | `/`, `/services`, `/services/[slug]`, `/google-reviews`, `/checkout/[packageSlug]`, `/sitemap.xml` | `s-maxage=3600, stale-while-revalidate` | CDN caches for 1 hour, serves stale while regenerating |
+| Dynamic pages | `/account`, `/admin`, `/api/*` | `private, no-cache, no-store` | Never cached |
 | Hashed assets | `/_next/static/*` | `public, max-age=31536000, immutable` | Cached 1 year, never revalidated |
 | Metadata assets | `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image` | `public, max-age=31536000, immutable` | Cached 1 year |
 
@@ -18,7 +18,7 @@ Notes:
 
 - **1 year is the maximum** browsers and CDNs honor. There is no supported "3 year" TTL; `max-age=31536000` is the ceiling and is what immutable hashed assets use.
 - ISR pages regenerate at most once per hour. Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
-- Dynamic pages send `no-store`, so Cloudflare will never cache checkout, account, admin, or API responses even with aggressive cache rules.
+- Dynamic pages send `no-store`, so Cloudflare will never cache account, admin, or API responses even with aggressive cache rules. `/checkout/[package]` pages are ISR and safe to cache; the order itself is submitted to `/api/checkout`, which is never cached.
 
 ## Cloudflare setup
 
@@ -32,7 +32,7 @@ Notes:
 Create a Cache Rule to guarantee dynamic paths bypass the cache even if headers change later:
 
 - **Rule name**: `bypass dynamic app routes`
-- **When incoming requests match**: `URI Path` matches regex `^/(api|admin|account|checkout)/`
+- **When incoming requests match**: `URI Path` matches regex `^/(api|admin|account)/`
 - **Then**: `Bypass cache`
 
 A second rule can pin long edge TTLs for static assets if you want to be explicit:

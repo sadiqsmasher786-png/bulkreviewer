@@ -26,7 +26,9 @@ npm run dev
 
 - `doc/architecture.md` — app structure and data flow
 - `doc/vercel-deploy.md` — full Vercel deployment runbook
-- `doc/edge-caching-cloudflare.md` — CDN caching strategy and Cloudflare setup
+- `doc/caching-strategy.md` — per-route cache matrix and ISR strategy
+- `doc/edge-caching-cloudflare.md` — CDN caching setup and Cloudflare runbook
+- `doc/security.md` — security headers, auth, payments, and hardening checklist
 - `doc/services-and-seo.md` — service catalog and SEO surfaces
 - `doc/payments-stripe.md` — Stripe checkout and webhook setup
 
