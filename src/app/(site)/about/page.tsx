@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | BulkReviewer",
+  description:
+    "BulkReviewer is a practical growth studio helping businesses improve search visibility, customer reviews, mobile app quality, and custom software with clear deliverables and transparent pricing.",
+  alternates: { canonical: "/about" },
+};
+
 export default function AboutPage() {
   return (
     <div className="container-x py-16">

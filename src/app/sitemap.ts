@@ -1,6 +1,48 @@
 import type { MetadataRoute } from "next";
+import { getPublishedServices } from "@/lib/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/google-reviews", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/tools/review-score-calculator", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/guides", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/guides/google-reviews-local-seo", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/guides/app-development-guide", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/guides/assignment-project-guide", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return ["", "/services", "/about", "/contact", "/privacy-policy", "/terms"].map((path) => ({ url: `${base}${path}`, lastModified: new Date() }));
+  const now = new Date();
+
+  const entries: MetadataRoute.Sitemap = BASE_ROUTES.map((route) => ({
+    url: `${base}${route.path}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+
+  try {
+    const services = await getPublishedServices();
+    for (const service of services as any[]) {
+      entries.push({
+        url: `${base}/services/${service.slug}`,
+        lastModified: service.updatedAt ? new Date(service.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
+  } catch {
+    // DB unavailable at build time; static routes still emit.
+  }
+
+  return entries;
 }

@@ -1,14 +1,69 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowRight, BookOpen } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Resources | Free SEO Guides & Review Tools",
+  description:
+    "Free tools and guides from BulkReviewer: review score calculator, local SEO playbook, Google review growth strategies, and platform comparisons.",
+  alternates: { canonical: "/resources" },
+};
+
+const RESOURCES = [
+  {
+    href: "/tools/review-score-calculator",
+    title: "Review Score Calculator",
+    description: "Calculate how many 5 star reviews you need to reach your target rating on any platform.",
+    tag: "Free tool",
+  },
+  {
+    href: "/guides/google-reviews-local-seo",
+    title: "How Google Reviews Affect Local SEO Rankings",
+    description: "What Google looks at in your reviews and how to grow your Google Business Profile safely.",
+    tag: "Guide",
+  },
+  {
+    href: "/guides",
+    title: "All guides",
+    description: "Practical articles on local SEO, review growth, app QA, and software delivery.",
+    tag: "Hub",
+  },
+  {
+    href: "/google-reviews",
+    title: "Buy Google Reviews",
+    description: "Verified Google reviews from $12 each with gradual delivery and 24/7 support.",
+    tag: "Service",
+  },
+  {
+    href: "/services",
+    title: "All services",
+    description: "Browse review growth, technical SEO, app testing, and software development packages.",
+    tag: "Services",
+  },
+];
+
 export default function ResourcesPage() {
   return (
     <div className="container-x py-16">
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Resources</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">Guides for SEO, reviews, app QA, and software delivery.</h1>
-        <div className="mt-10 grid gap-4">
-          {["How to build a compliant Google review funnel", "Technical SEO checklist for service businesses", "Android release QA basics", "POS software requirements template"].map((item: any) => (
-            <div key={item} className="card p-5 text-slate-700">{item}</div>
-          ))}
-        </div>
+        <p className="mt-4 text-lg leading-8 text-slate-600">Everything we publish to help you grow your online presence, organized in one place.</p>
+      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {RESOURCES.map((item) => (
+          <Link key={item.href} href={item.href} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <span className="badge badge-blue">{item.tag}</span>
+            </div>
+            <h2 className="mt-4 text-xl font-bold text-slate-950 group-hover:text-blue-700">{item.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+            <p className="mt-5 text-sm font-semibold text-blue-600">Open <ArrowRight className="ml-1 inline h-4 w-4" /></p>
+          </Link>
+        ))}
       </div>
     </div>
   );

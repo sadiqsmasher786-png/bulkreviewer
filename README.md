@@ -22,15 +22,24 @@ npm run db:seed
 npm run dev
 ```
 
+## Documentation
+
+- `doc/architecture.md` — app structure and data flow
+- `doc/vercel-deploy.md` — full Vercel deployment runbook
+- `doc/edge-caching-cloudflare.md` — CDN caching strategy and Cloudflare setup
+- `doc/services-and-seo.md` — service catalog and SEO surfaces
+- `doc/payments-stripe.md` — Stripe checkout and webhook setup
+
 ## Deploy on Vercel
 
 1. Import the repository into Vercel.
-2. Set environment variables from `.env.example`.
+2. Set environment variables from `.env.example` (full list in `doc/vercel-deploy.md`).
 3. Deploy.
-4. Configure Stripe webhook endpoint:
-   - URL: `https://your-domain.com/api/stripe/webhook`
+4. Configure Stripe webhook endpoint (only if `CHECKOUT_PROVIDER=stripe`):
+   - URL: `https://bulkreviewer.com/api/stripe/webhook`
    - Events: `checkout.session.completed`, `payment_intent.succeeded`, `payment_intent.payment_failed`, `charge.refunded`
 5. Run migrations and seed against production Neon.
+6. Optional: put Cloudflare in front per `doc/edge-caching-cloudflare.md`.
 
 ## Notes
 

@@ -1,5 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { loginAction } from "../actions";
+
+export const metadata: Metadata = {
+  title: "Sign In | BulkReviewer",
+  robots: { index: false, follow: false },
+};
 
 export default function LoginPage() {
   return (

@@ -1,5 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { registerAction } from "../actions";
+
+export const metadata: Metadata = {
+  title: "Create Account | BulkReviewer",
+  robots: { index: false, follow: false },
+};
 
 export default function RegisterPage() {
   return (

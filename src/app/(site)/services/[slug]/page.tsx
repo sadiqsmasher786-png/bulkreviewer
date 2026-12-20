@@ -1,8 +1,31 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Clock3, MessageCircle, PackageCheck } from "lucide-react";
-import { getServiceBySlug, getSiteConfig } from "@/lib/queries";
+import { getPublishedServices, getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const all = await getPublishedServices();
+    return all.map((s: any) => ({ slug: s.slug }));
+  } catch {
+    return [];
+  }
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const service = await getServiceBySlug(slug);
+  if (!service) return { title: "Service Not Found" };
+  return {
+    title: service.name,
+    description: service.summary,
+    alternates: { canonical: `/services/${service.slug}` },
+  };
+}
 
 function isQuoteOnly(pkg: any) {
   return pkg.priceCents === 0 || pkg.billingType === "custom_quote";
@@ -72,7 +95,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {quoteOnly || isPerformance(pkg) ? (
                 <div className="mt-6 flex flex-col gap-3">
                   {whatsapp ? (
-                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable — please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><MessageCircle className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
+                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><MessageCircle className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
                   ) : (
                     <Link href="/contact" className="btn-primary w-full">{isPerformance(pkg) ? "Contact us" : "Request custom quote"}</Link>
                   )}

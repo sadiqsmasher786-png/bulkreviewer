@@ -12,20 +12,26 @@ function stripeEnabled() {
 }
 
 function useStripeFor(pkg: any) {
-  return pkg.billingType === "one_time" && stripeEnabled();
+  return pkg.billingType === "one_time" && process.env.CHECKOUT_PROVIDER === "stripe" && stripeEnabled();
 }
 
-function buildWhatsAppMessage(order: any, pkg: any) {
+const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  bank_transfer: "Bank transfer",
+  paypal: "PayPal",
+};
+
+function buildWhatsAppMessage(order: any, pkg: any, paymentLabel: string) {
   const amountLine = pkg.billingType === "performance" && pkg.priceCents > 0
     ? `Rate: ${formatMoney(pkg.priceCents, order.currency)} per unique verified review (negotiable)`
     : pkg.billingType === "custom_quote" || pkg.priceCents === 0
-      ? "Pricing: custom quote — negotiable"
+      ? "Pricing: custom quote, negotiable"
       : `Amount: ${formatMoney(order.amountCents, order.currency)}`;
   const lines = [
     `New BulkReviewer order`,
     `Order: ${order.publicRef}`,
     `Package: ${pkg.name}`,
     amountLine,
+    `Payment method: ${paymentLabel}`,
     `Name: ${order.customerName}`,
     `Email: ${order.customerEmail}`,
     order.customerPhone ? `Phone: ${order.customerPhone}` : null,
@@ -51,6 +57,9 @@ export async function POST(request: Request) {
   }
 
   const ref = publicRef();
+  const stripeOrder = useStripeFor(pkg);
+  const paymentMethod = parsed.data.paymentMethod || "bank_transfer";
+  const paymentLabel = PAYMENT_METHOD_LABELS[paymentMethod] || "Bank transfer";
   const [order] = await db.insert(orders).values({
     publicRef: ref,
     userId,
@@ -63,15 +72,26 @@ export async function POST(request: Request) {
     currency: pkg.currency,
     status: "pending_payment",
     paymentStatus: "pending",
-    paymentProvider: useStripeFor(pkg) ? "stripe" : "whatsapp",
+    paymentProvider: stripeOrder ? "stripe" : paymentMethod,
     notes: parsed.data.notes || null,
   }).returning();
 
-  if (!useStripeFor(pkg)) {
+  if (!stripeOrder) {
     const [config] = await db.select().from(siteConfig).where(eq(siteConfig.id, 1)).limit(1);
     const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-    const message = encodeURIComponent(buildWhatsAppMessage(order, pkg));
-    const url = whatsapp ? `https://wa.me/${whatsapp}?text=${message}` : `/account/orders/${order.publicRef}`;
+    const channel = String(form.get("contactChannel") || "whatsapp");
+    const message = buildWhatsAppMessage(order, pkg, paymentLabel);
+    await db.insert(payments).values({
+      orderId: order.id,
+      provider: paymentMethod,
+      amountCents: order.amountCents,
+      currency: order.currency,
+      status: "pending",
+      rawMeta: { channel, paymentMethod },
+    });
+    const url = channel === "telegram"
+      ? whatsapp ? `https://t.me/${whatsapp}` : `/account/orders/${order.publicRef}`
+      : whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` : `/account/orders/${order.publicRef}`;
     return NextResponse.redirect(url, 303);
   }
 

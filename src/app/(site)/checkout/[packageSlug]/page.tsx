@@ -1,8 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { getServicePackageBySlug } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function CheckoutPage({ params }: { params: Promise<{ packageSlug: string }> }) {
   const { packageSlug } = await params;
@@ -11,6 +16,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
   const { package: pkg, service } = data;
   const isPerformance = pkg.billingType === "performance";
   const isQuote = pkg.billingType === "custom_quote" || pkg.priceCents === 0;
+  const useStripe = pkg.billingType === "one_time" && process.env.CHECKOUT_PROVIDER === "stripe" && Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
   const priceLabel = isPerformance && pkg.priceCents > 0
     ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review`
     : isQuote ? "Custom quote" : formatMoney(pkg.priceCents, pkg.currency);
@@ -51,7 +57,30 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
                 <div><label className="label">Company</label><input name="companyName" className="input" placeholder="Company name" /></div>
               </div>
               <div><label className="label">Project notes</label><textarea name="notes" className="input min-h-28" placeholder="Tell us about your goals, timeline, or links we should know about…" /></div>
-              <button className="btn-primary w-full" type="submit">{pkg.billingType === "one_time" && process.env.STRIPE_SECRET_KEY ? "Continue to Stripe" : "Send order via WhatsApp"}</button>
+              {useStripe ? null : (
+                <fieldset>
+                  <legend className="label">Payment method</legend>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 transition has-checked:border-blue-500 has-checked:bg-blue-50">
+                      <input type="radio" name="paymentMethod" value="bank_transfer" defaultChecked className="h-4 w-4 accent-blue-600" />
+                      <span className="text-sm font-semibold text-slate-800">Bank transfer</span>
+                    </label>
+                    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 transition has-checked:border-blue-500 has-checked:bg-blue-50">
+                      <input type="radio" name="paymentMethod" value="paypal" className="h-4 w-4 accent-blue-600" />
+                      <span className="text-sm font-semibold text-slate-800">PayPal</span>
+                    </label>
+                  </div>
+                  <p className="mt-2 text-xs text-slate-500">We accept bank transfer and PayPal only. Payment details are shared after you send your order.</p>
+                </fieldset>
+              )}
+              {useStripe ? (
+                <button className="btn-primary w-full" type="submit">Continue to Stripe</button>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <button className="btn-primary" type="submit" name="contactChannel" value="whatsapp"><MessageCircle className="h-4 w-4" /> Send via WhatsApp</button>
+                  <button className="btn-secondary" type="submit" name="contactChannel" value="telegram"><Send className="h-4 w-4" /> Send via Telegram</button>
+                </div>
+              )}
             </form>
             <p className="mt-4 text-xs text-slate-500">Need something custom? <Link href="/contact" className="text-blue-600 hover:underline">Request a quote</Link>.</p>
           </div>

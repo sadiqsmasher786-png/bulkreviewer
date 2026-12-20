@@ -1,4 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Checkout Cancelled | BulkReviewer",
+  robots: { index: false, follow: false },
+};
 
 export default function CheckoutCancelPage() {
   return (

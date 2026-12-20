@@ -1,0 +1,64 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowRight, BookOpen } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Guides | Learn Local SEO, Review Growth, and Digital Marketing",
+  description:
+    "Practical guides on Google reviews, local SEO, review velocity, and online reputation. Learn what actually moves rankings and how to grow trust the right way.",
+  alternates: { canonical: "/guides" },
+};
+
+const GUIDES = [
+  {
+    href: "/guides/google-reviews-local-seo",
+    title: "How Google Reviews Affect Local SEO Rankings",
+    description:
+      "What Google actually looks at in your reviews, how review quantity, quality, and recency shape your local pack position, and how to plan review growth that looks natural.",
+    tag: "Local SEO",
+  },
+  {
+    href: "/guides/app-development-guide",
+    title: "App Development: Costs, Types, Process and What to Expect",
+    description:
+      "Web apps vs mobile apps vs custom software, what drives the price, how a professional build works, and how to pick a developer you can trust.",
+    tag: "Development",
+  },
+  {
+    href: "/guides/assignment-project-guide",
+    title: "Assignment and Project Help: How to Get Work Done Right",
+    description:
+      "How to write a brief that gets good work, what pricing and timelines look like, and how to judge quality before you pay again.",
+    tag: "Projects",
+  },
+];
+
+export default function GuidesPage() {
+  return (
+    <div className="container-x py-16">
+      <div className="max-w-3xl">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Guides</p>
+        <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">
+          Practical guides for local SEO and review growth.
+        </h1>
+        <p className="mt-4 text-lg leading-8 text-slate-600">
+          Straightforward articles on what moves rankings, how reviews influence customer decisions, and how to grow
+          your online reputation without wasting budget.
+        </p>
+      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {GUIDES.map((guide) => (
+          <Link key={guide.href} href={guide.href} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+              <BookOpen className="h-5 w-5" />
+            </div>
+            <span className="badge badge-blue mt-4 w-fit">{guide.tag}</span>
+            <h2 className="mt-3 text-xl font-bold text-slate-950 group-hover:text-blue-700">{guide.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{guide.description}</p>
+            <p className="mt-5 text-sm font-semibold text-blue-600">Read guide <ArrowRight className="ml-1 inline h-4 w-4" /></p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

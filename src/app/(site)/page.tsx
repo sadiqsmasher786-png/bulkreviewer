@@ -1,7 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Code2, LineChart, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, WalletCards } from "lucide-react";
+import type { Metadata } from "next";
+import { ArrowRight, BadgeCheck, CheckCircle2, Code2, LineChart, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Buy Google Reviews, Technical SEO, App Testing & Software Services",
+  description:
+    "BulkReviewer helps businesses grow with Google review packages from $12 each, technical SEO, Android app testing, and custom software services. Verified delivery, transparent pricing, and 24/7 support.",
+  alternates: { canonical: "/" },
+};
+
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const [config, services] = await Promise.all([getSiteConfig(), getFeaturedServices()]);
@@ -20,32 +30,106 @@ export default async function HomePage() {
     <div>
       <section className="relative overflow-hidden bg-slate-950 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.18),transparent_30%)]" />
-        <div className="container-x relative py-24 lg:py-32">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-blue-100">
-              <BadgeCheck className="h-4 w-4" /> Enterprise digital growth services
+        <div
+          className="absolute inset-0 opacity-[0.15]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
+          }}
+        />
+        <div className="container-x relative py-20 lg:py-28">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+            {/* Copy */}
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-blue-100 backdrop-blur">
+                <BadgeCheck className="h-4 w-4" /> Enterprise digital growth services
+              </div>
+              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                Grow trust, search visibility, and revenue with systems that actually work.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg font-bold leading-8 text-yellow-300">
+                {brand} helps businesses improve technical SEO, build compliant review-growth systems, test Android apps, and launch custom software with confidence.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">
+                From Google review packages starting at $12 each to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link href="/services" className="btn-primary">Explore services <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/google-reviews" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">Buy Google reviews</Link>
+                <Link href="/contact" className="btn-secondary !bg-transparent !text-slate-300 !border-white/15 hover:!bg-white/5">Get a quote</Link>
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> 24/7 support</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Money back guarantee</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Secure checkout</span>
+              </div>
             </div>
-            <h1 className="mt-6 font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              Grow trust, search visibility, and revenue with systems that actually work.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              {brand} helps businesses improve technical SEO, build compliant review-growth systems, test Android apps, and launch custom software with confidence.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/services" className="btn-primary">Explore services <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/contact" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">Get a quote</Link>
-            </div>
-            <div className="mt-12 grid max-w-2xl grid-cols-3 gap-4">
-              {[
-                { value: "$16", label: "per unique verified review" },
-                { value: "4", label: "service categories" },
-                { value: "100%", label: "compliant — no fake reviews" },
-              ].map((stat: any) => (
-                <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-300">{stat.label}</p>
+
+            {/* Product visual */}
+            <div className="relative">
+              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-transparent to-emerald-500/10 blur-2xl" />
+              <div className="relative rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Google Business Profile</p>
+                    <p className="mt-1 font-display text-lg font-bold">Acme Plumbing Co.</p>
+                  </div>
+                  <span className="badge badge-green">Live</span>
                 </div>
-              ))}
+                <div className="mt-5 flex items-end gap-3">
+                  <p className="font-display text-5xl font-bold">4.8</p>
+                  <div className="pb-1.5">
+                    <div className="flex text-amber-400">
+                      {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
+                    </div>
+                    <p className="mt-1 text-xs text-slate-400">312 reviews and climbing</p>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <div className="flex items-center justify-between text-xs text-slate-400">
+                    <span>Review growth this month</span>
+                    <span className="font-semibold text-emerald-400">+38</span>
+                  </div>
+                  <div className="mt-2 flex h-24 items-end gap-1.5">
+                    {[35, 48, 42, 60, 55, 72, 68, 85, 78, 95, 88, 100].map((h, i) => (
+                      <div
+                        key={i}
+                        className={`flex-1 rounded-t-md ${i >= 8 ? "bg-gradient-to-t from-blue-600 to-blue-400" : "bg-white/10"}`}
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-6 grid grid-cols-3 gap-3">
+                  {[
+                    { label: "Local pack", value: "#1" },
+                    { label: "Avg. delivery", value: "10 days" },
+                    { label: "Refund rate", value: "0%" },
+                  ].map((s) => (
+                    <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-3 text-center">
+                      <p className="font-display text-lg font-bold text-white">{s.value}</p>
+                      <p className="text-[11px] text-slate-400">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="absolute -left-4 -top-5 hidden items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-2.5 shadow-xl backdrop-blur sm:flex">
+                <TrendingUp className="h-4 w-4 text-emerald-400" />
+                <div>
+                  <p className="text-xs font-bold text-white">+24% visibility</p>
+                  <p className="text-[10px] text-slate-400">vs last month</p>
+                </div>
+              </div>
+              <div className="absolute -bottom-5 right-6 hidden items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-2.5 shadow-xl backdrop-blur sm:flex">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                <div>
+                  <p className="text-xs font-bold text-white">5 star reviews</p>
+                  <p className="text-[10px] text-slate-400">verified accounts</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -58,7 +142,7 @@ export default async function HomePage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { icon: MousePointerClick, step: "1", title: "Pick a package", text: "Browse services and choose a package that matches your goal — fixed price or pay-per-review." },
+            { icon: MousePointerClick, step: "1", title: "Pick a package", text: "Browse services and choose a package that matches your goal, whether that is a fixed price or pay per review." },
             { icon: MessageCircle, step: "2", title: "Send your order", text: "Check out instantly or send your order details straight to our WhatsApp for a custom quote." },
             { icon: PackageCheck, step: "3", title: "We deliver", text: "Our team confirms scope, completes the work, and shares reports and deliverables on time." },
           ].map((item: any) => (

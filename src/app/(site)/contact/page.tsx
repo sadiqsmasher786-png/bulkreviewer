@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+
+export const metadata: Metadata = {
+  title: "Contact Us | BulkReviewer",
+  description:
+    "Get in touch with BulkReviewer for Google review packages, technical SEO, app testing, and custom software quotes. We typically respond within minutes on WhatsApp and Telegram.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
@@ -8,6 +16,7 @@ export default function ContactPage() {
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Contact</p>
           <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">Tell us what you want to improve.</h1>
           <p className="mt-4 text-lg leading-8 text-slate-600">Share your goals and we’ll help you choose the right package or scope a custom project.</p>
+          <p className="mt-3 text-sm font-medium text-slate-500">Payments are accepted by bank transfer or PayPal only.</p>
         </div>
         <LeadCaptureForm sourcePage="/contact" />
       </div>

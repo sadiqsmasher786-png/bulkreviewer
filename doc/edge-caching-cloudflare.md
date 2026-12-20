@@ -1,0 +1,55 @@
+# Edge caching and Cloudflare
+
+How caching works on BulkReviewer and how to configure Cloudflare in front of the Vercel deployment.
+
+## How the app caches
+
+Next.js sets `Cache-Control` per route automatically. What each route type sends:
+
+| Route type | Examples | Cache-Control | Edge behavior |
+| --- | --- | --- | --- |
+| Static pages | `/about`, `/guides`, `/tools/*`, legal pages | `s-maxage=31536000` | CDN caches for 1 year |
+| ISR pages (`revalidate = 3600`) | `/`, `/services`, `/services/[slug]`, `/google-reviews`, `/sitemap.xml` | `s-maxage=3600, stale-while-revalidate` | CDN caches for 1 hour, serves stale while regenerating |
+| Dynamic pages | `/checkout/*`, `/account`, `/admin`, `/api/*` | `private, no-cache, no-store` | Never cached |
+| Hashed assets | `/_next/static/*` | `public, max-age=31536000, immutable` | Cached 1 year, never revalidated |
+| Metadata assets | `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image` | `public, max-age=31536000, immutable` | Cached 1 year |
+
+Notes:
+
+- **1 year is the maximum** browsers and CDNs honor. There is no supported "3 year" TTL; `max-age=31536000` is the ceiling and is what immutable hashed assets use.
+- ISR pages regenerate at most once per hour. Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
+- Dynamic pages send `no-store`, so Cloudflare will never cache checkout, account, admin, or API responses even with aggressive cache rules.
+
+## Cloudflare setup
+
+1. **Add the site** in the Cloudflare dashboard and pick the free plan.
+2. **DNS**: replace the records Vercel shows with the Cloudflare-provided ones, or delegate nameservers to Cloudflare. Keep Vercel as the origin.
+3. **SSL/TLS**: set encryption mode to **Full (strict)**. Vercel serves a valid certificate, so strict works.
+4. **Caching**: leave the default "respect origin" behavior. The origin `Cache-Control` headers above already produce the right edge TTLs. Do **not** enable "Cache Everything" for HTML — it would cache dynamic checkout and account pages.
+
+### Recommended Cache Rule (optional hardening)
+
+Create a Cache Rule to guarantee dynamic paths bypass the cache even if headers change later:
+
+- **Rule name**: `bypass dynamic app routes`
+- **When incoming requests match**: `URI Path` matches regex `^/(api|admin|account|checkout)/`
+- **Then**: `Bypass cache`
+
+A second rule can pin long edge TTLs for static assets if you want to be explicit:
+
+- **When**: `URI Path` starts with `/_next/static/` or equals `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, `/favicon.ico`
+- **Edge TTL**: `1 year` (respect origin also works since the origin already sends it)
+
+### Things Cloudflare must preserve
+
+Next.js client-side navigation sends custom headers (`rsc`, `next-router-state-tree`, `next-router-prefetch`) and an `_rsc` query parameter. Cloudflare's default cache key includes the query string, which is required — do not strip query parameters, and do not remove these headers. Standard Cloudflare proxying preserves them.
+
+### Purging
+
+- Vercel deploys change `/_next/static` hashes automatically, so old assets simply age out; no purge needed for JS/CSS.
+- After a deploy that changes page content, purge everything once: **Caching → Purge Everything** (or purge by URL/hostname). ISR pages self-heal within an hour regardless.
+- Cloudflare free plan includes 30 custom cache purges per month via API if you automate deploy hooks later.
+
+## What is intentionally not cached for a year
+
+Only truly immutable files (content-hashed JS/CSS and stable brand assets) get the 1-year browser TTL. HTML pages rely on `s-maxage` so a stale page can never be pinned in a visitor's browser for a year — browsers revalidate HTML on the next visit while the CDN serves the edge copy.

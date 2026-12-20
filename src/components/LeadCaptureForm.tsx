@@ -28,7 +28,7 @@ export function LeadCaptureForm({ sourcePage = "/contact" }: { sourcePage?: stri
       <div><label className="label">Service interest</label><input name="serviceInterest" className="input" placeholder="SEO, reviews, app testing, POS, website..." /></div>
       <div><label className="label">Message</label><textarea name="message" className="input min-h-32" required /></div>
       <button className="btn-primary w-full" disabled={status === "saving"}>{status === "saving" ? "Sending..." : "Request a quote"}</button>
-      {status === "success" ? <p className="text-sm text-emerald-600">Thanks — we’ll be in touch soon.</p> : null}
+      {status === "success" ? <p className="text-sm text-emerald-600">Thanks, we’ll be in touch soon.</p> : null}
       {status === "error" ? <p className="text-sm text-red-600">Something went wrong. Please try again.</p> : null}
     </form>
   );

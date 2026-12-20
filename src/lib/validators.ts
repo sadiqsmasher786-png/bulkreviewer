@@ -32,6 +32,8 @@ export const checkoutSchema = z.object({
   customerPhone: z.string().trim().max(40).optional().or(z.literal("")),
   companyName: z.string().trim().max(180).optional().or(z.literal("")),
   notes: z.string().trim().max(3000).optional().or(z.literal("")),
+  contactChannel: z.enum(["whatsapp", "telegram"]).optional(),
+  paymentMethod: z.enum(["bank_transfer", "paypal"]).optional(),
 });
 
 export const servicePackageSchema = z.object({

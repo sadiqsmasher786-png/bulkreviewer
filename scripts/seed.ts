@@ -49,7 +49,7 @@ export async function syncCatalog() {
   }
 
   // Unpublish legacy review packages that are no longer in the catalog.
-  const staleSlugs = ["google-review-starter-funnel", "google-review-growth-system-package", "review-care-monthly"];
+  const staleSlugs = ["google-review-starter-funnel", "google-review-growth-system-package", "review-care-monthly", "google-reviews-5", "google-reviews-10", "google-reviews-15", "google-reviews-200"];
   for (const slug of staleSlugs) {
     await db.update(servicePackages).set({ isPublished: false, updatedAt: new Date() }).where(eq(servicePackages.slug, slug));
   }
