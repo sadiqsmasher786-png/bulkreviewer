@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BadgeCheck, CheckCircle2, Code2, LineChart, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
+import { LogoMark } from "@/components/Logo";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export default async function HomePage() {
             {/* Copy */}
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-blue-100 backdrop-blur">
-                <BadgeCheck className="h-4 w-4" /> Enterprise digital growth services
+                <LogoMark className="h-5 w-5" /> Enterprise digital growth services
               </div>
               <h1 className="mt-6 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                 Grow trust, search visibility, and revenue with systems that actually work.
@@ -73,9 +74,12 @@ export default async function HomePage() {
               <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-transparent to-emerald-500/10 blur-2xl" />
               <div className="relative rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Google Business Profile</p>
-                    <p className="mt-1 font-display text-lg font-bold">Acme Plumbing Co.</p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 text-sm font-bold text-white">A</div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Google Business Profile</p>
+                      <p className="font-display text-base font-bold leading-5">Acme Plumbing Co.</p>
+                    </div>
                   </div>
                   <span className="badge badge-green">Live</span>
                 </div>
@@ -115,6 +119,27 @@ export default async function HomePage() {
                     </div>
                   ))}
                 </div>
+                <div className="mt-5 space-y-2.5 border-t border-white/10 pt-5">
+                  {[
+                    { name: "Sarah M.", text: "Fast, professional, and the reviews look completely natural." },
+                    { name: "David K.", text: "Our map ranking jumped within two weeks of delivery." },
+                  ].map((r) => (
+                    <div key={r.name} className="flex items-start gap-3">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[10px] font-bold text-slate-200">
+                        {r.name.split(" ").map((w: string) => w[0]).join("")}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-white">{r.name}</span>
+                          <span className="flex text-amber-400">
+                            {[...Array(5)].map((_, i) => <Star key={i} className="h-2.5 w-2.5 fill-current" />)}
+                          </span>
+                        </div>
+                        <p className="truncate text-[11px] text-slate-400">{r.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
               <div className="absolute -left-4 -top-5 hidden items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-2.5 shadow-xl backdrop-blur sm:flex">
                 <TrendingUp className="h-4 w-4 text-emerald-400" />
@@ -131,6 +156,20 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+            {[
+              { value: "500+", label: "Projects delivered" },
+              { value: "4.9/5", label: "Client satisfaction" },
+              { value: "98%", label: "On-time delivery" },
+              { value: "24/7", label: "Expert support" },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-slate-950/80 px-6 py-5 text-center backdrop-blur">
+                <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
+                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-400">{stat.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

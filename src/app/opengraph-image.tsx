@@ -26,15 +26,15 @@ export default function OpengraphImage() {
               width: "56px",
               height: "56px",
               borderRadius: "14px",
-              background: "#2563eb",
+              background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "30px",
-              fontWeight: 800,
+              position: "relative",
             }}
           >
-            B
+            <div style={{ position: "absolute", inset: "10px", background: "white", transform: "rotate(45deg)" }} />
+            <div style={{ position: "absolute", inset: "10px", background: "white" }} />
           </div>
           <div style={{ fontSize: "34px", fontWeight: 700 }}>BulkReviewer</div>
         </div>

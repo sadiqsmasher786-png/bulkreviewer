@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { getSiteConfig } from "@/lib/queries";
 
 export async function Footer() {
@@ -7,7 +8,7 @@ export async function Footer() {
     <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
       <div className="container-x grid gap-10 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <p className="font-display text-lg font-bold text-white">{config?.brandName || "BulkReviewer"}</p>
+          <Logo dark />
           <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">{config?.tagline || "Technical SEO, review growth systems, app testing, and custom software services."}</p>
         </div>
         <div>
