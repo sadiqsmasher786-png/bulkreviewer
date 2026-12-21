@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Code2, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
-import { LogoMark } from "@/components/Logo";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -29,130 +28,133 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.18),transparent_30%)]" />
+      <section className="relative overflow-hidden bg-[#090D16] text-white">
+        <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_72%_38%,rgba(59,130,246,0.14),transparent_70%),radial-gradient(45%_40%_at_15%_15%,rgba(37,99,235,0.08),transparent_65%)]" />
         <div
-          className="absolute inset-0 opacity-[0.15]"
+          className="absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+              "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
             WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
           }}
         />
-        <div className="container-x relative py-20 lg:py-28">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="container-x relative py-16 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             {/* Copy */}
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-blue-100 backdrop-blur">
-                <LogoMark className="h-5 w-5" /> Enterprise digital growth services
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1.5 text-[0.8125rem] font-medium text-[#BFDBFE]">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shadow-[0_0_0_3px_rgba(59,130,246,0.25)]" />
+                Enterprise digital growth services
               </div>
-              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-[17ch] text-[clamp(2.35rem,3.85vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.032em] text-[#F8FAFC]">
                 Grow trust, search visibility, and revenue with systems that actually work.
               </h1>
-              <p className="mt-6 max-w-xl text-lg font-bold leading-8 text-yellow-300">
+              <p className="mt-5 max-w-[54ch] text-[1.0625rem] font-normal leading-[1.62] text-[#CBD5E1]">
                 {brand} helps businesses improve technical SEO, build compliant review-growth systems, test Android apps, and launch custom software with confidence.
               </p>
-              <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">
-                From Google review packages starting at $12 each to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
+              <p className="mt-3 max-w-[54ch] text-[0.9375rem] font-normal leading-[1.65] text-[#94A3B8]">
+                From Google review packages starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$12 each</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
               </p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Link href="/services" className="btn-primary">Explore services <ArrowRight className="h-4 w-4" /></Link>
-                <Link href="/google-reviews" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">Buy Google reviews</Link>
-                <Link href="/contact" className="btn-secondary !bg-transparent !text-slate-300 !border-white/15 hover:!bg-white/5">Get a quote</Link>
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#3b82f6] to-[#2563eb] px-6 py-3 text-[0.9375rem] font-medium text-white shadow-[0_8px_24px_-6px_rgba(37,99,235,0.55)] transition hover:-translate-y-px hover:from-[#60a5fa]"
+                >
+                  Explore services <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/google-reviews"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-[0.9375rem] font-medium text-white transition hover:-translate-y-px hover:border-white/20 hover:bg-white/[0.08]"
+                >
+                  Buy Google reviews
+                </Link>
+                <Link href="/contact" className="text-sm font-medium text-[#94A3B8] underline-offset-4 transition hover:text-white hover:underline">
+                  Get a custom quote
+                </Link>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> 24/7 support</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Money back guarantee</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Secure checkout</span>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-slate-500" /> 24/7 support</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-slate-500" /> Money back guarantee</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-slate-500" /> Secure checkout</span>
               </div>
             </div>
 
             {/* Product visual */}
-            <div className="relative">
-              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-blue-500/20 via-transparent to-emerald-500/10 blur-2xl" />
-              <div className="relative rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur">
-                <div className="flex items-center justify-between">
+            <div className="relative pt-6">
+              <div className="absolute left-6 top-0 z-10 inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-[#131c2e] px-3.5 py-2 text-[0.8125rem] shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+                <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="font-semibold tabular-nums text-emerald-400">+24% visibility</span>
+                <span className="text-xs text-[#94A3B8]">vs last month</span>
+              </div>
+              <div className="relative rounded-[20px] border border-white/[0.08] bg-[rgba(17,24,39,0.88)] p-7 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-xl">
+                <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 text-sm font-bold text-white">A</div>
+                    <div className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-blue-500/25 bg-blue-500/15 text-[0.9375rem] font-bold text-[#60A5FA]">A</div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Google Business Profile</p>
-                      <p className="font-display text-base font-bold leading-5">Acme Plumbing Co.</p>
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-[#94A3B8]">Google Business Profile</p>
+                      <p className="text-[0.975rem] font-semibold text-[#F8FAFC]">Acme Plumbing Co.</p>
                     </div>
                   </div>
-                  <span className="badge badge-green">Live</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live
+                  </span>
                 </div>
-                <div className="mt-5 flex items-end gap-3">
-                  <p className="font-display text-5xl font-bold">4.8</p>
-                  <div className="pb-1.5">
-                    <div className="flex text-amber-400">
-                      {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
+                <div className="mt-6 flex items-baseline gap-3.5">
+                  <p className="text-[2.75rem] font-bold leading-none tabular-nums tracking-[-0.03em] text-[#F8FAFC]">4.8</p>
+                  <div>
+                    <div className="flex text-[#F59E0B]">
+                      {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">312 reviews and climbing</p>
+                    <p className="mt-1 text-[0.8125rem] tabular-nums text-[#94A3B8]">312 reviews and climbing</p>
                   </div>
                 </div>
                 <div className="mt-6">
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span>Review growth this month</span>
-                    <span className="font-semibold text-emerald-400">+38</span>
+                  <div className="mb-2.5 flex items-center justify-between text-[0.8125rem]">
+                    <span className="text-[#94A3B8]">Review growth this month</span>
+                    <span className="font-semibold tabular-nums text-emerald-400">+38</span>
                   </div>
-                  <div className="mt-2 flex h-24 items-end gap-1.5">
-                    {[35, 48, 42, 60, 55, 72, 68, 85, 78, 95, 88, 100].map((h, i) => (
+                  <div className="mb-5 flex h-[84px] items-end gap-1.5 border-b border-white/[0.08] pb-3">
+                    {[28, 36, 32, 44, 40, 52, 48, 62, 70, 66, 82, 96].map((h, i) => (
                       <div
                         key={i}
-                        className={`flex-1 rounded-t-md ${i >= 8 ? "bg-gradient-to-t from-blue-600 to-blue-400" : "bg-white/10"}`}
+                        className={`flex-1 rounded-t-[4px] rounded-b-[2px] ${i >= 7 ? "bg-gradient-to-b from-[#60a5fa] to-[#2563eb]" : "bg-white/[0.08]"}`}
                         style={{ height: `${h}%` }}
                       />
                     ))}
                   </div>
                 </div>
-                <div className="mt-6 grid grid-cols-3 gap-3">
+                <div className="mb-5 grid grid-cols-3 gap-3">
                   {[
                     { label: "Local pack", value: "#1" },
                     { label: "Avg. delivery", value: "10 days" },
                     { label: "Refund rate", value: "0%" },
                   ].map((s) => (
-                    <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-3 text-center">
-                      <p className="font-display text-lg font-bold text-white">{s.value}</p>
-                      <p className="text-[11px] text-slate-400">{s.label}</p>
+                    <div key={s.label} className="rounded-[10px] border border-white/[0.08] bg-[#1A2234] px-2 py-3.5 text-center">
+                      <p className="text-[1.1875rem] font-bold tabular-nums tracking-[-0.02em] text-[#F8FAFC]">{s.value}</p>
+                      <p className="mt-0.5 text-[0.75rem] text-[#94A3B8]">{s.label}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-5 space-y-2.5 border-t border-white/10 pt-5">
+                <div className="space-y-3">
                   {[
-                    { name: "Sarah M.", text: "Fast, professional, and the reviews look completely natural." },
-                    { name: "David K.", text: "Our map ranking jumped within two weeks of delivery." },
+                    { initials: "SM", name: "Sarah M.", text: "Clear reporting, fast onboarding, and steady local pack growth." },
+                    { initials: "DK", name: "David K.", text: "Our map ranking jumped within two weeks of delivery." },
                   ].map((r) => (
-                    <div key={r.name} className="flex items-start gap-3">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[10px] font-bold text-slate-200">
-                        {r.name.split(" ").map((w: string) => w[0]).join("")}
-                      </div>
+                    <div key={r.name} className="flex items-start gap-3 rounded-[10px] border border-white/[0.04] bg-white/[0.02] px-3 py-2.5">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#243047] text-[0.6875rem] font-semibold text-[#CBD5E1]">{r.initials}</div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-white">{r.name}</span>
-                          <span className="flex text-amber-400">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[0.8125rem] font-semibold text-[#F8FAFC]">{r.name}</span>
+                          <span className="flex text-[#F59E0B]">
                             {[...Array(5)].map((_, i) => <Star key={i} className="h-2.5 w-2.5 fill-current" />)}
                           </span>
                         </div>
-                        <p className="truncate text-[11px] text-slate-400">{r.text}</p>
+                        <p className="mt-0.5 text-[0.8125rem] leading-[1.45] text-[#94A3B8]">{r.text}</p>
                       </div>
                     </div>
                   ))}
-                </div>
-              </div>
-              <div className="absolute -left-4 -top-5 hidden items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-2.5 shadow-xl backdrop-blur sm:flex">
-                <TrendingUp className="h-4 w-4 text-emerald-400" />
-                <div>
-                  <p className="text-xs font-bold text-white">+24% visibility</p>
-                  <p className="text-[10px] text-slate-400">vs last month</p>
-                </div>
-              </div>
-              <div className="absolute -bottom-5 right-6 hidden items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-2.5 shadow-xl backdrop-blur sm:flex">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                <div>
-                  <p className="text-xs font-bold text-white">5 star reviews</p>
-                  <p className="text-[10px] text-slate-400">verified accounts</p>
                 </div>
               </div>
             </div>
@@ -165,9 +167,9 @@ export default async function HomePage() {
               { value: "98%", label: "On-time delivery" },
               { value: "24/7", label: "Expert support" },
             ].map((stat) => (
-              <div key={stat.label} className="bg-slate-950/80 px-6 py-5 text-center backdrop-blur">
-                <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-400">{stat.label}</p>
+              <div key={stat.label} className="bg-[#0B1120]/80 px-6 py-5 text-center backdrop-blur">
+                <p className="font-display text-2xl font-bold tabular-nums text-white">{stat.value}</p>
+                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#94A3B8]">{stat.label}</p>
               </div>
             ))}
           </div>
