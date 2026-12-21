@@ -5,9 +5,13 @@ import { db } from "@/db/drizzle";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { setAuthCookie, signSession } from "@/lib/auth";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
 
 export async function registerAction(formData: FormData) {
   "use server";
+  const ip = await getClientIp();
+  const rl = await rateLimit(`auth-register:${ip}`, 5, 900);
+  if (!rl.success) redirect("/register?error=limited");
   const parsed = registerSchema.safeParse({ name: formData.get("name"), email: formData.get("email"), phone: formData.get("phone"), password: formData.get("password") });
   if (!parsed.success) redirect("/register?error=invalid");
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, parsed.data.email)).limit(1);
@@ -21,6 +25,9 @@ export async function registerAction(formData: FormData) {
 
 export async function loginAction(formData: FormData) {
   "use server";
+  const ip = await getClientIp();
+  const rl = await rateLimit(`auth-login:${ip}`, 10, 900);
+  if (!rl.success) redirect("/login?error=limited");
   const parsed = loginSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   if (!parsed.success) redirect("/login?error=invalid");
   const [user] = await db.select().from(users).where(eq(users.email, parsed.data.email)).limit(1);

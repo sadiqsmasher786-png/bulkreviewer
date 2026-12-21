@@ -51,7 +51,7 @@ Consider adding a Content-Security-Policy once analytics/marketing scripts are f
 
 | Item | Status | Action |
 | --- | --- | --- |
-| Rate limiting on `/api/leads`, `/api/checkout`, login/register | Not implemented | Add Vercel KV/Upstash or Cloudflare rate limiting rules before heavy traffic |
+| Rate limiting on `/api/leads`, `/api/checkout`, login/register | Implemented | Postgres-backed limiter in `src/lib/rate-limit.ts` — see `doc/rate-limiting.md` for limits and Cloudflare edge rules |
 | Content-Security-Policy header | Not set | Add after auditing third-party scripts |
 | Turnstile bot protection | Optional env vars exist, `NEXT_PUBLIC_DISABLE_TURNSTILE=true` currently | Enable Turnstile keys on lead/checkout forms when ready |
 | Admin 2FA | Not implemented | Consider for the admin dashboard |

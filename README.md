@@ -29,6 +29,7 @@ npm run dev
 - `doc/caching-strategy.md` — per-route cache matrix and ISR strategy
 - `doc/edge-caching-cloudflare.md` — CDN caching setup and Cloudflare runbook
 - `doc/security.md` — security headers, auth, payments, and hardening checklist
+- `doc/rate-limiting.md` — app + Cloudflare rate limiting and bot protection
 - `doc/services-and-seo.md` — service catalog and SEO surfaces
 - `doc/payments-stripe.md` — Stripe checkout and webhook setup
 

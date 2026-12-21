@@ -6,6 +6,7 @@ import { checkoutSchema } from "@/lib/validators";
 import { getSession } from "@/lib/auth";
 import { getStripe } from "@/lib/stripe";
 import { formatMoney, publicRef } from "@/lib/utils";
+import { getClientIp, rateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 
 function stripeEnabled() {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
@@ -42,6 +43,10 @@ function buildWhatsAppMessage(order: any, pkg: any, paymentLabel: string) {
 }
 
 export async function POST(request: Request) {
+  const ip = await getClientIp();
+  const rl = await rateLimit(`checkout:${ip}`, 10, 3600);
+  if (!rl.success) return rateLimitedResponse(rl.resetAt);
+
   const form = await request.formData();
   const parsed = checkoutSchema.safeParse(Object.fromEntries(form.entries()));
   if (!parsed.success) return NextResponse.redirect(new URL("/services", request.url), 303);

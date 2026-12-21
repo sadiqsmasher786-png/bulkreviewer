@@ -151,6 +151,13 @@ export const siteConfig = pgTable("site_config", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+export const rateLimits = pgTable("rate_limits", {
+  key: varchar("key", { length: 255 }).primaryKey(),
+  count: integer("count").notNull().default(0),
+  resetAt: timestamp("reset_at").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 export const usersRelations = relations(users, ({ many }) => ({ orders: many(orders) }));
 export const serviceCategoriesRelations = relations(serviceCategories, ({ many }) => ({ services: many(services) }));
 export const servicesRelations = relations(services, ({ one, many }) => ({
