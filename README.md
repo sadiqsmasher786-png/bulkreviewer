@@ -1,4 +1,4 @@
-# BulkReviewer
+# BulkReviewer...
 
 Production-ready service-commerce website built with Next.js, React, Tailwind CSS, Neon Postgres, Drizzle ORM, Stripe, and Vercel.
 
