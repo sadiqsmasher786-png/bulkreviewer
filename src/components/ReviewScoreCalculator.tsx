@@ -7,7 +7,6 @@ const PLATFORMS = [
   { id: "google", name: "Google", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Displayed ratings round to the nearest tenth." },
   { id: "trustpilot", name: "Trustpilot", method: "bayesian" as const, price: 12, delivery: "7 to 14 days", note: "Bayesian average with 7 phantom reviews at 3.5 stars." },
   { id: "yelp", name: "Yelp", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Yelp filters reviews algorithmically, so not every review counts toward your score." },
-  { id: "tripadvisor", name: "TripAdvisor", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Ratings give more weight to recent reviews." },
   { id: "g2", name: "G2", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Simple star average across verified reviews." },
   { id: "google-play", name: "Google Play", method: "simple" as const, price: null, delivery: "3 to 7 days", note: "Pricing on request. Contact us for a quote." },
 ];

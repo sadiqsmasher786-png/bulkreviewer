@@ -33,8 +33,11 @@ export default function OpengraphImage() {
               position: "relative",
             }}
           >
-            <div style={{ position: "absolute", inset: "10px", background: "white", transform: "rotate(45deg)" }} />
-            <div style={{ position: "absolute", inset: "10px", background: "white" }} />
+            <div style={{ display: "flex", alignItems: "flex-end", gap: "5px", height: "34px" }}>
+              <div style={{ width: "8px", height: "14px", borderRadius: "4px", background: "white", opacity: 0.72 }} />
+              <div style={{ width: "8px", height: "22px", borderRadius: "4px", background: "white", opacity: 0.88 }} />
+              <div style={{ width: "8px", height: "32px", borderRadius: "4px", background: "white" }} />
+            </div>
           </div>
           <div style={{ fontSize: "34px", fontWeight: 700 }}>BulkReviewer</div>
         </div>

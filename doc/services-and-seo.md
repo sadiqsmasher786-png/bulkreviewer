@@ -2,7 +2,7 @@
 
 BulkReviewer is positioned as a service-commerce platform for:
 
-- Review growth: Google reviews, Trustpilot, Yelp, G2, Capterra, TripAdvisor, Chrome Web Store
+- Review growth: Google reviews, Trustpilot, Yelp, G2, Capterra, Chrome Web Store
 - Technical SEO and link building
 - Review monitoring and response
 - Android app testing and release QA

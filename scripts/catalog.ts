@@ -27,13 +27,12 @@ export const CATALOG = [
     categorySlug: "review-growth",
     name: "Multi-Platform Review Growth",
     slug: "multi-platform-review-growth",
-    summary: "Performance-based reviews for Google, Trustpilot, Yelp, Facebook & TripAdvisor.",
-    description: "Project-based reputation growth across Google, Trustpilot, Yelp, Facebook, and TripAdvisor. We charge per unique verified review delivered, with volume-based rates negotiable over WhatsApp. All work follows each platform's review policies. No fake reviews, no purchased accounts.",
+    summary: "Performance-based reviews for Google, Trustpilot, Yelp & Facebook.",
+    description: "Project-based reputation growth across Google, Trustpilot, Yelp, and Facebook. We charge per unique verified review delivered, with volume-based rates negotiable over WhatsApp. All work follows each platform's review policies. No fake reviews, no purchased accounts.",
     packages: [
       { name: "Trustpilot Reviews", slug: "trustpilot-reviews", priceCents: 1600, billingType: "performance", deliveryTime: "Ongoing", features: ["$16 per unique verified Trustpilot review", "Business profile optimization", "Review funnel setup", "Progress reporting"] },
       { name: "Yelp Reviews", slug: "yelp-reviews", priceCents: 1600, billingType: "performance", deliveryTime: "Ongoing", features: ["$16 per unique verified Yelp review", "Profile cleanup guidance", "Customer follow-up flow", "Monthly summary"] },
       { name: "Facebook Reviews", slug: "facebook-reviews", priceCents: 1600, billingType: "performance", deliveryTime: "Ongoing", features: ["$16 per unique verified Facebook review", "Page review link setup", "Follow-up templates", "Reporting dashboard"] },
-      { name: "TripAdvisor Reviews", slug: "tripadvisor-reviews", priceCents: 1600, billingType: "performance", deliveryTime: "Ongoing", features: ["$16 per unique verified TripAdvisor review", "Listing optimization", "Review collection flow", "Performance report"] },
     ],
   },
   {

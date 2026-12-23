@@ -6,16 +6,19 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
           <stop stopColor="#2563eb" />
           <stop offset="1" stopColor="#4f46e5" />
         </linearGradient>
-        <linearGradient id="bulkReviewerLogoStar" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="1" stopColor="#dbeafe" />
-        </linearGradient>
       </defs>
       <rect width="40" height="40" rx="10" fill="url(#bulkReviewerLogoBg)" />
       <rect width="40" height="40" rx="10" fill="white" opacity="0.08" />
+      <rect x="10" y="21" width="5" height="9" rx="2.5" fill="#ffffff" opacity="0.72" />
+      <rect x="17.5" y="15" width="5" height="15" rx="2.5" fill="#ffffff" opacity="0.88" />
+      <rect x="25" y="9" width="5" height="21" rx="2.5" fill="#ffffff" />
       <path
-        d="M20 8.5l3.1 6.7 7.3.8-5.4 5 1.4 7.2-6.4-3.6-6.4 3.6 1.4-7.2-5.4-5 7.3-.8z"
-        fill="url(#bulkReviewerLogoStar)"
+        d="M26.6 4.8l1.7 1.7 3.1-3.1"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

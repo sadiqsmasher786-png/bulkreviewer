@@ -6,7 +6,7 @@ import { ReviewScoreCalculator } from "@/components/ReviewScoreCalculator";
 export const metadata: Metadata = {
   title: "Review Score Calculator | Calculate 5 Star Reviews Needed for Any Platform",
   description:
-    "Calculate exactly how many 5 star reviews you need to reach your target rating on Google, Trustpilot, Yelp, TripAdvisor, and G2. Instant estimates with pricing and delivery times.",
+    "Calculate exactly how many 5 star reviews you need to reach your target rating on Google, Trustpilot, Yelp, G2, and Google Play. Instant estimates with pricing and delivery times.",
   keywords: [
     "review score calculator",
     "trustscore calculator",
@@ -24,7 +24,6 @@ const PLATFORMS_TABLE = [
   { platform: "Google", method: "Simple average with rounding", price: "$12", delivery: "7 to 14 days" },
   { platform: "G2", method: "Simple average", price: "$12", delivery: "7 to 14 days" },
   { platform: "Yelp", method: "Filtered average", price: "$12", delivery: "7 to 14 days" },
-  { platform: "TripAdvisor", method: "Weighted recency", price: "$12", delivery: "7 to 14 days" },
   { platform: "Google Play", method: "Simple average", price: "On request", delivery: "3 to 7 days" },
 ];
 
@@ -56,7 +55,7 @@ const jsonLd = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
-        "Calculate how many 5 star reviews you need to reach a target rating on Google, Trustpilot, Yelp, TripAdvisor, G2, and Google Play.",
+        "Calculate how many 5 star reviews you need to reach a target rating on Google, Trustpilot, Yelp, G2, and Google Play.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
     {
@@ -91,7 +90,7 @@ export default function ReviewScoreCalculatorPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
             Calculate exactly how many 5 star reviews you need to reach your target rating. Get instant estimates for
-            Google, Trustpilot, Yelp, TripAdvisor, G2, and Google Play, with pricing and delivery times included.
+            Google, Trustpilot, Yelp, G2, and Google Play, with pricing and delivery times included.
           </p>
         </div>
       </section>
@@ -121,7 +120,7 @@ export default function ReviewScoreCalculatorPage() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-950">Simple average</h3>
-                <p className="text-sm text-slate-500">Google, Yelp, G2, TripAdvisor, Google Play</p>
+                <p className="text-sm text-slate-500">Google, Yelp, G2, Google Play</p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-600">
