@@ -5,7 +5,8 @@ import { ArrowRight, BookOpen } from "lucide-react";
 export const metadata: Metadata = {
   title: "Resources | Free SEO Guides & Review Tools",
   description:
-    "Free tools and guides from BulkReviewer: review score calculator, local SEO playbook, Google review growth strategies, and platform comparisons.",
+    "Free tools and guides from BulkReviewer: review score calculator, technical SEO checklist, local SEO playbook, Google review growth strategies, and platform comparisons.",
+  keywords: ["seo resources", "review calculator", "technical seo checklist", "local seo guide", "google reviews guide"],
   alternates: { canonical: "/resources" },
 };
 
@@ -15,6 +16,12 @@ const RESOURCES = [
     title: "Review Score Calculator",
     description: "Calculate how many 5 star reviews you need to reach your target rating on any platform.",
     tag: "Free tool",
+  },
+  {
+    href: "/guides/technical-seo-checklist",
+    title: "Technical SEO Checklist",
+    description: "Crawlability, indexation, speed, schema, and measurement checks for any website.",
+    tag: "Guide",
   },
   {
     href: "/guides/google-reviews-local-seo",
@@ -37,7 +44,7 @@ const RESOURCES = [
   {
     href: "/services",
     title: "All services",
-    description: "Browse review growth, technical SEO, app testing, and software development packages.",
+    description: "Browse review growth, technical and local SEO, organic social growth, app testing, and software development packages.",
     tag: "Services",
   },
 ];

@@ -66,6 +66,49 @@ export const CATALOG = [
     ],
   },
   {
+    categorySlug: "technical-seo",
+    name: "Local SEO Growth",
+    slug: "local-seo-growth",
+    summary: "Google Business Profile, local pack, citations, and location page SEO.",
+    description: "Local SEO for businesses that need to show up in Google Maps, the local pack, and nearby searches. We improve profile completeness, NAP consistency, citations, location pages, review workflows, and local content signals. This is a project based service and ongoing retainers are quoted on WhatsApp.",
+    packages: [
+      { name: "Local SEO Setup", slug: "local-seo-setup", priceCents: 25000, billingType: "one_time", deliveryTime: "10 business days", features: ["Google Business Profile optimization", "NAP consistency check", "Citation cleanup list", "Location page checklist", "Review link and QR setup", "30 day local SEO plan"] },
+      { name: "Local SEO Growth Retainer", slug: "local-seo-growth-retainer", priceCents: 0, billingType: "custom_quote", deliveryTime: "Monthly", features: ["Ongoing citation work", "Local content support", "Review response workflow", "Competitor tracking", "Monthly local SEO report", "Custom pricing over WhatsApp"] },
+    ],
+  },
+  {
+    categorySlug: "technical-seo",
+    name: "Ecommerce SEO",
+    slug: "ecommerce-seo",
+    summary: "Product, collection, and category SEO for online stores.",
+    description: "SEO for ecommerce sites covering product and collection templates, keyword mapping, structured data, internal linking, faceted navigation cleanup, and indexation controls. Scope is confirmed after a short store review on WhatsApp.",
+    packages: [
+      { name: "Store SEO Audit", slug: "store-seo-audit", priceCents: 40000, billingType: "one_time", deliveryTime: "7 business days", features: ["Technical ecommerce audit", "Keyword and template map", "Schema recommendations", "Indexation and filter issues", "Prioritized fix list"] },
+      { name: "Ecommerce SEO Sprint", slug: "ecommerce-seo-sprint", priceCents: 90000, billingType: "one_time", deliveryTime: "20 business days", features: ["Metadata template rollout", "Product schema implementation", "Internal linking plan", "Redirect and canonical cleanup", "QA and reporting"] },
+    ],
+  },
+  {
+    categorySlug: "technical-seo",
+    name: "Content & Blog SEO",
+    slug: "content-blog-seo",
+    summary: "Keyword research, topical maps, and SEO content production.",
+    description: "Content led SEO support for blogs, service pages, and editorial sites. We build keyword clusters, content briefs, on page optimization plans, and publish ready SEO articles with internal links and metadata.",
+    packages: [
+      { name: "Content SEO Plan", slug: "content-seo-plan", priceCents: 20000, billingType: "one_time", deliveryTime: "5 business days", features: ["Keyword research", "Topical map", "30 day editorial calendar", "Content briefs", "Competitor gap notes"] },
+      { name: "SEO Content Pack", slug: "seo-content-pack", priceCents: 60000, billingType: "one_time", deliveryTime: "15 business days", features: ["4 SEO optimized articles", "Meta titles and descriptions", "Internal link plan", "Schema recommendations", "Editorial QA"] },
+    ],
+  },
+  {
+    categorySlug: "technical-seo",
+    name: "SEO Retainer",
+    slug: "seo-retainer",
+    summary: "Ongoing technical SEO, content, and reporting support.",
+    description: "A monthly SEO retainer for teams that need continuous monitoring, content support, technical upkeep, and reporting. Scope and pricing are customized on WhatsApp based on site size and goals.",
+    packages: [
+      { name: "Monthly SEO Retainer", slug: "monthly-seo-retainer", priceCents: 0, billingType: "custom_quote", deliveryTime: "Monthly", features: ["Technical SEO monitoring", "Content and metadata support", "Reporting dashboard", "Priority fixes", "Custom scope over WhatsApp"] },
+    ],
+  },
+  {
     categorySlug: "app-testing",
     name: "Android App Testing",
     slug: "android-app-testing",
@@ -139,6 +182,21 @@ export const CATALOG = [
     packages: [
       { name: "Business Website", slug: "business-website-package", priceCents: 180000, billingType: "one_time", deliveryTime: "20 business days", features: ["Custom design", "Responsive build", "SEO basics", "Launch support"] },
       { name: "Web App MVP", slug: "web-app-mvp", priceCents: 450000, billingType: "one_time", deliveryTime: "Custom", features: ["Product scope", "MVP development", "Auth/accounts", "Deployment support"] },
+    ],
+  },
+  {
+    categorySlug: "social-media-growth",
+    name: "Organic Social Growth",
+    slug: "organic-social-growth",
+    summary: "Organic profile SEO, content systems, and real audience growth for social accounts.",
+    description: "We help social accounts grow through compliant organic methods: profile SEO, keyword optimization, content pillars, posting workflows, engagement routines, and monthly reporting. Packages are structured around follower or subscriber goals for Instagram, Facebook, TikTok, LinkedIn, X, and YouTube. No purchased followers, fake engagement, bots, sub4sub, or engagement pods. Follower and subscriber targets are goals, not guarantees.",
+    packages: [
+      { name: "Organic Growth — Up to 5K Followers", slug: "organic-growth-5k-followers", priceCents: 10000, billingType: "one_time", deliveryTime: "30 days", features: ["One account profile SEO and keyword optimization", "Content pillars and 30 day posting plan", "Caption, hashtag, and hook templates", "Engagement and community workflow", "Weekly progress report", "No purchased followers or fake engagement"] },
+      { name: "Organic Growth — Up to 10K Followers", slug: "organic-growth-10k-followers", priceCents: 20000, billingType: "one_time", deliveryTime: "60 days", features: ["Everything in the 5K plan", "Deeper keyword and competitor research", "60 day content calendar", "Collaboration and outreach plan", "Bi weekly optimization reviews", "No purchased followers or fake engagement"] },
+      { name: "YouTube Growth — Up to 1K Subscribers", slug: "youtube-growth-1k-subscribers", priceCents: 10000, billingType: "one_time", deliveryTime: "45 days", features: ["Channel SEO and keyword optimization", "Title, description, and thumbnail checklist", "Content calendar for 12 videos", "Community tab and Shorts strategy", "Subscriber conversion report", "No sub4sub or fake views"] },
+      { name: "YouTube Growth — Up to 5K Subscribers", slug: "youtube-growth-5k-subscribers", priceCents: 20000, billingType: "one_time", deliveryTime: "90 days", features: ["Everything in the 1K plan", "Advanced keyword and niche research", "90 day upload and repurpose plan", "Collaboration outreach templates", "Monthly analytics review", "No sub4sub or fake views"] },
+      { name: "Content Engine Setup", slug: "social-content-engine-setup", priceCents: 15000, billingType: "one_time", deliveryTime: "5 to 7 days", features: ["Brand voice and content pillars", "30 post caption bank", "Hashtag and keyword bank", "Posting schedule template", "Engagement reply templates", "Platform-specific checklist"] },
+      { name: "Managed Organic Growth", slug: "managed-organic-social-growth", priceCents: 0, billingType: "custom_quote", deliveryTime: "Custom", features: ["Monthly organic growth retainer", "Multi account support", "Content production support", "Community management", "Custom reporting", "Quote on WhatsApp"] },
     ],
   },
 ];

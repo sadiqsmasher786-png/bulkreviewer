@@ -7,6 +7,8 @@ import { formatMoney } from "@/lib/utils";
 
 export const revalidate = 3600;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export async function generateStaticParams() {
   try {
     const all = await getPublishedServices();
@@ -46,9 +48,31 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const [service, config] = await Promise.all([getServiceBySlug(slug), getSiteConfig()]);
   if (!service) notFound();
   const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+  const fixedPricePackages = service.packages.filter((pkg: any) => !isQuoteOnly(pkg) && !isPerformance(pkg) && pkg.priceCents > 0);
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    serviceType: service.name,
+    description: service.description || service.summary,
+    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "BulkReviewer", url: siteUrl },
+    areaServed: "Worldwide",
+    ...(fixedPricePackages.length
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: (fixedPricePackages[0].currency || "usd").toUpperCase(),
+            lowPrice: Math.min(...fixedPricePackages.map((pkg: any) => pkg.priceCents)) / 100,
+            highPrice: Math.max(...fixedPricePackages.map((pkg: any) => pkg.priceCents)) / 100,
+            offerCount: fixedPricePackages.length,
+          },
+        }
+      : {}),
+  };
 
   return (
     <div className="container-x py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
       <div className="max-w-4xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Service</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">{service.name}</h1>

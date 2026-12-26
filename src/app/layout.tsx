@@ -10,16 +10,33 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BulkReviewer | Technical SEO, Review Growth, App Testing & Software Services",
+    default: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
     template: "%s | BulkReviewer",
   },
-  description: "BulkReviewer helps businesses grow with technical SEO, compliant review systems, Android app testing, POS software, and custom web development.",
+  description: "BulkReviewer helps businesses grow with Google review packages, technical and local SEO, organic social growth, Android app testing, POS software, and custom web development.",
+  keywords: [
+    "bulkreviewer",
+    "buy google reviews",
+    "technical seo",
+    "local seo",
+    "organic social growth",
+    "instagram growth",
+    "youtube subscribers",
+    "app testing",
+    "software development",
+  ],
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: "BulkReviewer",
+    title: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
+    description: "Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
+    description: "Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
+  },
 };
 
 export const viewport: Viewport = {
@@ -36,10 +53,14 @@ const jsonLd = {
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
       description:
-        "BulkReviewer helps businesses grow with Google review packages, technical SEO, app testing, and custom software services.",
+        "BulkReviewer helps businesses grow with Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
+      inLanguage: "en",
+      areaServed: "Worldwide",
+      knowsAbout: ["SEO", "local SEO", "review management", "social media growth", "app testing", "software development"],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
+        url: `${siteUrl}/contact`,
         availableLanguage: "English",
       },
     },
@@ -48,6 +69,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "BulkReviewer",
+      inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` },
     },
   ],
@@ -57,7 +79,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <body className="min-h-screen bg-white text-slate-900 antialiased">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {children}
       </body>
     </html>

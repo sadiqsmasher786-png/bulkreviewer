@@ -12,6 +12,7 @@ export async function syncCatalog() {
     { name: "Technical SEO", slug: "technical-seo", description: "Crawlability, speed, schema, and indexation improvements.", sortOrder: 2 },
     { name: "App Testing", slug: "app-testing", description: "Android QA, release validation, and regression testing.", sortOrder: 3 },
     { name: "Software Development", slug: "software-development", description: "POS systems, portals, and custom business software.", sortOrder: 4 },
+    { name: "Social Media Growth", slug: "social-media-growth", description: "Organic profile SEO, content systems, and real audience growth.", sortOrder: 5 },
   ];
 
   for (const category of categories) {

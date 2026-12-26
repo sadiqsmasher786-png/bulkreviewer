@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Code2, MessageSquareText, Search, Smartphone } from "lucide-react";
+import { Code2, MessageSquareText, Search, Share2, Smartphone } from "lucide-react";
 
 const categoryIcons: Record<string, any> = {
   "review-growth": MessageSquareText,
   "technical-seo": Search,
   "app-testing": Smartphone,
   "software-development": Code2,
+  "social-media-growth": Share2,
 };
 
 type Category = { id: number; name: string; slug: string };

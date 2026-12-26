@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "BulkReviewer | Review Growth, SEO & Software Services";
+export const alt = "BulkReviewer | Reviews, SEO, Social Growth & Software Services";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
           Grow trust, rankings, and revenue.
         </div>
         <div style={{ fontSize: "30px", color: "#93c5fd", marginTop: "28px", maxWidth: "820px", lineHeight: 1.4 }}>
-          Google reviews from $12 each, technical SEO, app testing, and custom software.
+          Google reviews from $12 each, technical and local SEO, organic social growth, app testing, and custom software.
         </div>
         <div style={{ display: "flex", gap: "16px", marginTop: "48px" }}>
           {["Verified delivery", "24/7 support", "Transparent pricing"].map((item) => (

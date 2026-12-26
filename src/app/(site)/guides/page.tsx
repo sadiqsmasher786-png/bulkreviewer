@@ -3,13 +3,21 @@ import type { Metadata } from "next";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Guides | Learn Local SEO, Review Growth, and Digital Marketing",
+  title: "Guides | Technical SEO, Local SEO, Review Growth & Digital Marketing",
   description:
-    "Practical guides on Google reviews, local SEO, review velocity, and online reputation. Learn what actually moves rankings and how to grow trust the right way.",
+    "Practical guides on technical SEO, Google reviews, local SEO, review velocity, app QA, and software delivery. Learn what actually moves rankings and how to grow trust the right way.",
+  keywords: ["seo guides", "technical seo checklist", "google reviews guide", "local seo guide", "review growth guide"],
   alternates: { canonical: "/guides" },
 };
 
 const GUIDES = [
+  {
+    href: "/guides/technical-seo-checklist",
+    title: "Technical SEO Checklist for Websites",
+    description:
+      "Crawlability, indexation, canonicals, sitemap, robots.txt, Core Web Vitals, structured data, and measurement in one practical checklist.",
+    tag: "SEO",
+  },
   {
     href: "/guides/google-reviews-local-seo",
     title: "How Google Reviews Affect Local SEO Rankings",
@@ -39,7 +47,7 @@ export default function GuidesPage() {
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Guides</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">
-          Practical guides for local SEO and review growth.
+          Practical guides for SEO, reviews, app QA, and software delivery.
         </h1>
         <p className="mt-4 text-lg leading-8 text-slate-600">
           Straightforward articles on what moves rankings, how reviews influence customer decisions, and how to grow

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Code2, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, Share2, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Buy Google Reviews, Technical SEO, App Testing & Software Services",
+  title: "Buy Google Reviews, SEO, Social Growth & Software Services",
   description:
-    "BulkReviewer helps businesses grow with Google review packages from $12 each, technical SEO, Android app testing, and custom software services. Verified delivery, transparent pricing, and 24/7 support.",
+    "BulkReviewer helps businesses grow with Google review packages from $12 each, technical and local SEO, organic Instagram, Facebook, and YouTube growth, Android app testing, POS software, and custom web development.",
+  keywords: ["buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development"],
   alternates: { canonical: "/" },
 };
 
@@ -52,7 +53,7 @@ export default async function HomePage() {
                 Grow trust, search visibility, and revenue with systems that actually work.
               </h1>
               <p className="mt-5 max-w-[54ch] text-[1.0625rem] font-normal leading-[1.62] text-[#CBD5E1]">
-                {brand} helps businesses improve technical SEO, build compliant review-growth systems, test Android apps, and launch custom software with confidence.
+                {brand} helps businesses improve technical and local SEO, build compliant review-growth systems, grow Instagram, Facebook, and YouTube organically, test Android apps, and launch custom software with confidence.
               </p>
               <p className="mt-3 max-w-[54ch] text-[0.9375rem] font-normal leading-[1.65] text-[#94A3B8]">
                 From Google review packages starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$12 each</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
@@ -198,10 +199,11 @@ export default async function HomePage() {
       </section>
 
       <section className="container-x py-20">
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {[
             { icon: Search, title: "Technical SEO", text: "Fix crawlability, speed, schema, and indexation issues that hold rankings back." },
             { icon: MessageSquareText, title: "Review growth", text: "Build compliant review funnels and reputation workflows for real customers." },
+            { icon: Share2, title: "Organic social growth", text: "Grow Instagram, Facebook, and YouTube with profile SEO, content systems, and real audience workflows." },
             { icon: Smartphone, title: "App testing", text: "Validate Android releases with practical QA and store-readiness support." },
             { icon: Code2, title: "Software development", text: "Custom POS systems, portals, and business software built around your workflow." },
           ].map((item: any) => (
