@@ -5,8 +5,8 @@ import { ArrowRight, BookOpen } from "lucide-react";
 export const metadata: Metadata = {
   title: "Guides | Technical SEO, Local SEO, Review Growth & Digital Marketing",
   description:
-    "Practical guides on technical SEO, Google reviews, local SEO, review velocity, app QA, and software delivery. Learn what actually moves rankings and how to grow trust the right way.",
-  keywords: ["seo guides", "technical seo checklist", "how to rank on google", "instagram growth guide", "facebook page growth", "android app testing", "app qa guide", "website development cost", "web infrastructure guide", "google reviews guide", "local seo guide", "review growth guide"],
+    "Practical guides on SEO, content writing, social media growth, app development and testing, website builds, and review growth. Learn what actually moves rankings and how to grow trust the right way.",
+  keywords: ["seo guides", "technical seo checklist", "how to rank on google", "instagram growth guide", "facebook page growth", "android app testing", "app qa guide", "website development cost", "web infrastructure guide", "instagram followers explained", "facebook page likes vs followers", "social media growth strategy", "android app development cost", "website redesign seo", "seo content writing", "google reviews guide", "local seo guide", "review growth guide"],
   alternates: { canonical: "/guides" },
 };
 
@@ -45,6 +45,48 @@ const GUIDES = [
     description:
       "What the $650 business website includes, how SEO and content writing are bundled, and the five layers of web infrastructure explained: domain and DNS, edge security, hosting, managed services, and CI/CD.",
     tag: "Development",
+  },
+  {
+    href: "/guides/instagram-followers-explained",
+    title: "Instagram Followers Explained: Real vs Fake, Quality vs Quantity",
+    description:
+      "What follower count actually means, how to spot fake followers, engagement rate benchmarks, and safe ways to grow an audience that converts.",
+    tag: "Social media",
+  },
+  {
+    href: "/guides/facebook-page-likes-vs-followers",
+    title: "Facebook Page Likes vs Followers: What Is the Difference?",
+    description:
+      "What page likes and followers actually mean in 2026, how the algorithm uses each metric, and the safest ways to grow both.",
+    tag: "Social media",
+  },
+  {
+    href: "/guides/social-media-growth-strategy",
+    title: "Social Media Growth Strategy: Instagram + Facebook for Small Business",
+    description:
+      "One content system that feeds both platforms, what each algorithm rewards, realistic timelines, and done for you pricing.",
+    tag: "Social media",
+  },
+  {
+    href: "/guides/android-app-development-cost",
+    title: "How Much Does Android App Development Cost? Full Price Breakdown",
+    description:
+      "What drives app pricing, hidden ongoing costs, realistic timelines, our $1,500 app package and $8,000 custom builds, and how to choose a developer.",
+    tag: "Development",
+  },
+  {
+    href: "/guides/website-redesign-seo-guide",
+    title: "Website Redesign SEO Guide: Rebuild Without Losing Rankings",
+    description:
+      "Redirect strategy, content migration, technical SEO checklist, timeline, and how to brief a developer so your Google rankings survive the rebuild.",
+    tag: "SEO",
+  },
+  {
+    href: "/guides/seo-content-writing-guide",
+    title: "SEO Content Writing: How to Write Content That Ranks on Google",
+    description:
+      "Search intent over keywords, E-E-A-T, structure, content briefs, publishing cadence, and our content SEO packages with honest pricing.",
+    tag: "Content",
   },
   {
     href: "/guides/technical-seo-checklist",

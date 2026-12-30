@@ -27,6 +27,12 @@ Long-form guides live under `src/app/(site)/guides/` and each ships with metadat
 - `/guides/facebook-page-growth` — Facebook algorithm, page setup, groups, Facebook SEO, Reels, authentic followers and likes, pricing
 - `/guides/android-app-testing-guide` — QA test types, pre release checklist, Play Store rejection reasons, app development pricing
 - `/guides/website-development-guide` — $650 business website package, $850 infrastructure bundle, domain/DNS, edge, hosting, managed services, CI/CD
+- `/guides/instagram-followers-explained` — real vs fake followers, engagement rate benchmarks, safe growth
+- `/guides/facebook-page-likes-vs-followers` — likes vs followers difference, algorithm signals, safe growth
+- `/guides/social-media-growth-strategy` — Instagram + Facebook combined strategy, repurposing, pricing
+- `/guides/android-app-development-cost` — app pricing drivers, hidden costs, timelines, $1,500 and $8,000 packages
+- `/guides/website-redesign-seo-guide` — redesign without losing rankings, redirects, content migration
+- `/guides/seo-content-writing-guide` — search intent, E-E-A-T, briefs, content packages ($200 plan, $600 pack)
 - `/guides/technical-seo-checklist` — crawlability, indexation, canonicals, Core Web Vitals, structured data
 - `/guides/google-reviews-local-seo` — review signals, local pack ranking, safe review growth
 - `/guides/app-development-guide` — app types, costs, process, and developer selection
