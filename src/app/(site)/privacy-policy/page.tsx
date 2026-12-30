@@ -49,8 +49,6 @@ const SECTIONS = [
     body: ["We do not sell your personal information. We share it only with the service providers needed to run the business:"],
     bullets: [
       "Stripe, for payment processing.",
-      "Neon, for database hosting.",
-      "Vercel, for website hosting and delivery.",
       "WhatsApp and Telegram, when you choose to contact or order through them.",
       "Professional advisers and authorities where required by law.",
     ],
