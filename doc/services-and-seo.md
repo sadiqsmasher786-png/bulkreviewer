@@ -14,9 +14,30 @@ Key SEO surfaces:
 
 - `/google-reviews` — sales landing page with packages, FAQ, and JSON-LD
 - `/services/[slug]` — per-service pages generated from the catalog
-- `/guides` — editorial guides (technical SEO checklist, local SEO, app development, project assistance)
+- `/guides` — editorial guide hub
 - `/tools/review-score-calculator` — interactive calculator with WebApplication schema
 - `sitemap.xml` (ISR, hourly) and `robots.txt` are generated automatically
+
+## Content guides
+
+Long-form guides live under `src/app/(site)/guides/` and each ships with metadata, keywords, canonical URL, Article and FAQPage JSON-LD, OG/Twitter cards, and a sitemap entry:
+
+- `/guides/seo-ranking-guide` — complete SEO playbook: technical foundations, keyword research, content, links, local SEO, timelines, pricing
+- `/guides/instagram-organic-growth` — Instagram algorithm, profile SEO, Reels, hashtags, engagement, authentic growth, pricing
+- `/guides/facebook-page-growth` — Facebook algorithm, page setup, groups, Facebook SEO, Reels, authentic followers and likes, pricing
+- `/guides/android-app-testing-guide` — QA test types, pre release checklist, Play Store rejection reasons, app development pricing
+- `/guides/website-development-guide` — $650 business website package, $850 infrastructure bundle, domain/DNS, edge, hosting, managed services, CI/CD
+- `/guides/technical-seo-checklist` — crawlability, indexation, canonicals, Core Web Vitals, structured data
+- `/guides/google-reviews-local-seo` — review signals, local pack ranking, safe review growth
+- `/guides/app-development-guide` — app types, costs, process, and developer selection
+- `/guides/assignment-project-guide` — briefs, pricing, timelines, and quality checks
+
+## Pricing notes (catalog source of truth: `scripts/catalog.ts`)
+
+- Mobile App package: $1,500 one time
+- Business Website package: $650 one time (design, build, on page SEO, content writing)
+- Website + Infrastructure Bundle: $850 one time (adds domain/DNS, hosting, SSL, CDN, backups, CI/CD)
+- Organic social growth: $100 up to 5K followers / 30 days, $200 up to 10K / 60 days, content engine $150
 
 ## Compliance note
 
