@@ -157,7 +157,7 @@ export const CATALOG = [
     description: "We design and build apps of every type: web applications, Android and iOS mobile apps, Progressive Web Apps, admin dashboards, APIs, and integrations. Every project starts with a clear scope, honest timeline, and fixed or milestone based pricing. Share your idea on WhatsApp or Telegram and we will recommend the right package.",
     packages: [
       { name: "Web Application", slug: "web-application-package", priceCents: 150000, billingType: "one_time", deliveryTime: "30 business days", features: ["Custom web app build", "Responsive UI", "Accounts and dashboard", "Deployment support", "30 days post launch support"] },
-      { name: "Mobile App", slug: "mobile-app-package", priceCents: 300000, billingType: "one_time", deliveryTime: "45 business days", features: ["Android and iOS app", "Native or cross platform build", "Backend and API", "App store submission support", "45 days post launch support"] },
+      { name: "Mobile App", slug: "mobile-app-package", priceCents: 150000, billingType: "one_time", deliveryTime: "45 business days", features: ["Android and iOS app", "Native or cross platform build", "Backend and API", "App store submission support", "45 days post launch support"] },
       { name: "Custom Business App", slug: "custom-business-app", priceCents: 800000, billingType: "one_time", deliveryTime: "Custom", features: ["Full discovery and architecture", "Multi module build", "Integrations and automations", "Team training", "Dedicated project manager"] },
     ],
   },
@@ -180,7 +180,8 @@ export const CATALOG = [
     summary: "High-performance marketing websites and web applications.",
     description: "Custom website and web app development with modern UI, CMS/admin options, SEO foundations, analytics, and deployment support. This is a project based service, so discuss your scope on WhatsApp.",
     packages: [
-      { name: "Business Website", slug: "business-website-package", priceCents: 180000, billingType: "one_time", deliveryTime: "20 business days", features: ["Custom design", "Responsive build", "SEO basics", "Launch support"] },
+      { name: "Business Website", slug: "business-website-package", priceCents: 65000, billingType: "one_time", deliveryTime: "15 business days", features: ["Custom design and responsive build", "On page SEO setup", "Content writing for key pages", "Contact forms and WhatsApp button", "Launch support"] },
+      { name: "Website + Infrastructure Bundle", slug: "website-infrastructure-bundle", priceCents: 85000, billingType: "one_time", deliveryTime: "20 business days", features: ["Everything in Business Website", "Domain registration and DNS setup", "Hosting and SSL certificate", "CDN caching and edge security", "Database and backups", "Monitoring and CI/CD pipeline"] },
       { name: "Web App MVP", slug: "web-app-mvp", priceCents: 450000, billingType: "one_time", deliveryTime: "Custom", features: ["Product scope", "MVP development", "Auth/accounts", "Deployment support"] },
     ],
   },

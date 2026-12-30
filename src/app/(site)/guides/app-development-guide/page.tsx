@@ -149,7 +149,7 @@ export default function AppDevelopmentGuidePage() {
           <h2 className="font-display text-2xl font-bold text-slate-950">Have an app idea?</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
             Tell us what you want to build and we will recommend the right approach, a realistic price, and a timeline.
-            Web apps start at $1,500, mobile apps at $3,000, and custom business software is scoped to your workflow.
+            Apps start at $1,500, and custom business software is scoped to your workflow.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link href="/services/app-development" className="btn-primary">

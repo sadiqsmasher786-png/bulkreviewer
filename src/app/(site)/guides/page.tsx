@@ -6,11 +6,46 @@ export const metadata: Metadata = {
   title: "Guides | Technical SEO, Local SEO, Review Growth & Digital Marketing",
   description:
     "Practical guides on technical SEO, Google reviews, local SEO, review velocity, app QA, and software delivery. Learn what actually moves rankings and how to grow trust the right way.",
-  keywords: ["seo guides", "technical seo checklist", "google reviews guide", "local seo guide", "review growth guide"],
+  keywords: ["seo guides", "technical seo checklist", "how to rank on google", "instagram growth guide", "facebook page growth", "android app testing", "app qa guide", "website development cost", "web infrastructure guide", "google reviews guide", "local seo guide", "review growth guide"],
   alternates: { canonical: "/guides" },
 };
 
 const GUIDES = [
+  {
+    href: "/guides/seo-ranking-guide",
+    title: "How to Rank #1 on Google: The Complete SEO Guide",
+    description:
+      "Technical SEO, keyword research, content strategy, backlinks, local SEO, and honest timelines — what actually moves rankings and what it costs to do it right.",
+    tag: "SEO",
+  },
+  {
+    href: "/guides/instagram-organic-growth",
+    title: "Instagram Followers & Organic Growth Guide",
+    description:
+      "Profile SEO, Reels strategy, hashtags, engagement systems, and authentic follower growth — why fake followers kill your reach and how to grow for real.",
+    tag: "Social media",
+  },
+  {
+    href: "/guides/facebook-page-growth",
+    title: "Facebook Page Growth: Likes, Followers & Organic Reach",
+    description:
+      "Page setup, content that earns comments, groups, Facebook SEO, and authentic followers and likes — with honest pricing and timelines.",
+    tag: "Social media",
+  },
+  {
+    href: "/guides/android-app-testing-guide",
+    title: "Android App Testing: QA, Release Checks & Play Store Approval",
+    description:
+      "The five test types every app needs, the pre release checklist, common store rejection reasons, real device testing, and honest pricing for QA and app development.",
+    tag: "App QA",
+  },
+  {
+    href: "/guides/website-development-guide",
+    title: "Website Development & Web Infrastructure: $650 Site, $850 Bundle",
+    description:
+      "What the $650 business website includes, how SEO and content writing are bundled, and the five layers of web infrastructure explained: domain and DNS, edge security, hosting, managed services, and CI/CD.",
+    tag: "Development",
+  },
   {
     href: "/guides/technical-seo-checklist",
     title: "Technical SEO Checklist for Websites",
