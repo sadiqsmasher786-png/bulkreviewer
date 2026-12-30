@@ -20,6 +20,7 @@ const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/guides/android-app-development-cost", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/website-redesign-seo-guide", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/seo-content-writing-guide", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/guides/buy-google-reviews-guide", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/technical-seo-checklist", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/google-reviews-local-seo", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/app-development-guide", priority: 0.7, changeFrequency: "monthly" },

@@ -96,6 +96,13 @@ const GUIDES = [
     tag: "SEO",
   },
   {
+    href: "/guides/buy-google-reviews-guide",
+    title: "How to Buy Google Reviews Safely: The Complete Guide",
+    description:
+      "What Google allows, fake review risks, review velocity, verified accounts, and honest pricing from $9 per review with gradual delivery.",
+    tag: "Review growth",
+  },
+  {
     href: "/guides/google-reviews-local-seo",
     title: "How Google Reviews Affect Local SEO Rankings",
     description:
