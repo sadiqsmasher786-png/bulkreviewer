@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Clock3, Lightbulb, MessageCircle, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Lightbulb, Star, TrendingUp } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "App Development Guide | Costs, Types, Process and What to Expect",
@@ -155,14 +156,10 @@ export default function AppDevelopmentGuidePage() {
             <Link href="/services/app-development" className="btn-primary">
               View app development packages <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20have%20an%20app%20idea%20I%27d%20like%20to%20discuss."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-            </a>
+            <WhatsAppButton
+              message="Hi, I have an app idea I'd like to discuss."
+              label="Chat on WhatsApp"
+            />
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Clock3, MessageCircle, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Star, TrendingUp } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "How Google Reviews Affect Local SEO Rankings | Complete Guide",
@@ -158,14 +159,10 @@ export default function GoogleReviewsGuidePage() {
             <Link href="/google-reviews" className="btn-primary">
               View Google review packages <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20local%20SEO%20guide%20and%20want%20to%20talk%20about%20reviews."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your local SEO guide and want to talk about reviews."
+              label="Chat on WhatsApp"
+            />
           </div>
         </div>
       </div>

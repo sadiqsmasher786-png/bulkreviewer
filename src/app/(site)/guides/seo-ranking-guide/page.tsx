@@ -6,12 +6,12 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  MessageCircle,
   Search,
   Send,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Complete SEO Guide: How to Rank First on Google | Technical, Content & Authority",
@@ -583,14 +583,10 @@ export default function SeoRankingGuidePage() {
             <Link href="/services" className="btn-primary">
               View all SEO services <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20SEO%20guide%20and%20want%20a%20free%20audit%20quote."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your SEO guide and want a free audit quote."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20SEO%20guide%20and%20want%20a%20free%20audit%20quote."
               target="_blank"

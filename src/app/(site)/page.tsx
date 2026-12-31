@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Code2, MessageCircle, MessageSquareText, MousePointerClick, PackageCheck, Search, Share2, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, MessageSquareText, MousePointerClick, PackageCheck, Search, Share2, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "Buy Google Reviews, SEO, Social Growth & Software Services",
@@ -185,7 +186,7 @@ export default async function HomePage() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
             { icon: MousePointerClick, step: "1", title: "Pick a package", text: "Browse services and choose a package that matches your goal, whether that is a fixed price or pay per review." },
-            { icon: MessageCircle, step: "2", title: "Send your order", text: "Check out instantly or send your order details straight to our WhatsApp for a custom quote." },
+            { icon: WhatsAppIcon, step: "2", title: "Send your order", text: "Check out instantly or send your order details straight to our WhatsApp for a custom quote." },
             { icon: PackageCheck, step: "3", title: "We deliver", text: "Our team confirms scope, completes the work, and shares reports and deliverables on time." },
           ].map((item: any) => (
             <div key={item.step} className="card relative p-6">

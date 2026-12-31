@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { getPublishedPackages, getServicePackageBySlug } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const revalidate = 3600;
 
@@ -88,7 +89,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
                 <button className="btn-primary w-full" type="submit">Continue to Stripe</button>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <button className="btn-primary" type="submit" name="contactChannel" value="whatsapp"><MessageCircle className="h-4 w-4" /> Send via WhatsApp</button>
+                  <button className="btn-primary" type="submit" name="contactChannel" value="whatsapp"><WhatsAppIcon className="h-4 w-4" /> Send via WhatsApp</button>
                   <button className="btn-secondary" type="submit" name="contactChannel" value="telegram"><Send className="h-4 w-4" /> Send via Telegram</button>
                 </div>
               )}

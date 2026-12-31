@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock3, MessageCircle, PackageCheck } from "lucide-react";
+import { CheckCircle2, Clock3, PackageCheck } from "lucide-react";
 import { getPublishedServices, getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const revalidate = 3600;
 
@@ -85,7 +86,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
           { icon: PackageCheck, title: "Choose a package", text: "Pick the package that matches your goal below." },
-          { icon: MessageCircle, title: "Send your order", text: "Checkout online or message us on WhatsApp with your details." },
+          { icon: WhatsAppIcon, title: "Send your order", text: "Checkout online or message us on WhatsApp with your details." },
           { icon: Clock3, title: "We deliver", text: "We confirm scope, complete the work, and share reports." },
         ].map((item: any) => (
           <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -119,7 +120,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {quoteOnly || isPerformance(pkg) ? (
                 <div className="mt-6 flex flex-col gap-3">
                   {whatsapp ? (
-                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><MessageCircle className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
+                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><WhatsAppIcon className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
                   ) : (
                     <Link href="/contact" className="btn-primary w-full">{isPerformance(pkg) ? "Contact us" : "Request custom quote"}</Link>
                   )}

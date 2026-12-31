@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Clock3, MessageCircle, Search, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Search, TrendingUp } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Technical SEO Checklist for Websites | Crawlability, Speed & Schema",
@@ -191,14 +192,10 @@ export default function TechnicalSeoChecklistPage() {
             <Link href="/services/local-seo-growth" className="btn-secondary">
               Explore local SEO
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20technical%20SEO%20checklist%20and%20want%20help%20with%20my%20website."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your technical SEO checklist and want help with my website."
+              label="Chat on WhatsApp"
+            />
           </div>
         </div>
       </div>

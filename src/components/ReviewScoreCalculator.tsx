@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Calculator, Info, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, Info, Star, TrendingUp } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const PLATFORMS = [
   { id: "google", name: "Google", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Displayed ratings round to the nearest tenth." },
@@ -143,12 +144,12 @@ export function ReviewScoreCalculator() {
             <span className="inline-flex items-center gap-1.5"><TrendingUp className="h-4 w-4 text-emerald-400" /> Rating moves to {target.toFixed(1)}</span>
           </div>
           <a
-            href="https://wa.me/447424129299?text=Hi%2C%20I%20used%20the%20review%20score%20calculator%20and%20want%20a%20quote."
+            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447424129299"}?text=Hi%2C%20I%20used%20the%20review%20score%20calculator%20and%20want%20a%20quote.`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary mt-6 w-full"
           >
-            <Calculator className="h-4 w-4" /> Get this plan on WhatsApp
+            <WhatsAppIcon className="h-4 w-4" /> Get this plan on WhatsApp
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>

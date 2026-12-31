@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const revalidate = 3600;
 
@@ -187,7 +188,7 @@ export default async function GoogleReviewsPage() {
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                <MessageCircle className="h-4 w-4" /> Start on WhatsApp
+                <WhatsAppIcon className="h-4 w-4" /> Start on WhatsApp
               </a>
               <a href={tgBase} target="_blank" rel="noopener noreferrer" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">
                 <Send className="h-4 w-4" /> Message on Telegram
@@ -258,7 +259,7 @@ export default async function GoogleReviewsPage() {
                     rel="noopener noreferrer"
                     className={`w-full ${pkg.popular ? "btn-primary" : "btn-secondary"}`}
                   >
-                    <MessageCircle className="h-4 w-4" /> Order on WhatsApp
+                    <WhatsAppIcon className="h-4 w-4" /> Order on WhatsApp
                   </a>
                   <a
                     href={tgBase}
@@ -440,7 +441,7 @@ export default async function GoogleReviewsPage() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                <MessageCircle className="h-4 w-4" /> Start WhatsApp Chat
+                <WhatsAppIcon className="h-4 w-4" /> Start WhatsApp Chat
               </a>
               <a href={tgBase} target="_blank" rel="noopener noreferrer" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">
                 <Send className="h-4 w-4" /> Message on Telegram

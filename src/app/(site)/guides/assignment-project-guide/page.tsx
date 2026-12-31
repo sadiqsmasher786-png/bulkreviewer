@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Clock3, Lightbulb, MessageCircle, ShieldCheck, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Lightbulb, ShieldCheck, Star, TrendingUp } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Assignment & Project Help Guide | How to Get Work Done Right",
@@ -145,14 +146,10 @@ export default function AssignmentProjectGuidePage() {
             <Link href="/services/assignment-project-assistance" className="btn-primary">
               View project packages <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20need%20help%20with%20an%20assignment%20or%20project.%20Here%20are%20my%20requirements."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-            </a>
+            <WhatsAppButton
+              message="Hi, I need help with an assignment or project. Here are my requirements."
+              label="Chat on WhatsApp"
+            />
           </div>
         </div>
       </div>

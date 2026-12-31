@@ -6,13 +6,13 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  MessageCircle,
   Search,
   Send,
   ShieldCheck,
   Star,
   TrendingUp,
 } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "How to Buy Google Reviews Safely: A Complete 2026 Guide",
@@ -391,14 +391,10 @@ export default function BuyGoogleReviewsGuidePage() {
             <Link href="/google-reviews" className="btn-primary">
               View Google review packages <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20Google%20reviews%20guide%20and%20want%20a%20free%20profile%20assessment."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your Google reviews guide and want a free profile assessment."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20Google%20reviews%20guide%20and%20want%20a%20free%20profile%20assessment."
               target="_blank"

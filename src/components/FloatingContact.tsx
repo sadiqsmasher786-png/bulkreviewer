@@ -1,5 +1,6 @@
-import { MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { getSiteConfig } from "@/lib/queries";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const FALLBACK_PHONE = "447424129299";
 
@@ -15,9 +16,10 @@ export async function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="group flex items-center gap-2 rounded-full bg-[#25D366] py-3 pl-4 pr-3 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+        className="group flex items-center gap-2 rounded-full py-3 pl-4 pr-3 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+        style={{ background: "var(--brand-whatsapp)" }}
       >
-        <MessageCircle className="h-5 w-5" />
+        <WhatsAppIcon className="h-5 w-5" />
         <span className="hidden text-sm font-bold sm:inline">WhatsApp</span>
       </a>
       <a

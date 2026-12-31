@@ -6,12 +6,12 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  MessageCircle,
   Send,
   ShieldCheck,
   Smartphone,
   TrendingUp,
 } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "How Much Does Android App Development Cost? Full 2026 Price Breakdown",
@@ -389,14 +389,10 @@ export default function AndroidAppDevelopmentCostPage() {
             <Link href="/services" className="btn-primary">
               View app development services <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20app%20development%20cost%20guide%20and%20want%20a%20quote."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your app development cost guide and want a quote."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20app%20development%20cost%20guide%20and%20want%20a%20quote."
               target="_blank"

@@ -7,11 +7,11 @@ import {
   CheckCircle2,
   Clock3,
   Instagram,
-  MessageCircle,
   Send,
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Instagram Organic Growth Guide: Real Followers, Reels & Search SEO",
@@ -544,14 +544,10 @@ export default function InstagramGrowthGuidePage() {
             <Link href="/services" className="btn-primary">
               View social growth services <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20Instagram%20growth%20guide%20and%20want%20a%20free%20profile%20audit."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your Instagram growth guide and want a free profile audit."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20Instagram%20growth%20guide%20and%20want%20a%20free%20profile%20audit."
               target="_blank"

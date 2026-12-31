@@ -6,12 +6,12 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  MessageCircle,
   Search,
   Send,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Website Redesign SEO Guide: Rebuild Without Losing Google Rankings",
@@ -404,14 +404,10 @@ export default function WebsiteRedesignSeoGuidePage() {
             <Link href="/services" className="btn-primary">
               View website packages <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20website%20redesign%20SEO%20guide%20and%20want%20a%20migration%20assessment."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your website redesign SEO guide and want a migration assessment."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20website%20redesign%20SEO%20guide%20and%20want%20a%20migration%20assessment."
               target="_blank"

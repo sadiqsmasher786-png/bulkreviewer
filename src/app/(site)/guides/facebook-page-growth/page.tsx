@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Clock3, Facebook, MessageCircle, Send, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Facebook, Send, TrendingUp } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Facebook Page Growth Guide 2026 | Likes, Followers & Organic Reach",
@@ -276,14 +277,10 @@ export default function FacebookGrowthGuidePage() {
             <Link href="/services" className="btn-primary">
               View social growth services <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://wa.me/447424129299?text=Hi%2C%20I%20read%20your%20Facebook%20growth%20guide%20and%20want%20a%20free%20page%20review."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
-            </a>
+            <WhatsAppButton
+              message="Hi, I read your Facebook growth guide and want a free page review."
+              label="WhatsApp us"
+            />
             <a
               href="https://t.me/447424129299?text=Hi%2C%20I%20read%20your%20Facebook%20growth%20guide%20and%20want%20a%20free%20page%20review."
               target="_blank"
