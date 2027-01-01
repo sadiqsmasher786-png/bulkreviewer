@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Buy Google Reviews, SEO, Social Growth & Software Services",
   description:
     "BulkReviewer helps businesses grow with Google review packages from $12 each, technical and local SEO, organic Instagram, Facebook, and YouTube growth, Android app testing, POS software, and custom web development.",
-  keywords: ["buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development"],
+  keywords: ["buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
   alternates: { canonical: "/" },
 };
 

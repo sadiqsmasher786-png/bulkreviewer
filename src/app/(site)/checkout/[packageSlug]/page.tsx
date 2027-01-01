@@ -89,7 +89,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
                 <button className="btn-primary w-full" type="submit">Continue to Stripe</button>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <button className="btn-primary" type="submit" name="contactChannel" value="whatsapp"><WhatsAppIcon className="h-4 w-4" /> Send via WhatsApp</button>
+                  <button className="btn-whatsapp" type="submit" name="contactChannel" value="whatsapp"><WhatsAppIcon className="h-4 w-4" /> Send via WhatsApp</button>
                   <button className="btn-secondary" type="submit" name="contactChannel" value="telegram"><Send className="h-4 w-4" /> Send via Telegram</button>
                 </div>
               )}

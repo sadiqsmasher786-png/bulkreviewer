@@ -35,7 +35,7 @@ npm run dev
 
 ## Content and SEO
 
-- Nine editorial guides under `/guides` covering SEO, Instagram growth, Facebook growth, app testing, website development, local SEO, app development, and project assistance — all with JSON-LD, FAQ schema, and sitemap entries.
+- Nineteen editorial guides under `/guides` covering SEO, Instagram and Facebook growth, app testing and release QA, app and website development, content writing, review growth, local SEO, and project assistance — all with JSON-LD, FAQ schema, and sitemap entries.
 - Service catalog and pricing live in `scripts/catalog.ts`; run `npx tsx scripts/sync-catalog.ts` after changing packages to update the database.
 
 ## Deploy on Vercel

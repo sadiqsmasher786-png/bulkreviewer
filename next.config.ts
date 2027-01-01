@@ -33,6 +33,16 @@ const DAY_CACHE_HEADERS = [
 
 const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt"];
 
+// Private routes must never be stored by a CDN or browser cache. Account and admin
+// pages already emit this via dynamic rendering; pinning it here guarantees API
+// responses (session config, checkout, leads, Stripe webhook) stay uncached even if
+// rendering mode changes later.
+const NO_STORE_HEADERS = [
+  { key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" },
+] as const;
+
+const NO_STORE_PATHS = ["/api/:path*", "/admin/:path*", "/account/:path*"];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
@@ -48,6 +58,10 @@ const nextConfig: NextConfig = {
       ...DAY_CACHE_PATHS.map((source) => ({
         source,
         headers: [...DAY_CACHE_HEADERS],
+      })),
+      ...NO_STORE_PATHS.map((source) => ({
+        source,
+        headers: [...NO_STORE_HEADERS],
       })),
     ];
   },

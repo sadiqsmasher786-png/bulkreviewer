@@ -24,6 +24,18 @@ const RESOURCES = [
     tag: "Guide",
   },
   {
+    href: "/guides/google-maps-setup-guide",
+    title: "Google Maps Setup for Your Business",
+    description: "Create and verify your Google Business Profile step by step, or order our $10 done for you setup.",
+    tag: "Guide",
+  },
+  {
+    href: "/guides/google-maps-ranking-guide",
+    title: "How to Rank Higher on Google Maps",
+    description: "Relevance, distance, and prominence explained with a practical 90 day optimization plan.",
+    tag: "Guide",
+  },
+  {
     href: "/guides/google-reviews-local-seo",
     title: "How Google Reviews Affect Local SEO Rankings",
     description: "What Google looks at in your reviews and how to grow your Google Business Profile safely.",

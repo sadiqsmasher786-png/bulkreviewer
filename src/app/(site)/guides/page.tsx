@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Guides | Technical SEO, Local SEO, Review Growth & Digital Marketing",
   description:
     "Practical guides on SEO, content writing, social media growth, app development and testing, website builds, and review growth. Learn what actually moves rankings and how to grow trust the right way.",
-  keywords: ["seo guides", "technical seo checklist", "how to rank on google", "instagram growth guide", "facebook page growth", "android app testing", "app qa guide", "website development cost", "web infrastructure guide", "instagram followers explained", "facebook page likes vs followers", "social media growth strategy", "android app development cost", "website redesign seo", "seo content writing", "google reviews guide", "local seo guide", "review growth guide"],
+  keywords: ["seo guides", "technical seo checklist", "how to rank on google", "instagram growth guide", "facebook page growth", "android app testing", "app qa guide", "website development cost", "web infrastructure guide", "instagram followers explained", "facebook page likes vs followers", "social media growth strategy", "android app development cost", "website redesign seo", "seo content writing", "google reviews guide", "local seo guide", "review growth guide", "google maps setup", "google business profile", "google maps ranking"],
   alternates: { canonical: "/guides" },
 };
 
@@ -37,6 +37,13 @@ const GUIDES = [
     title: "Android App Testing: QA, Release Checks & Play Store Approval",
     description:
       "The five test types every app needs, the pre release checklist, common store rejection reasons, real device testing, and honest pricing for QA and app development.",
+    tag: "App QA",
+  },
+  {
+    href: "/guides/android-release-qa-guide",
+    title: "Android Release QA: Pre Launch Testing from $20",
+    description:
+      "What a professional release QA engagement covers: smoke tests, crash reports, device compatibility, performance checks, store readiness, and the $20 entry package explained.",
     tag: "App QA",
   },
   {
@@ -101,6 +108,20 @@ const GUIDES = [
     description:
       "What Google allows, fake review risks, review velocity, verified accounts, and honest pricing from $9 per review with gradual delivery.",
     tag: "Review growth",
+  },
+  {
+    href: "/guides/google-maps-setup-guide",
+    title: "Google Maps Setup for Your Business: Complete Guide",
+    description:
+      "Create and verify your Google Business Profile step by step, avoid the mistakes that get listings suspended, or order our $10 done for you setup on WhatsApp or Telegram.",
+    tag: "Local SEO",
+  },
+  {
+    href: "/guides/google-maps-ranking-guide",
+    title: "How to Rank Higher on Google Maps: Local SEO Guide",
+    description:
+      "Relevance, distance, and prominence explained, plus profile optimization, reviews, photos, and citations that move you into the top 3.",
+    tag: "Local SEO",
   },
   {
     href: "/guides/google-reviews-local-seo",

@@ -147,7 +147,7 @@ export function ReviewScoreCalculator() {
             href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447424129299"}?text=Hi%2C%20I%20used%20the%20review%20score%20calculator%20and%20want%20a%20quote.`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-6 w-full"
+            className="btn-whatsapp mt-6 w-full"
           >
             <WhatsAppIcon className="h-4 w-4" /> Get this plan on WhatsApp
             <ArrowRight className="h-4 w-4" />

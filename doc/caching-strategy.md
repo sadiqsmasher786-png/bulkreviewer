@@ -15,7 +15,7 @@ How every route type on BulkReviewer is cached, what is deliberately never cache
 | `/_next/static/*` (hashed JS/CSS) | build assets | `public, max-age=31536000, immutable` | 1 year, never revalidated | 1 year immutable |
 | `/icon.svg`, `/favicon.ico`, `/manifest.webmanifest`, `/opengraph-image` | metadata assets | `public, max-age=31536000, immutable` (set in `next.config.ts`) | 1 year | 1 year immutable |
 | `/account*`, `/admin*` | dynamic | `private, no-cache, no-store` | never | never |
-| `/api/*` (checkout, leads, config, admin, stripe webhook) | dynamic | `private, no-cache, no-store` | never | never |
+| `/api/*` (checkout, leads, config, admin, stripe webhook) | dynamic | `private, no-cache, no-store, max-age=0, must-revalidate` (enforced in `next.config.ts`) | never | never |
 
 ## Rules that must never change
 

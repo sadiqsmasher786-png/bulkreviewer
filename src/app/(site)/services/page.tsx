@@ -8,8 +8,8 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Services | Reviews, SEO, Social Growth, App Testing & Software",
   description:
-    "Browse all BulkReviewer services: Google review packages from $12 each, review growth for Trustpilot and Yelp, organic social growth for Instagram, Facebook, and YouTube, technical, local, ecommerce, and content SEO, Android app testing, POS software, and custom web development.",
-  keywords: ["seo services", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development"],
+    "Browse all BulkReviewer services: Google Maps setup for $10 one time, Google review packages from $12 each, review growth for Trustpilot and Yelp, organic social growth for Instagram, Facebook, and YouTube, technical, local, ecommerce, and content SEO, Android app testing, POS software, and custom web development.",
+  keywords: ["seo services", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile setup"],
   alternates: { canonical: "/services" },
 };
 

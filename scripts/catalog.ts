@@ -78,6 +78,16 @@ export const CATALOG = [
   },
   {
     categorySlug: "technical-seo",
+    name: "Google Maps Setup for Your Business",
+    slug: "google-maps-setup",
+    summary: "Get your business on Google Maps with a complete Google Business Profile setup for $10 one time per business. Categories, photos, hours, description, and verification support included.",
+    description: "Get your business listed on Google Maps with a complete Google Business Profile setup for $10 one time payment per business. We create or claim your profile, pick the right primary and secondary categories, add your address, phone number, opening hours, website, service area, logo, cover photo, gallery images, and a keyword friendly description, then guide you through Google's verification until your listing is live. This is ideal for new shops, restaurants, clinics, salons, contractors, consultants, and service businesses that want to appear in local search and the map pack without the setup hassle. Order securely at checkout or message us on WhatsApp or Telegram with your business details and we will get you on the map.",
+    packages: [
+      { name: "Google Maps Setup", slug: "google-maps-setup-package", priceCents: 1000, billingType: "one_time", deliveryTime: "1 to 2 business days", features: ["Google Business Profile created or claimed", "Primary and secondary categories selected", "Address, phone, hours, and website added", "Service area or service list setup", "Logo, cover photo, and gallery images", "Keyword friendly business description", "Verification support until listing is live", "One time $10 payment, no subscription"] },
+    ],
+  },
+  {
+    categorySlug: "technical-seo",
     name: "Ecommerce SEO",
     slug: "ecommerce-seo",
     summary: "Product, collection, and category SEO for online stores.",

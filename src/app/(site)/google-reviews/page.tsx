@@ -187,7 +187,7 @@ export default async function GoogleReviewsPage() {
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Pay by bank transfer or PayPal</span>
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <WhatsAppIcon className="h-4 w-4" /> Start on WhatsApp
               </a>
               <a href={tgBase} target="_blank" rel="noopener noreferrer" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">
@@ -257,7 +257,7 @@ export default async function GoogleReviewsPage() {
                     href={`${waBase}?text=${encodeURIComponent(`Hi, I'd like to order the ${pkg.name} package for $${(pkg.priceCents / 100).toLocaleString()}. Please confirm availability and next steps.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full ${pkg.popular ? "btn-primary" : "btn-secondary"}`}
+                    className={`w-full ${pkg.popular ? "btn-whatsapp" : "btn-secondary"}`}
                   >
                     <WhatsAppIcon className="h-4 w-4" /> Order on WhatsApp
                   </a>
@@ -286,7 +286,7 @@ export default async function GoogleReviewsPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <a href={`${waBase}?text=${encodeURIComponent("Hi, I need a custom Google reviews package for 250+ reviews.")}`} target="_blank" rel="noopener noreferrer" className="btn-primary !px-5 !py-2.5 text-sm">
+            <a href={`${waBase}?text=${encodeURIComponent("Hi, I need a custom Google reviews package for 250+ reviews.")}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp !px-5 !py-2.5 text-sm">
               WhatsApp
             </a>
             <a href={tgBase} target="_blank" rel="noopener noreferrer" className="btn-secondary !px-5 !py-2.5 text-sm">
@@ -440,7 +440,7 @@ export default async function GoogleReviewsPage() {
               Message us now and we will reply within minutes.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a href={`${waBase}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <WhatsAppIcon className="h-4 w-4" /> Start WhatsApp Chat
               </a>
               <a href={tgBase} target="_blank" rel="noopener noreferrer" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">

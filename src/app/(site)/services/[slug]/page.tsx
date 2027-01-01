@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock3, PackageCheck } from "lucide-react";
+import { CheckCircle2, Clock3, PackageCheck, Send } from "lucide-react";
 import { getPublishedServices, getServiceBySlug, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -80,7 +80,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <p className="mt-4 text-lg leading-8 text-slate-600">{service.summary}</p>
         <div className="mt-8 rounded-3xl bg-slate-50 p-6 text-slate-700 leading-7">{service.description}</div>
         <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm leading-6 text-blue-900">
-          <strong>Project-based & negotiable.</strong> We improve your business presence with custom scope. Contact us on WhatsApp to discuss volume, timeline, and pricing.
+          <strong>Questions before you order?</strong> Message us on WhatsApp or Telegram to discuss scope, timeline, and pricing.
         </div>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -120,7 +120,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {quoteOnly || isPerformance(pkg) ? (
                 <div className="mt-6 flex flex-col gap-3">
                   {whatsapp ? (
-                    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary w-full"><WhatsAppIcon className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
+                    <>
+                      <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full"><WhatsAppIcon className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
+                      <a href={`https://t.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full"><Send className="h-4 w-4" /> {isPerformance(pkg) ? "Start on Telegram" : "Message on Telegram"}</a>
+                    </>
                   ) : (
                     <Link href="/contact" className="btn-primary w-full">{isPerformance(pkg) ? "Contact us" : "Request custom quote"}</Link>
                   )}

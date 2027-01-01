@@ -25,17 +25,29 @@ Notes:
 1. **Add the site** in the Cloudflare dashboard and pick the free plan.
 2. **DNS**: replace the records Vercel shows with the Cloudflare-provided ones, or delegate nameservers to Cloudflare. Keep Vercel as the origin.
 3. **SSL/TLS**: set encryption mode to **Full (strict)**. Vercel serves a valid certificate, so strict works.
-4. **Caching**: leave the default "respect origin" behavior. The origin `Cache-Control` headers above already produce the right edge TTLs. Do **not** enable "Cache Everything" for HTML — it would cache dynamic checkout and account pages.
+4. **Caching**: leave the default "respect origin" behavior. The origin `Cache-Control` headers above already produce the right edge TTLs. Do **not** enable a blanket "Cache Everything" page rule — it would cache dynamic checkout, account, admin, and API responses. Use the Cache Rules below instead so only public pages are edge cached.
 
-### Recommended Cache Rule (optional hardening)
+### Recommended Cache Rules
 
-Create a Cache Rule to guarantee dynamic paths bypass the cache even if headers change later:
+Cloudflare does **not** cache HTML pages by default, even when the origin sends `s-maxage`. To get every public page cached at the edge, create two Cache Rules (Caching → Cache Rules):
+
+**Rule 1: cache eligible public pages at the edge**
+
+- **Rule name**: `cache public pages at edge`
+- **When incoming requests match**: `Hostname` equals your domain AND `URI Path` does not match regex `^/(api|admin|account)/`
+- **Then**: Cache eligibility `Eligible for cache`, Edge TTL `Respect origin`
+
+With Edge TTL set to respect origin, Cloudflare uses the `s-maxage` values the app already sends: 1 hour fresh plus stale while revalidate for catalog pages, 1 year for static pages, and 1 day plus 7 day stale window for `sitemap.xml` and `robots.txt`.
+
+**Rule 2: bypass private routes**
 
 - **Rule name**: `bypass dynamic app routes`
 - **When incoming requests match**: `URI Path` matches regex `^/(api|admin|account)/`
 - **Then**: `Bypass cache`
 
-A second rule can pin long edge TTLs for static assets if you want to be explicit:
+The app also sends `Cache-Control: private, no-cache, no-store` on these paths from `next.config.ts`, so they stay uncached even if a rule is misconfigured.
+
+A third rule can pin long edge TTLs for static assets if you want to be explicit:
 
 - **When**: `URI Path` starts with `/_next/static/` or equals `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, `/favicon.ico`
 - **Edge TTL**: `1 year` (respect origin also works since the origin already sends it)
