@@ -214,6 +214,18 @@ const faqJsonLd = {
   })),
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bulkreviewer.com";
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+    { "@type": "ListItem", position: 2, name: "Guides", item: `${siteUrl}/guides` },
+    { "@type": "ListItem", position: 3, name: "How to Rank Higher on Google Maps", item: `${siteUrl}/guides/google-maps-ranking-guide` },
+  ],
+};
+
 export default function GoogleMapsRankingGuidePage() {
   return (
     <div className="container-x py-16">
@@ -224,6 +236,10 @@ export default function GoogleMapsRankingGuidePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="mx-auto max-w-3xl">
@@ -384,6 +400,22 @@ export default function GoogleMapsRankingGuidePage() {
                 <p className="mt-3 text-sm leading-7 text-slate-600">{f.a}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        <section aria-label="Related guides" className="mt-14">
+          <h2 className="font-display text-2xl font-bold text-slate-950 sm:text-3xl">Keep reading</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Link href="/guides/google-maps-setup-guide" className="card group p-5 transition hover:border-blue-200 hover:shadow-md">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Local SEO</p>
+              <p className="mt-2 font-bold text-slate-950 group-hover:text-blue-700">Google Maps Setup for Your Business</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">Create and verify your Google Business Profile step by step, or order our $10 setup.</p>
+            </Link>
+            <Link href="/guides/buy-google-reviews-guide" className="card group p-5 transition hover:border-blue-200 hover:shadow-md">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Review growth</p>
+              <p className="mt-2 font-bold text-slate-950 group-hover:text-blue-700">How to Buy Google Reviews Safely</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">What Google allows, pacing that protects your profile, and honest pricing.</p>
+            </Link>
           </div>
         </section>
 

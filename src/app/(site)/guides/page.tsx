@@ -146,9 +146,30 @@ const GUIDES = [
   },
 ];
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bulkreviewer.com";
+
+const collectionJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "BulkReviewer Guides",
+  description:
+    "Practical guides on SEO, content writing, social media growth, app development and testing, website builds, and review growth.",
+  url: `${siteUrl}/guides`,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: GUIDES.map((guide, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: guide.title,
+      url: `${siteUrl}${guide.href}`,
+    })),
+  },
+};
+
 export default function GuidesPage() {
   return (
     <div className="container-x py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c") }} />
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Guides</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">

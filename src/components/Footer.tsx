@@ -16,6 +16,7 @@ export async function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/services" className="hover:text-white">All services</Link></li>
             <li><Link href="/google-reviews" className="hover:text-white">Buy Google Reviews</Link></li>
+            <li><Link href="/services/google-maps-setup" className="hover:text-white">Google Maps setup $10</Link></li>
             <li><Link href="/services" className="hover:text-white">Review growth</Link></li>
             <li><Link href="/services" className="hover:text-white">Technical SEO</Link></li>
             <li><Link href="/services" className="hover:text-white">App testing</Link></li>
@@ -30,6 +31,8 @@ export async function Footer() {
             <li><Link href="/guides/facebook-page-growth" className="hover:text-white">Facebook growth</Link></li>
             <li><Link href="/guides/android-app-testing-guide" className="hover:text-white">App testing</Link></li>
             <li><Link href="/guides/website-development-guide" className="hover:text-white">Website development</Link></li>
+            <li><Link href="/guides/google-maps-setup-guide" className="hover:text-white">Google Maps setup</Link></li>
+            <li><Link href="/guides/google-maps-ranking-guide" className="hover:text-white">Maps ranking</Link></li>
           </ul>
         </div>
         <div>
