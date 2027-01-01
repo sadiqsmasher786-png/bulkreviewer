@@ -10,6 +10,7 @@ import { softwareGuides } from "./software";
 import { verticalGuides } from "./verticals";
 import { aiGuides } from "./ai";
 import { trendGuides } from "./trends";
+import { contentGuides } from "./content";
 
 export type { Guide, GuideSection, GuideFaq } from "./types";
 
@@ -52,6 +53,7 @@ export const DATA_GUIDES: Guide[] = [
   ...verticalGuides,
   ...aiGuides,
   ...trendGuides,
+  ...contentGuides,
 ];
 
 export function getDataGuideBySlug(slug: string): Guide | undefined {

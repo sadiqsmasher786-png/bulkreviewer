@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, Code2, MessageSquareText, MousePointerClick, PackageCheck, Search, Share2, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, MessageSquareText, MousePointerClick, PackageCheck, PenLine, Search, Share2, ShieldCheck, Smartphone, Star, TrendingUp, WalletCards } from "lucide-react";
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Websites, Android Apps, Google Reviews, SEO & Software Services",
   description:
     "BulkReviewer builds websites for restaurants, hotels, stores, clinics, and every industry from $300, Android apps from $1,500, plus Google review packages, local and technical SEO, organic social growth, and app testing.",
-  keywords: ["restaurant website design", "hotel website design", "business website packages", "android app development", "buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
+  keywords: ["restaurant website design", "hotel website design", "business website packages", "android app development", "buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "seo content writing", "website copywriting", "product description writing", "content writing services", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
   alternates: { canonical: "/" },
 };
 
@@ -268,6 +268,7 @@ export default async function HomePage() {
             { icon: Share2, title: "Organic social growth", text: "Grow Instagram, Facebook, and YouTube with profile SEO, content systems, and real audience workflows." },
             { icon: Smartphone, title: "App testing", text: "Validate Android releases with practical QA and store readiness support." },
             { icon: Code2, title: "Software development", text: "Custom POS systems, portals, and business software built around your workflow." },
+            { icon: PenLine, title: "Content writing", text: "SEO articles, website copy, and product descriptions that rank and convert." },
           ].map((item: any) => (
             <div key={item.title} className="card p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"><item.icon className="h-6 w-6" /></div>

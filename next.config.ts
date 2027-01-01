@@ -67,7 +67,23 @@ const ISR_EDGE_HEADERS = [
   { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
 ] as const;
 
-const ISR_EDGE_PATHS = ["/", "/services", "/services/:path*", "/google-reviews", "/checkout/:path*", "/guides", "/guides/:path*", "/blog", "/blog/:path*"];
+const ISR_EDGE_PATHS = [
+  "/",
+  "/services",
+  "/services/:path*",
+  "/google-reviews",
+  "/checkout/:path*",
+  "/guides",
+  "/guides/:path*",
+  "/blog",
+  "/blog/:path*",
+  "/about",
+  "/contact",
+  "/resources",
+  "/privacy-policy",
+  "/terms",
+  "/tools/:path*",
+];
 
 // Private routes must never be stored by a CDN or browser cache. Account and admin
 // pages already emit this via dynamic rendering; pinning it here guarantees API

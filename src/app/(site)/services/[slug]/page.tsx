@@ -142,7 +142,18 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   )}
                 </div>
               ) : (
-                <Link href={`/checkout/${pkg.slug}`} className="btn-primary mt-6 w-full">Buy package</Link>
+                <div className="mt-6 flex flex-col gap-3">
+                  <Link href={`/checkout/${pkg.slug}`} className="btn-primary w-full">Buy package</Link>
+                  {whatsapp ? (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-center text-xs font-medium text-slate-500">Prefer to chat first? Get a quote or ask questions.</p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I am interested in the ${pkg.name} package (${service.name}). Please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp justify-center !px-3 !py-2 text-xs"><WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp quote</a>
+                        <a href={`https://t.me/${telegram}?text=${encodeURIComponent(`Hi BulkReviewer, I am interested in the ${pkg.name} package (${service.name}). Please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary justify-center !px-3 !py-2 text-xs" style={{ background: "#229ED9", borderColor: "#229ED9", color: "#fff" }}><Send className="h-3.5 w-3.5" /> Telegram quote</a>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               )}
             </div>
           );

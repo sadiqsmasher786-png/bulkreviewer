@@ -849,6 +849,186 @@ const SEO_GROWTH_SERVICES: CatalogItem[] = [
   },
 ];
 
+const CONTENT_WRITING_SERVICES: CatalogItem[] = [
+  {
+    categorySlug: "content-writing",
+    name: "SEO Content Writing",
+    slug: "seo-content-writing",
+    summary: "SEO blog articles and content plans written to rank on Google and convert readers into customers.",
+    description: "Professional content writing for businesses that want Google traffic and pages that sell. We research keywords, match search intent, write in your brand voice, and deliver articles optimized for both search engines and real readers. Every order includes meta titles, meta descriptions, internal link suggestions, and one revision round. Message us on WhatsApp or Telegram for a custom quote.",
+    packages: [
+      {
+        name: "Blog Starter Pack",
+        slug: "blog-starter-pack",
+        priceCents: 24000,
+        billingType: "one_time",
+        deliveryTime: "10 business days",
+        features: [
+          "Keyword research and search intent mapping for your niche",
+          "4 SEO blog posts of 800 to 1200 words each",
+          "Meta title and meta description for every post",
+          "Internal linking suggestions and FAQ answers where useful",
+          "One revision round included",
+        ],
+      },
+      {
+        name: "Blog Growth Pack",
+        slug: "blog-growth-pack",
+        priceCents: 45000,
+        billingType: "one_time",
+        deliveryTime: "15 business days",
+        features: [
+          "Everything in the Blog Starter Pack",
+          "8 SEO blog posts plus a 30 day content calendar",
+          "Competitor content gap analysis",
+          "Category and service page copy refresh recommendations",
+          "Two revision rounds included",
+        ],
+      },
+      {
+        name: "Monthly Blog Retainer",
+        slug: "monthly-blog-retainer",
+        priceCents: 39900,
+        billingType: "monthly",
+        deliveryTime: "Monthly",
+        features: [
+          "4 SEO blog posts per month on a rolling calendar",
+          "Keyword performance review and topic refresh each month",
+          "Meta titles, descriptions, and internal links included",
+          "Direct WhatsApp and Telegram support channel",
+          "Cancel or pause any month",
+        ],
+      },
+    ],
+  },
+  {
+    categorySlug: "content-writing",
+    name: "Website Copywriting",
+    slug: "website-copywriting",
+    summary: "Conversion focused copy for homepages, service pages, landing pages, and sales pages.",
+    description: "Words decide whether a visitor stays or leaves. Our website copywriting service writes clear, persuasive copy for homepages, service pages, landing pages, and sales pages, built around your offer, your audience, and your goals. Every package includes headline options, CTA copy, and meta tags ready to publish. Message us on WhatsApp or Telegram to discuss your project.",
+    packages: [
+      {
+        name: "Landing Page Copy",
+        slug: "landing-page-copy",
+        priceCents: 18000,
+        billingType: "one_time",
+        deliveryTime: "5 business days",
+        features: [
+          "Headline, subhead, and hero section copy",
+          "Benefit led body sections and objection handling",
+          "FAQ section and call to action copy",
+          "Meta title and meta description included",
+          "One revision round included",
+        ],
+      },
+      {
+        name: "Website Copy Package",
+        slug: "website-copy-package",
+        priceCents: 55000,
+        billingType: "one_time",
+        deliveryTime: "15 business days",
+        features: [
+          "Homepage, about, services, and contact page copy",
+          "One additional landing or service page",
+          "Conversion focused headlines and CTAs on every page",
+          "Meta titles and descriptions for all pages",
+          "Two revision rounds included",
+        ],
+      },
+      {
+        name: "Sales Page Copy",
+        slug: "sales-page-copy",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Custom",
+        features: [
+          "Long form sales page built around your offer",
+          "Story, proof, and objection handling sections",
+          "Guarantee, pricing, and FAQ copy",
+          "Two revision rounds included",
+          "Quoted per project on WhatsApp or Telegram",
+        ],
+      },
+    ],
+  },
+  {
+    categorySlug: "content-writing",
+    name: "Product Description Writing",
+    slug: "product-description-writing",
+    summary: "SEO product descriptions and category copy for online stores that need to rank and sell.",
+    description: "For ecommerce stores, generic product copy kills conversions and rankings. We write unique, benefit focused product descriptions with natural keyword placement, plus category page copy that helps collections rank. Delivered in batches with consistent brand voice. Message us on WhatsApp or Telegram for a quote on your catalog size.",
+    packages: [
+      {
+        name: "50 Product Descriptions",
+        slug: "50-product-descriptions",
+        priceCents: 22000,
+        billingType: "one_time",
+        deliveryTime: "7 business days",
+        features: [
+          "50 unique product descriptions of 120 to 200 words",
+          "Natural keyword placement for product search",
+          "Benefit focused copy with feature details",
+          "Consistent brand voice across the batch",
+          "One revision round included",
+        ],
+      },
+      {
+        name: "Ecommerce Copy Pack",
+        slug: "ecommerce-copy-pack",
+        priceCents: 48000,
+        billingType: "one_time",
+        deliveryTime: "15 business days",
+        features: [
+          "100 product descriptions",
+          "10 category page descriptions with intro copy",
+          "Meta titles and descriptions for priority pages",
+          "Alt text suggestions for product images",
+          "Two revision rounds included",
+        ],
+      },
+      {
+        name: "Monthly Product Copy",
+        slug: "monthly-product-copy",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Monthly",
+        features: [
+          "Ongoing product and category copy for new listings",
+          "Seasonal refresh of top selling product pages",
+          "Consistent voice and keyword mapping",
+          "Monthly delivery report",
+          "Priced per catalog size on WhatsApp or Telegram",
+        ],
+      },
+    ],
+  },
+  {
+    categorySlug: "content-writing",
+    name: "Content Writing Retainer",
+    slug: "content-writing-retainer",
+    summary: "A dedicated writer for your blog, website, and marketing channels on a monthly retainer.",
+    description: "A content retainer gives your business a consistent publishing schedule without hiring in house. We assign a dedicated writer, build a monthly content calendar across your blog, website, and marketing channels, and deliver everything with SEO basics included. Scope and pricing are confirmed on WhatsApp or Telegram based on your volume.",
+    packages: [
+      {
+        name: "Monthly Content Retainer",
+        slug: "monthly-content-retainer",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Monthly",
+        features: [
+          "Dedicated writer assigned to your account",
+          "Monthly content calendar across blog and website",
+          "Blog posts, web copy updates, and channel content",
+          "SEO basics on every piece: titles, headings, links",
+          "Direct WhatsApp and Telegram support",
+          "Custom scope and pricing confirmed on WhatsApp",
+        ],
+      },
+    ],
+  },
+];
+
 export const CATALOG = [
   {
     categorySlug: "review-growth",
@@ -1065,4 +1245,5 @@ export const CATALOG = [
   ...ANDROID_APP_SERVICES,
   ...AI_AUTOMATION_SERVICES,
   ...SEO_GROWTH_SERVICES,
+  ...CONTENT_WRITING_SERVICES,
 ];
