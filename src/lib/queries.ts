@@ -67,6 +67,15 @@ export async function getOrderForUser(userId: number, publicRefValue: string) {
   return { order, package: pkg ?? null, invoice: invoice ?? null };
 }
 
+export async function getOrderByTrackingToken(trackingToken: string) {
+  if (!db) return null;
+  const [order] = await db.select().from(orders).where(eq(orders.trackingToken, trackingToken)).limit(1);
+  if (!order) return null;
+  const [pkg] = await db.select().from(servicePackages).where(eq(servicePackages.id, order.packageId)).limit(1);
+  const [invoice] = await db.select().from(invoices).where(eq(invoices.orderId, order.id)).limit(1);
+  return { order, package: pkg ?? null, invoice: invoice ?? null };
+}
+
 export async function getAdminOverview() {
   if (!db) return { leadCount: 0, orderCount: 0, paidOrderCount: 0, recentOrders: emptyArray, recentLeads: emptyArray };
   const [leadCount] = await db.select({ value: count() }).from(leads);

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
     template: "%s | BulkReviewer",
   },
-  description: "BulkReviewer helps businesses grow with websites for restaurants, hotels, and every industry, Android app development, Google review packages, technical and local SEO, organic social growth, and app testing.",
+  description: "BulkReviewer helps businesses grow with websites for restaurants, hotels, and every industry, Android app development, Google review growth systems, technical and local SEO, organic social growth, and app testing.",
   keywords: [
     "bulkreviewer",
     "restaurant website design",
@@ -34,12 +34,12 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "BulkReviewer",
     title: "BulkReviewer | Websites, Android Apps, Reviews, SEO & Software Services",
-    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google reviews, local SEO, and organic social growth.",
+    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google review growth systems, local SEO, and organic social growth.",
   },
   twitter: {
     card: "summary_large_image",
     title: "BulkReviewer | Websites, Android Apps, Reviews, SEO & Software Services",
-    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google reviews, local SEO, and organic social growth.",
+    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google review growth systems, local SEO, and organic social growth.",
   },
 };
 
@@ -57,7 +57,7 @@ const jsonLd = {
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
       description:
-        "BulkReviewer helps businesses grow with Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
+        "BulkReviewer helps businesses grow with Google review growth systems, technical and local SEO, organic social growth, app testing, and custom software services.",
       inLanguage: "en",
       areaServed: "Worldwide",
       knowsAbout: ["website development", "restaurant websites", "hotel websites", "android app development", "SEO", "local SEO", "review management", "social media growth", "app testing", "software development"],

@@ -55,8 +55,8 @@ const RESOURCES = [
   },
   {
     href: "/google-reviews",
-    title: "Buy Google Reviews",
-    description: "Verified Google reviews from $12 each with gradual delivery and 24/7 support.",
+    title: "Google Review Growth",
+    description: "Safe review systems from $300 with Google Business Profile optimization, QR kits, and WhatsApp follow up.",
     tag: "Service",
   },
   {

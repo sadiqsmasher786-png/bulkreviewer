@@ -145,7 +145,7 @@ const SECTIONS = [
       "Content Engine Setup: $150 one time, delivered in 5 to 7 days. Brand voice, content pillars, 30 post captions, hashtag and keyword bank, posting schedule, and reply templates.",
       "Authentic Follower & Like Packages: custom pricing based on page size and niche, message us on WhatsApp or Telegram for a quote and delivery timeline.",
       "Managed Organic Growth: monthly retainer for multi page or hands-off growth, custom quote on WhatsApp.",
-      "Facebook Reviews: $16 per unique verified review, ongoing, pairs perfectly with page growth to build trust with new visitors.",
+      "Facebook Recommendations: custom quote, request flows for real customers that pair with page growth to build trust with new visitors.",
     ],
   },
 ];

@@ -4,9 +4,9 @@ import { ArrowRight, CheckCircle2, Clock3, Info, Lightbulb, MessageCircle, Sigma
 import { ReviewScoreCalculator } from "@/components/ReviewScoreCalculator";
 
 export const metadata: Metadata = {
-  title: "Review Score Calculator | Calculate 5 Star Reviews Needed for Any Platform",
+  title: "Review Score Calculator | Calculate Reviews Needed for Any Platform",
   description:
-    "Calculate exactly how many 5 star reviews you need to reach your target rating on Google, Trustpilot, Yelp, G2, and Google Play. Instant estimates with pricing and delivery times.",
+    "Calculate exactly how many 5 star reviews you need to reach your target rating on Google, Trustpilot, Yelp, G2, and Google Play. Instant estimates with safe growth options.",
   keywords: [
     "review score calculator",
     "trustscore calculator",
@@ -20,17 +20,17 @@ export const metadata: Metadata = {
 };
 
 const PLATFORMS_TABLE = [
-  { platform: "Trustpilot", method: "Bayesian, 7 phantom reviews", price: "$12", delivery: "7 to 14 days" },
-  { platform: "Google", method: "Simple average with rounding", price: "$12", delivery: "7 to 14 days" },
-  { platform: "G2", method: "Simple average", price: "$12", delivery: "7 to 14 days" },
-  { platform: "Yelp", method: "Filtered average", price: "$12", delivery: "7 to 14 days" },
-  { platform: "Google Play", method: "Simple average", price: "On request", delivery: "3 to 7 days" },
+  { platform: "Trustpilot", method: "Bayesian, 7 phantom reviews", price: "Custom quote", delivery: "Steady weekly" },
+  { platform: "Google", method: "Simple average with rounding", price: "From $300", delivery: "Steady weekly" },
+  { platform: "G2", method: "Simple average", price: "Custom quote", delivery: "Steady weekly" },
+  { platform: "Yelp", method: "Filtered average", price: "Custom quote", delivery: "Steady weekly" },
+  { platform: "Google Play", method: "Simple average", price: "Custom quote", delivery: "Custom pace" },
 ];
 
 const FAQS = [
   {
     q: "How does the review score calculator work?",
-    a: "Enter your current rating, your total review count, and your target rating. The calculator works out how many new 5 star reviews are needed to reach that target using the platform's scoring method, then estimates the cost at our standard rate.",
+    a: "Enter your current rating, your total review count, and your target rating. The calculator works out how many new 5 star reviews are needed to reach that target using the platform's scoring method, then shows the safest growth option for that volume.",
   },
   {
     q: "Why does Trustpilot need more reviews than other platforms?",
@@ -90,7 +90,7 @@ export default function ReviewScoreCalculatorPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
             Calculate exactly how many 5 star reviews you need to reach your target rating. Get instant estimates for
-            Google, Trustpilot, Yelp, G2, and Google Play, with pricing and delivery times included.
+            Google, Trustpilot, Yelp, G2, and Google Play, with safe growth options and delivery pace included.
           </p>
         </div>
       </section>
@@ -168,7 +168,7 @@ export default function ReviewScoreCalculatorPage() {
                 <tr>
                   <th className="px-5 py-3 font-bold">Platform</th>
                   <th className="px-5 py-3 font-bold">Scoring method</th>
-                  <th className="px-5 py-3 font-bold">Price per review</th>
+                  <th className="px-5 py-3 font-bold">Growth option</th>
                   <th className="px-5 py-3 font-bold">Delivery</th>
                 </tr>
               </thead>
@@ -187,7 +187,7 @@ export default function ReviewScoreCalculatorPage() {
           <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-slate-500">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
             Google rounds displayed ratings to the nearest tenth. Yelp filters reviews algorithmically, so not all
-            reviews count toward the displayed score. Trustpilot's Bayesian model means new businesses need more
+            reviews count toward the displayed score. Trustpilot&apos;s Bayesian model means new businesses need more
             reviews to move their score.
           </p>
         </div>
@@ -249,12 +249,12 @@ export default function ReviewScoreCalculatorPage() {
           <div className="relative">
             <h2 className="font-display text-3xl font-bold">Ready to hit your target rating?</h2>
             <p className="mx-auto mt-4 max-w-xl text-slate-300">
-              Pick a package and we will deliver verified reviews at a natural pace. For Google reviews, packages start
-              at $12 each with volume pricing on larger orders.
+              Pick a package and we will help you collect real customer reviews at a natural pace. For Google review
+              growth, fixed systems start at $300, with a $10 Maps setup if you want to start small.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link href="/google-reviews" className="btn-primary">
-                Buy Google Reviews <ArrowRight className="h-4 w-4" />
+                Google review growth <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/services" className="btn-secondary !bg-white/10 !text-white !border-white/20 hover:!bg-white/15">
                 All services

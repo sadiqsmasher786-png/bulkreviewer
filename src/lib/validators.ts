@@ -23,6 +23,7 @@ export const leadSchema = z.object({
   serviceInterest: z.string().trim().max(180).optional().or(z.literal("")),
   message: z.string().trim().min(10).max(5000),
   sourcePage: z.string().trim().max(220).optional().or(z.literal("")),
+  turnstileToken: z.string().trim().max(2048).optional().or(z.literal("")),
 });
 
 export const checkoutSchema = z.object({
@@ -34,6 +35,7 @@ export const checkoutSchema = z.object({
   notes: z.string().trim().max(3000).optional().or(z.literal("")),
   contactChannel: z.enum(["whatsapp", "telegram"]).optional(),
   paymentMethod: z.enum(["bank_transfer", "paypal"]).optional(),
+  turnstileToken: z.string().trim().max(2048).optional().or(z.literal("")),
 });
 
 export const servicePackageSchema = z.object({

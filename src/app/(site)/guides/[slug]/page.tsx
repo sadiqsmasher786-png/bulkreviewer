@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3 } from "lucide
 import { DYNAMIC_GUIDES, getDataGuideBySlug, STATIC_GUIDE_SLUGS } from "@/data/guides";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TelegramButton } from "@/components/TelegramButton";
+import { GuideOfferBox } from "@/components/GuideOfferBox";
 
 // Guides are content pages: prerender once and let the CDN serve them from the
 // edge for a week, revalidating in the background afterwards.
@@ -120,6 +121,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
           ))}
         </div>
+
+        <GuideOfferBox category={guide.tag} slug={guide.slug} />
 
         <section className="mt-14">
           <h2 className="font-display text-2xl font-bold text-slate-950 sm:text-3xl">Frequently asked questions</h2>

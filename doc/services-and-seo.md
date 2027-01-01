@@ -38,7 +38,7 @@ Long-form guides live under `src/app/(site)/guides/` and each ships with metadat
 - `/guides/google-reviews-local-seo` — review signals, local pack ranking, safe review growth
 - `/guides/app-development-guide` — app types, costs, process, and developer selection
 - `/guides/assignment-project-guide` — briefs, pricing, timelines, and quality checks
-- `/guides/buy-google-reviews-guide` — safe review buying, fake review risks, pacing, review packages ($9 to $12 per review)
+- `/guides/buy-google-reviews-guide`: safe review buying, fake review risks, pacing, Google review growth systems from $300
 - `/guides/google-maps-setup-guide` — Google Business Profile creation, verification, categories, photos, mistakes, $10 done for you setup
 - `/guides/google-maps-ranking-guide` — relevance, distance, and prominence, profile optimization, reviews, citations, 90 day plan
 

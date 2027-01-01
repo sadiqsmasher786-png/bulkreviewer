@@ -132,7 +132,7 @@ const SECTIONS: GuideSection[] = [
     },
     callout: {
       label: "Review pacing",
-      text: "Whatever method you use to grow reviews, pace matters more than speed. A steady flow of genuine reviews over weeks looks natural. A sudden burst of dozens in a few days looks manipulated and can get reviews filtered. Our review packages are built around gradual delivery for exactly this reason.",
+      text: "Whatever method you use to grow reviews, pace matters more than speed. A steady flow of genuine reviews over weeks looks natural. A sudden burst of dozens in a few days looks manipulated and can get reviews filtered. Our review systems are built to help real customers leave reviews at a natural pace.",
     },
   },
   {
@@ -178,7 +178,7 @@ const FAQS = [
   },
   {
     q: "Do paid reviews help Maps ranking?",
-    a: "Genuine reviews from real customers are the safest and most durable path. Managed review growth can accelerate the process when it is delivered gradually with verified accounts and varied content, which is exactly how our review packages work. Bulk fake reviews are detected and removed, and can get your profile suspended.",
+    a: "Genuine reviews from real customers are the safest and most durable path. A compliant review system can accelerate the process by making it easy for customers to leave honest feedback at a natural pace. Bulk fake reviews are detected and removed, and can get your profile suspended.",
   },
   {
     q: "What is the difference between Google Maps and the local pack?",
@@ -415,8 +415,8 @@ export default function GoogleMapsRankingGuidePage() {
             </Link>
             <Link href="/guides/buy-google-reviews-guide" className="card group p-5 transition hover:border-blue-200 hover:shadow-md">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Review growth</p>
-              <p className="mt-2 font-bold text-slate-950 group-hover:text-blue-700">How to Buy Google Reviews Safely</p>
-              <p className="mt-1 text-sm leading-6 text-slate-600">What Google allows, pacing that protects your profile, and honest pricing.</p>
+              <p className="mt-2 font-bold text-slate-950 group-hover:text-blue-700">Is Buying Google Reviews Safe?</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">Why fake reviews backfire and how a safer system works.</p>
             </Link>
           </div>
         </section>

@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/data/blog";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TelegramButton } from "@/components/TelegramButton";
+import { GuideOfferBox } from "@/components/GuideOfferBox";
 
 // Blog posts are content pages: prerender once and let the CDN serve them from
 // the edge for a week, revalidating in the background afterwards.
@@ -122,6 +123,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </section>
           ))}
         </div>
+
+        <GuideOfferBox category={post.category} slug={post.slug} />
 
         {post.faqs?.length ? (
           <section className="mt-14">

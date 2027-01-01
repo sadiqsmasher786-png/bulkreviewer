@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
 import { buildEnvTelegramUrl, buildEnvWhatsAppUrl } from "@/lib/contact-links";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { TurnstileField } from "@/components/TurnstileField";
 
 const PROJECT_TYPES = [
   "Restaurant Website",
@@ -184,6 +185,7 @@ export function LeadCaptureForm({
           placeholder="Business name, city, what you need built, timeline, and your current website link if you have one."
         />
       </div>
+      <TurnstileField name="turnstileToken" action="lead" />
       <button className="btn-primary w-full" disabled={status === "saving"}>
         {status === "saving" ? "Sending..." : "Get my custom quote"}
       </button>

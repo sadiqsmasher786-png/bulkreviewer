@@ -97,6 +97,7 @@ export const orders = pgTable("orders", {
   status: varchar("status", { length: 30 }).default("pending_payment").notNull(),
   paymentStatus: varchar("payment_status", { length: 30 }).default("pending").notNull(),
   paymentProvider: varchar("payment_provider", { length: 40 }).default("stripe"),
+  trackingToken: varchar("tracking_token", { length: 64 }).notNull().unique(),
   notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

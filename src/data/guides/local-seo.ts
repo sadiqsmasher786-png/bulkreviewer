@@ -386,12 +386,12 @@ export const localSeoGuides: Guide[] = [
       },
       {
         q: "Can you improve our Maps ranking?",
-        a: "Yes. Our Local SEO Setup ($250) covers GBP optimization and citations, Google Maps setup is $10, and review growth packages start at $12 per review. Ongoing local SEO retainers handle continuous optimization.",
+        a: "Yes. Our Local SEO Setup ($250) covers GBP optimization and citations, Google Maps setup is $10, and review growth systems start at $300. Ongoing local SEO retainers handle continuous optimization.",
       },
     ],
     ctaTitle: "Want to crack the top 3 on Google Maps?",
     ctaText:
-      "Our Local SEO Setup ($250) and Google Maps done for you ($10) cover the foundations; review growth packages start at $12 per review. Message us on WhatsApp or Telegram for a free Maps ranking audit.",
+      "Our Local SEO Setup ($250) and Google Maps done for you ($10) cover the foundations; review growth systems start at $300. Message us on WhatsApp or Telegram for a free Maps ranking audit.",
     ctaMessage: "Hi, I read your Google Maps ranking guide and want to rank higher on Maps.",
     related: [
       { href: "/guides/google-business-profile-optimization", label: "GBP optimization" },

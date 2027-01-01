@@ -45,7 +45,7 @@ export default function OpengraphImage() {
           Grow trust, rankings, and revenue.
         </div>
         <div style={{ fontSize: "30px", color: "#93c5fd", marginTop: "28px", maxWidth: "820px", lineHeight: 1.4 }}>
-          Google reviews from $12 each, technical and local SEO, organic social growth, app testing, and custom software.
+          Google review growth systems from $300, technical and local SEO, organic social growth, app testing, and custom software.
         </div>
         <div style={{ display: "flex", gap: "16px", marginTop: "48px" }}>
           {["Verified delivery", "24/7 support", "Transparent pricing"].map((item) => (

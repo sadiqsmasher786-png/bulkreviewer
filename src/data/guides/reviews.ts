@@ -68,17 +68,17 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you help us get more reviews?",
-        a: "Yes. We offer review growth packages from $12 per review with verified accounts and gradual delivery over 7 to 14 days, plus organic review systems setup. Message us on WhatsApp or Telegram for a quote.",
+        a: "Yes. We offer fixed review growth systems from $300 plus automated request setup for real customers. Message us on WhatsApp or Telegram for a quote.",
       },
     ],
     ctaTitle: "Want more Google reviews for your business?",
     ctaText:
-      "Our review growth packages start at $12 per review with verified accounts and gradual delivery. We also set up organic review request systems. Message us on WhatsApp or Telegram for a free consultation.",
+      "Our fixed review growth systems start at $300 and include profile optimization, review links, QR materials, and request templates. We also set up organic review request systems. Message us on WhatsApp or Telegram for a free consultation.",
     ctaMessage: "Hi, I read your guide on getting more Google reviews and want help growing our reviews.",
     related: [
-      { href: "/guides/buy-google-reviews-guide", label: "Buy reviews guide" },
+      { href: "/guides/buy-google-reviews-guide", label: "Is buying reviews safe?" },
       { href: "/guides/review-request-templates", label: "Review request templates" },
-      { href: "/services/buy-google-reviews", label: "Review packages" },
+      { href: "/services/buy-google-reviews", label: "Review growth" },
     ],
   },
   {
@@ -146,17 +146,17 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you set up automated review requests?",
-        a: "Yes. We can set up automated WhatsApp or email follow up sequences with your review link, and review growth packages start at $12 per review. Message us on WhatsApp or Telegram to discuss.",
+        a: "Yes. We can set up automated WhatsApp or email follow up sequences with your review link, and we offer fixed review growth systems from $300. Message us on WhatsApp or Telegram to discuss.",
       },
     ],
     ctaTitle: "Want review requests on autopilot?",
     ctaText:
-      "We can set up automated review request flows and provide ongoing review growth packages from $12 per review. Message us on WhatsApp or Telegram to get started.",
+      "We can set up automated review request flows and provide fixed review growth systems from $300. Message us on WhatsApp or Telegram to get started.",
     ctaMessage: "Hi, I read your review request templates guide and want automated review requests.",
     related: [
       { href: "/guides/how-to-get-more-google-reviews", label: "Get more reviews" },
       { href: "/guides/google-review-response-guide", label: "Review responses" },
-      { href: "/services/buy-google-reviews", label: "Review packages" },
+      { href: "/services/buy-google-reviews", label: "Review growth" },
     ],
   },
   {
@@ -307,12 +307,12 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you help with Trustpilot reviews?",
-        a: "We offer Trustpilot review growth at $16 per unique verified review with proper invitation flows. Message us on WhatsApp or Telegram for details.",
+        a: "We offer Trustpilot review request systems with invitation flows, direct review links, QR materials, and reporting. Message us on WhatsApp or Telegram for a custom quote.",
       },
     ],
     ctaTitle: "Want to build your Trustpilot profile?",
     ctaText:
-      "Our Trustpilot review growth starts at $16 per verified review with proper invitation systems. Message us on WhatsApp or Telegram to discuss your profile.",
+      "Our Trustpilot review request system includes invitation flows, direct review links, QR materials, and reporting. Message us on WhatsApp or Telegram for a custom quote.",
     ctaMessage: "Hi, I read your Trustpilot guide and want help building our Trustpilot profile.",
     related: [
       { href: "/guides/google-review-response-guide", label: "Review responses" },
@@ -385,12 +385,12 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you help with Yelp reviews?",
-        a: "We offer Yelp review growth at $16 per unique verified review. Message us on WhatsApp or Telegram for details.",
+        a: "We offer Yelp review request systems with listing guidance, direct review links, QR materials, and follow up flows. Message us on WhatsApp or Telegram for a custom quote.",
       },
     ],
     ctaTitle: "Want to grow your Yelp presence?",
     ctaText:
-      "Our Yelp review growth starts at $16 per verified review, plus listing optimization support. Message us on WhatsApp or Telegram to get started.",
+      "Our Yelp review request system includes listing guidance, direct review links, QR materials, and follow up flows. Message us on WhatsApp or Telegram for a custom quote.",
     ctaMessage: "Hi, I read your Yelp guide and want help with Yelp reviews.",
     related: [
       { href: "/guides/trustpilot-review-guide", label: "Trustpilot reviews" },
@@ -465,12 +465,12 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you help with Facebook reviews?",
-        a: "We offer Facebook review growth at $16 per unique verified review. Message us on WhatsApp or Telegram for details.",
+        a: "We offer Facebook recommendation request systems with page setup, direct review links, request templates, and reporting. Message us on WhatsApp or Telegram for a custom quote.",
       },
     ],
     ctaTitle: "Want to grow your Facebook recommendations?",
     ctaText:
-      "Our Facebook review growth starts at $16 per verified recommendation. Message us on WhatsApp or Telegram to get started.",
+      "Our Facebook recommendation request system includes page setup, direct review links, request templates, and reporting. Message us on WhatsApp or Telegram for a custom quote.",
     ctaMessage: "Hi, I read your Facebook reviews guide and want help with recommendations.",
     related: [
       { href: "/guides/facebook-page-growth", label: "Facebook growth" },
@@ -770,7 +770,7 @@ export const reviewGuides: Guide[] = [
         title: "Grow positive reviews systematically",
         paragraphs: [
           "Once the root causes are fixed, grow review volume through the methods in our review request guide: ask at the right time, make it easy, follow up. A steady flow of 4 and 5 star reviews will naturally lift your average.",
-          "Do not panic and buy a burst of reviews; gradual, genuine growth looks natural and is sustainable. Our review growth packages deliver verified reviews over 7 to 14 days, which is the right pace.",
+          "Do not panic and buy a burst of reviews; gradual, genuine growth looks natural and is sustainable. Our review growth systems help real customers leave reviews through direct links, QR materials, and follow up flows.",
         ],
       },
     ],
@@ -789,17 +789,17 @@ export const reviewGuides: Guide[] = [
       },
       {
         q: "Can you help improve our rating?",
-        a: "Yes. We offer review growth packages from $12 per review and review care plans for ongoing management. Message us on WhatsApp or Telegram for a consultation.",
+        a: "Yes. We offer fixed review growth systems from $300 plus review care plans for ongoing management. Message us on WhatsApp or Telegram for a consultation.",
       },
     ],
     ctaTitle: "Want to improve your star rating?",
     ctaText:
-      "Our review growth packages start at $12 per review, plus review care plans for ongoing management. Message us on WhatsApp or Telegram for a free rating analysis.",
+      "Our fixed review growth systems start at $300, plus review care plans for ongoing management. Message us on WhatsApp or Telegram for a free rating analysis.",
     ctaMessage: "Hi, I read your star rating guide and want to improve our Google rating.",
     related: [
       { href: "/guides/how-to-get-more-google-reviews", label: "Get more reviews" },
       { href: "/guides/google-review-response-guide", label: "Review responses" },
-      { href: "/services/buy-google-reviews", label: "Review packages" },
+      { href: "/services/buy-google-reviews", label: "Review growth" },
     ],
   },
 ];

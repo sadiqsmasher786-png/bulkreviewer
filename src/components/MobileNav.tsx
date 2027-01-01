@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SITE_NAV_LINKS } from "@/components/SiteNav";
 
@@ -11,13 +11,9 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 export function MobileNav() {
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
   const pathname = usePathname();
-
-  // Close the menu whenever the route changes.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const open = openPath === pathname;
 
   return (
     <div className="lg:hidden">
@@ -25,7 +21,7 @@ export function MobileNav() {
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpenPath(open ? null : pathname)}
         className="rounded-xl border border-slate-200 p-2 text-slate-700 transition-colors hover:bg-slate-50"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -5,6 +5,7 @@ import { CheckCircle2, Send } from "lucide-react";
 import { getPublishedPackages, getServicePackageBySlug } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { TurnstileField } from "@/components/TurnstileField";
 
 export const revalidate = 3600;
 
@@ -30,7 +31,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
   const isQuote = pkg.billingType === "custom_quote" || pkg.priceCents === 0;
   const useStripe = pkg.billingType === "one_time" && process.env.CHECKOUT_PROVIDER === "stripe" && Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
   const priceLabel = isPerformance && pkg.priceCents > 0
-    ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review`
+    ? `${formatMoney(pkg.priceCents, pkg.currency)} custom rate`
     : isQuote ? "Custom quote" : formatMoney(pkg.priceCents, pkg.currency);
 
   return (
@@ -85,6 +86,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ packa
                   <p className="mt-2 text-xs text-slate-500">We accept bank transfer and PayPal only. Payment details are shared after you send your order.</p>
                 </fieldset>
               )}
+              <TurnstileField name="turnstileToken" action="checkout" className="pt-1" />
               {useStripe ? (
                 <button className="btn-primary w-full" type="submit">Continue to Stripe</button>
               ) : (

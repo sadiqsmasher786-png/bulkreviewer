@@ -105,9 +105,9 @@ const GUIDES = [
   },
   {
     href: "/guides/buy-google-reviews-guide",
-    title: "How to Buy Google Reviews Safely: The Complete Guide",
+    title: "Is Buying Google Reviews Safe? What Works Instead",
     description:
-      "What Google allows, fake review risks, review velocity, verified accounts, and honest pricing from $9 per review with gradual delivery.",
+      "Google fake review risks, warning badges, review velocity, and the safer system we use to grow real customer reviews.",
     tag: "Review growth",
   },
   {

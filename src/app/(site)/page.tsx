@@ -10,7 +10,7 @@ import { Testimonials } from "@/components/Testimonials";
 export const metadata: Metadata = {
   title: "Websites, Android Apps, Google Reviews, SEO & Software Services",
   description:
-    "BulkReviewer builds websites for restaurants, hotels, stores, clinics, and every industry from $300, Android apps from $1,500, plus Google review packages, local and technical SEO, organic social growth, and app testing.",
+    "BulkReviewer builds websites for restaurants, hotels, stores, clinics, and every industry from $300, Android apps from $1,500, plus safe Google review growth systems, local and technical SEO, organic social growth, and app testing.",
   keywords: ["restaurant website design", "hotel website design", "business website packages", "android app development", "buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "seo content writing", "website copywriting", "product description writing", "content writing services", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
   alternates: { canonical: "/" },
 };
@@ -23,7 +23,7 @@ export default async function HomePage() {
   const priceHint = (serviceId: number) => {
     const pkgs = packages.filter((p: any) => p.serviceId === serviceId);
     const perf = pkgs.find((p: any) => p.billingType === "performance" && p.priceCents > 0);
-    if (perf) return { text: `${formatMoney(perf.priceCents, perf.currency)} / unique review`, tone: "perf" };
+    if (perf) return { text: `${formatMoney(perf.priceCents, perf.currency)} custom rate`, tone: "perf" };
     const paid = pkgs.filter((p: any) => p.priceCents > 0);
     if (paid.length) return { text: `From ${formatMoney(Math.min(...paid.map((p: any) => p.priceCents)), paid[0].currency)}`, tone: "fixed" };
     return { text: "Custom quote", tone: "quote" };
@@ -59,7 +59,7 @@ export default async function HomePage() {
                 {brand} helps businesses improve technical and local SEO, build compliant review growth systems, grow Instagram, Facebook, and YouTube organically, test Android apps, and launch custom software with confidence.
               </p>
               <p className="mt-3 max-w-[54ch] text-[0.9375rem] font-normal leading-[1.65] text-[#94A3B8]">
-                From Google review packages starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$12 each</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
+                From Google review growth systems starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$300</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
@@ -72,7 +72,7 @@ export default async function HomePage() {
                   href="/google-reviews"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-[0.9375rem] font-medium text-white transition hover:-translate-y-px hover:border-white/20 hover:bg-white/[0.08]"
                 >
-                  Buy Google reviews
+                  Google review growth
                 </Link>
                 <Link href="/contact" className="text-sm font-medium text-[#94A3B8] underline-offset-4 transition hover:text-white hover:underline">
                   Get a custom quote
@@ -261,7 +261,7 @@ export default async function HomePage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { icon: MousePointerClick, step: "1", title: "Pick a package", text: "Browse services and choose a package that matches your goal, whether that is a fixed price or pay per review." },
+            { icon: MousePointerClick, step: "1", title: "Pick a package", text: "Browse services and choose a package that matches your goal, whether that is fixed price or custom quote." },
             { icon: WhatsAppIcon, step: "2", title: "Send your order", text: "Check out instantly or send your order details straight to our WhatsApp for a custom quote." },
             { icon: PackageCheck, step: "3", title: "We deliver", text: "Our team confirms scope, completes the work, and shares reports and deliverables on time." },
           ].map((item: any) => (

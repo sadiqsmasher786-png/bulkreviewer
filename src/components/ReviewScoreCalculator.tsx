@@ -5,11 +5,11 @@ import { ArrowRight, Info, Star, TrendingUp } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const PLATFORMS = [
-  { id: "google", name: "Google", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Displayed ratings round to the nearest tenth." },
-  { id: "trustpilot", name: "Trustpilot", method: "bayesian" as const, price: 12, delivery: "7 to 14 days", note: "Bayesian average with 7 phantom reviews at 3.5 stars." },
-  { id: "yelp", name: "Yelp", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Yelp filters reviews algorithmically, so not every review counts toward your score." },
-  { id: "g2", name: "G2", method: "simple" as const, price: 12, delivery: "7 to 14 days", note: "Simple star average across verified reviews." },
-  { id: "google-play", name: "Google Play", method: "simple" as const, price: null, delivery: "3 to 7 days", note: "Pricing on request. Contact us for a quote." },
+  { id: "google", name: "Google", method: "simple" as const, delivery: "Steady weekly", note: "Displayed ratings round to the nearest tenth." },
+  { id: "trustpilot", name: "Trustpilot", method: "bayesian" as const, delivery: "Steady weekly", note: "Bayesian average with 7 phantom reviews at 3.5 stars." },
+  { id: "yelp", name: "Yelp", method: "simple" as const, delivery: "Steady weekly", note: "Yelp filters reviews algorithmically, so not every review counts toward your score." },
+  { id: "g2", name: "G2", method: "simple" as const, delivery: "Steady weekly", note: "Simple star average across reviews." },
+  { id: "google-play", name: "Google Play", method: "simple" as const, delivery: "Custom pace", note: "Custom scope for app review growth. Contact us for a quote." },
 ];
 
 function reviewsNeeded(method: "simple" | "bayesian", n: number, r: number, t: number) {
@@ -34,10 +34,21 @@ export function ReviewScoreCalculator() {
 
   const result = useMemo(() => {
     const needed = reviewsNeeded(platform.method, reviews, rating, target);
-    const cost = platform.price != null && Number.isFinite(needed) ? needed * platform.price : null;
     const progress = Math.min(100, Math.round((rating / target) * 100));
-    return { needed, cost, progress };
+    return { needed, progress };
   }, [platform, rating, reviews, target]);
+
+  const neededText = Number.isFinite(result.needed) ? String(result.needed) : "a high volume";
+  const whatsappMessage = [
+    "Hi, I used the BulkReviewer review calculator.",
+    `Platform: ${platform.name}.`,
+    `Current rating: ${rating.toFixed(1)}.`,
+    `Current reviews: ${reviews}.`,
+    `Target rating: ${target.toFixed(1)}.`,
+    `Estimated 5 star reviews needed: ${neededText}.`,
+    "Please send me a safe review growth plan.",
+  ].join(" ");
+  const whatsappUrl = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447424129299"}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="card overflow-hidden">
@@ -123,10 +134,8 @@ export function ReviewScoreCalculator() {
             </div>
             <div>
               <p className="text-xs text-slate-400">Estimated investment</p>
-              <p className="font-display text-4xl font-bold text-white">
-                {result.cost != null ? `$${result.cost.toLocaleString()}` : "Quote"}
-              </p>
-              {platform.price != null ? <p className="text-xs text-slate-400">${platform.price} per review</p> : null}
+              <p className="font-display text-4xl font-bold text-white">Custom quote</p>
+              <p className="text-xs text-slate-400">Safe growth plan on WhatsApp</p>
             </div>
           </div>
           <div className="mt-6">
@@ -140,16 +149,24 @@ export function ReviewScoreCalculator() {
             <p className="mt-2 text-xs text-slate-400">{result.progress}% of the way to your goal</p>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-300">
-            <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-amber-400" /> {platform.delivery} delivery</span>
+            <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-amber-400" /> {platform.delivery}</span>
             <span className="inline-flex items-center gap-1.5"><TrendingUp className="h-4 w-4 text-emerald-400" /> Rating moves to {target.toFixed(1)}</span>
           </div>
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p className="text-sm font-semibold text-white">
+              Want a free custom plan to reach {target.toFixed(1)} stars?
+            </p>
+            <p className="mt-1 text-xs leading-5 text-slate-300">
+              Send your numbers to our team and we will reply with a safe review growth plan.
+            </p>
+          </div>
           <a
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447424129299"}?text=Hi%2C%20I%20used%20the%20review%20score%20calculator%20and%20want%20a%20quote.`}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-whatsapp mt-6 w-full"
+            className="btn-whatsapp mt-4 w-full"
           >
-            <WhatsAppIcon className="h-4 w-4" /> Get this plan on WhatsApp
+            <WhatsAppIcon className="h-4 w-4" /> Get a free plan on WhatsApp
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>

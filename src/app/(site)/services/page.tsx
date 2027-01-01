@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Services | Websites, Android Apps, Reviews, SEO & Software",
   description:
-    "Browse all BulkReviewer services: websites for restaurants, hotels, online stores, clinics, and every industry from $300, Android app development from $1,500, Google Maps setup for $10, review packages, technical and local SEO, organic social growth, and app testing.",
+    "Browse all BulkReviewer services: websites for restaurants, hotels, online stores, clinics, and every industry from $300, Android app development from $1,500, Google Maps setup for $10, safe Google review growth systems, technical and local SEO, organic social growth, and app testing.",
   keywords: ["restaurant website design", "hotel website design", "ecommerce website", "clinic website", "real estate website", "android app development", "seo services", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile setup"],
   alternates: { canonical: "/services" },
 };

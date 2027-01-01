@@ -15,7 +15,7 @@ export async function Footer() {
           <h3 className="text-sm font-semibold text-white">Services</h3>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/services" className="hover:text-white">All services</Link></li>
-            <li><Link href="/google-reviews" className="hover:text-white">Buy Google Reviews</Link></li>
+            <li><Link href="/google-reviews" className="hover:text-white">Google review growth</Link></li>
             <li><Link href="/services/google-maps-setup" className="hover:text-white">Google Maps setup $10</Link></li>
             <li><Link href="/services" className="hover:text-white">Review growth</Link></li>
             <li><Link href="/services" className="hover:text-white">Technical SEO</Link></li>

@@ -140,7 +140,7 @@ const SECTIONS: GuideSection[] = [
       "Organic Growth, Up to 10K Followers: $200 over 60 days. Everything in the 5K plan plus deeper keyword and competitor research, a 60 day content calendar, collaboration outreach plan, and bi weekly optimization reviews.",
       "Content Engine Setup: $150 one time in 5 to 7 days. Brand voice, content pillars, 30 post captions, keyword bank, posting schedule, and reply templates.",
       "Authentic Follower and Like Packages: custom pricing based on page size and niche, quoted on WhatsApp or Telegram with delivery timelines.",
-      "Facebook Reviews: $16 per unique verified review, ongoing, to build the trust new visitors look for.",
+      "Facebook Recommendations: custom quote, request flows for real customers to build the trust new visitors look for.",
       "Managed Organic Growth: monthly retainer for multi page or hands off growth, custom quote.",
     ],
   },

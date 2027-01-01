@@ -152,14 +152,15 @@ export default function GoogleReviewsGuidePage() {
         </div>
 
         <div className="mt-14 rounded-3xl border border-blue-100 bg-blue-50 p-8">
-          <h2 className="font-display text-2xl font-bold text-slate-950">Want to skip the wait?</h2>
+          <h2 className="font-display text-2xl font-bold text-slate-950">Want reviews to grow faster?</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Our Google review packages start at $12 per review with gradual delivery over 7 to 14 days, so your profile
-            grows at a natural pace. Every order includes verified accounts and 24/7 support.
+            Our Google review growth systems start at $300 and include profile optimization, direct review links,
+            QR materials, and compliant request templates for your real customers. You can also start small with our
+            $10 Google Maps setup.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link href="/google-reviews" className="btn-primary">
-              View Google review packages <ArrowRight className="h-4 w-4" />
+              View Google review systems <ArrowRight className="h-4 w-4" />
             </Link>
             <WhatsAppButton
               message="Hi, I read your local SEO guide and want to talk about reviews."

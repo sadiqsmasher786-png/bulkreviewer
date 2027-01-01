@@ -1,19 +1,22 @@
+import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/drizzle";
-import { invoices, orders, payments, servicePackages, siteConfig, users } from "@/db/schema";
+import { orders, payments, servicePackages, siteConfig, users } from "@/db/schema";
 import { checkoutSchema } from "@/lib/validators";
 import { getSession } from "@/lib/auth";
 import { getStripe } from "@/lib/stripe";
 import { formatMoney, publicRef } from "@/lib/utils";
 import { getClientIp, rateLimit, rateLimitedResponse } from "@/lib/rate-limit";
 import { envTelegramUsername } from "@/lib/contact-links";
+import { verifyTurnstileToken } from "@/lib/turnstile";
+import { notifyNewOrder } from "@/lib/notify-admin";
 
 function stripeEnabled() {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
 }
 
-function useStripeFor(pkg: any) {
+function shouldUseStripe(pkg: any) {
   return pkg.billingType === "one_time" && process.env.CHECKOUT_PROVIDER === "stripe" && stripeEnabled();
 }
 
@@ -22,15 +25,16 @@ const PAYMENT_METHOD_LABELS: Record<string, string> = {
   paypal: "PayPal",
 };
 
-function buildWhatsAppMessage(order: any, pkg: any, paymentLabel: string) {
+function buildWhatsAppMessage(order: any, pkg: any, paymentLabel: string, trackingUrl: string) {
   const amountLine = pkg.billingType === "performance" && pkg.priceCents > 0
-    ? `Rate: ${formatMoney(pkg.priceCents, order.currency)} per unique verified review (negotiable)`
+    ? `Rate: ${formatMoney(pkg.priceCents, order.currency)} performance based (scope confirmed before work)`
     : pkg.billingType === "custom_quote" || pkg.priceCents === 0
       ? "Pricing: custom quote, negotiable"
       : `Amount: ${formatMoney(order.amountCents, order.currency)}`;
   const lines = [
     `New BulkReviewer order`,
     `Order: ${order.publicRef}`,
+    `Track order: ${trackingUrl}`,
     `Package: ${pkg.name}`,
     amountLine,
     `Payment method: ${paymentLabel}`,
@@ -52,6 +56,9 @@ export async function POST(request: Request) {
   const parsed = checkoutSchema.safeParse(Object.fromEntries(form.entries()));
   if (!parsed.success) return NextResponse.redirect(new URL("/services", request.url), 303);
 
+  const turnstileOk = await verifyTurnstileToken(parsed.data.turnstileToken, ip);
+  if (!turnstileOk) return NextResponse.redirect(new URL("/services", request.url), 303);
+
   const [pkg] = await db.select().from(servicePackages).where(eq(servicePackages.slug, parsed.data.packageSlug)).limit(1);
   if (!pkg || !pkg.isPublished) return NextResponse.redirect(new URL("/services", request.url), 303);
 
@@ -63,11 +70,15 @@ export async function POST(request: Request) {
   }
 
   const ref = publicRef();
-  const stripeOrder = useStripeFor(pkg);
+  const trackingToken = randomBytes(16).toString("hex");
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  const trackingUrl = `${origin}/track/${trackingToken}`;
+  const stripeOrder = shouldUseStripe(pkg);
   const paymentMethod = parsed.data.paymentMethod || "bank_transfer";
   const paymentLabel = PAYMENT_METHOD_LABELS[paymentMethod] || "Bank transfer";
   const [order] = await db.insert(orders).values({
     publicRef: ref,
+    trackingToken,
     userId,
     customerName: parsed.data.customerName,
     customerEmail: parsed.data.customerEmail,
@@ -82,11 +93,21 @@ export async function POST(request: Request) {
     notes: parsed.data.notes || null,
   }).returning();
 
+  await notifyNewOrder({
+    orderNumber: order.publicRef,
+    customerName: order.customerName,
+    email: order.customerEmail,
+    phone: order.customerPhone,
+    packageName: pkg.name,
+    amountCents: order.amountCents,
+    provider: stripeOrder ? "stripe" : paymentMethod,
+  });
+
   if (!stripeOrder) {
     const [config] = await db.select().from(siteConfig).where(eq(siteConfig.id, 1)).limit(1);
     const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
     const channel = String(form.get("contactChannel") || "whatsapp");
-    const message = buildWhatsAppMessage(order, pkg, paymentLabel);
+    const message = buildWhatsAppMessage(order, pkg, paymentLabel, trackingUrl);
     await db.insert(payments).values({
       orderId: order.id,
       provider: paymentMethod,
@@ -96,14 +117,14 @@ export async function POST(request: Request) {
       rawMeta: { channel, paymentMethod },
     });
     const telegram = envTelegramUsername() || whatsapp;
+    const fallbackUrl = `/track/${order.trackingToken}`;
     const url = channel === "telegram"
-      ? telegram ? `https://t.me/${telegram}?text=${encodeURIComponent(message)}` : `/account/orders/${order.publicRef}`
-      : whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` : `/account/orders/${order.publicRef}`;
+      ? telegram ? `https://t.me/${telegram}?text=${encodeURIComponent(message)}` : fallbackUrl
+      : whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` : fallbackUrl;
     return NextResponse.redirect(url, 303);
   }
 
   const stripe = getStripe();
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
   const checkoutSession = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: parsed.data.customerEmail,
