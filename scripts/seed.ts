@@ -15,6 +15,7 @@ export async function syncCatalog() {
     { name: "Social Media Growth", slug: "social-media-growth", description: "Organic profile SEO, content systems, and real audience growth.", sortOrder: 5 },
     { name: "Website Packages", slug: "website-packages", description: "Industry ready business websites with transparent package pricing.", sortOrder: 6 },
     { name: "Android App Development", slug: "android-apps", description: "Native Android apps, ordering and booking systems, and Play Store launch support.", sortOrder: 7 },
+    { name: "AI Automation", slug: "ai-automation", description: "AI chatbots, WhatsApp assistants, and business workflow automation.", sortOrder: 8 },
   ];
 
   for (const category of categories) {

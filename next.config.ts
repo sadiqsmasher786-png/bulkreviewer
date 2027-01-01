@@ -22,6 +22,9 @@ const securityHeaders = [
 const immutableCacheHeaders = [
   { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
   { key: "Vercel-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+  // Cloudflare's native edge TTL header — explicit 1-year edge caching without
+  // needing a Cache Rule, while browsers still honor the standard max-age.
+  { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
 ] as const;
 
 const IMMUTABLE_ASSET_PATHS = [
@@ -40,6 +43,7 @@ const IMMUTABLE_ASSET_PATHS = [
 const DAY_CACHE_HEADERS = [
   { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800" },
   { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+  { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800" },
 ] as const;
 
 const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
@@ -50,6 +54,7 @@ const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
 // rendering-mode change and is auditable in one place.
 const ISR_EDGE_HEADERS = [
   { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
+  { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
 ] as const;
 
 const ISR_EDGE_PATHS = ["/", "/services", "/services/:path*", "/google-reviews", "/checkout/:path*"];

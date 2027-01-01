@@ -20,7 +20,7 @@ Notes:
 - ISR pages regenerate at most once per hour. Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
 - Dynamic pages send `no-store`, so Cloudflare will never cache account, admin, or API responses even with aggressive cache rules. `/checkout/[package]` pages are ISR and safe to cache; the order itself is submitted to `/api/checkout`, which is never cached.
 - `/.well-known/security.txt` is served as plain text and edge cached for 1 day like `sitemap.xml` and `robots.txt`.
-- `next.config.ts` also emits `Vercel-CDN-Cache-Control` on immutable assets, metadata routes, and ISR catalog paths. Cloudflare ignores it and uses the standard `s-maxage`/`max-age` values, so both the Vercel edge and a Cloudflare proxy get identical TTLs.
+- `next.config.ts` also emits `Vercel-CDN-Cache-Control` and `CDN-Cache-Control` (Cloudflare's native edge TTL header) on immutable assets, metadata routes, and ISR catalog paths. Cloudflare reads `CDN-Cache-Control` directly for the edge TTL; the standard `s-maxage`/`max-age` values remain as the fallback, so both the Vercel edge and a Cloudflare proxy get identical TTLs. The Cache Rules below are still required for HTML eligibility — Cloudflare does not cache HTML by default regardless of TTL headers.
 
 ## Cloudflare setup
 

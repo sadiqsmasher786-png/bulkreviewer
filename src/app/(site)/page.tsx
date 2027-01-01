@@ -222,6 +222,7 @@ export default async function HomePage() {
             { href: "/services/construction-website", title: "Construction & Contractors", price: "From $450", text: "Portfolios, estimate forms, service-area SEO." },
             { href: "/services/school-website", title: "Schools & Academies", price: "From $500", text: "Courses, admissions, faculty and prospectus." },
             { href: "/services/android-app-development", title: "Android Apps", price: "From $1,500", text: "MVPs, business apps, ordering and booking apps." },
+            { href: "/services/ai-chatbot", title: "AI Chatbots & Automation", price: "From $400", text: "24/7 website and WhatsApp assistants plus workflow automation." },
           ].map((item) => (
             <Link key={item.href} href={item.href} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
               <div className="flex items-start justify-between gap-4">

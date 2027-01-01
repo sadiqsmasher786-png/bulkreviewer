@@ -669,6 +669,146 @@ const ANDROID_APP_SERVICES: CatalogItem[] = [
   },
 ];
 
+const AI_AUTOMATION_SERVICES: CatalogItem[] = [
+  {
+    categorySlug: "ai-automation",
+    name: "AI Chatbot & WhatsApp Assistant",
+    slug: "ai-chatbot",
+    summary: "AI chatbots that answer customers 24/7 on your website and WhatsApp — trained on your menu, services, and FAQs, from $400 setup.",
+    description: "Never lose a customer to slow replies again. Our AI chatbots answer questions, capture leads, take orders and booking inquiries, and hand off to a human when needed — on your website, WhatsApp, or both. Train it on your menu, services, pricing, and FAQs so answers are always accurate. Packages from $400 one time, with custom AI agents quoted on WhatsApp or Telegram.",
+    packages: [
+      {
+        name: "Website AI Chatbot",
+        slug: "website-ai-chatbot",
+        priceCents: 40000,
+        billingType: "one_time",
+        deliveryTime: "5 to 7 days",
+        features: [
+          "Chat widget embedded on your website",
+          "Trained on your content, services, and FAQs",
+          "Lead capture and contact form handoff",
+          "Human takeover when a visitor needs you",
+        ],
+      },
+      {
+        name: "WhatsApp AI Assistant",
+        slug: "whatsapp-ai-assistant",
+        priceCents: 80000,
+        billingType: "one_time",
+        deliveryTime: "7 to 10 days",
+        features: [
+          "Everything in Website AI Chatbot",
+          "Auto-replies on your business WhatsApp number",
+          "Menu or service aware answers for restaurants, hotels, clinics",
+          "Order and booking inquiry capture with notifications",
+          "Conversation log and lead export",
+        ],
+      },
+      {
+        name: "AI Agent Pro",
+        slug: "ai-agent-pro",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Custom",
+        features: [
+          "Multi-channel: website, WhatsApp, Telegram, Instagram DM",
+          "CRM and calendar integration",
+          "Automated booking, ordering, and follow-up flows",
+          "Custom knowledge base and brand voice training",
+          "Quoted per channel and workflow on WhatsApp or Telegram",
+        ],
+      },
+    ],
+  },
+  {
+    categorySlug: "ai-automation",
+    name: "AI Business Automation",
+    slug: "ai-business-automation",
+    summary: "Automate lead replies, follow-ups, reports, and repetitive work with AI — sprints from $600, retainers from $400/mo.",
+    description: "Put your repetitive operations on autopilot: AI-qualified leads, automated follow-up sequences, document and report processing, smart notifications, and integrations across the tools you already use. Starts with an automation sprint from $600, or an ongoing AI operations retainer quoted on WhatsApp or Telegram.",
+    packages: [
+      {
+        name: "AI Lead Automation Sprint",
+        slug: "ai-lead-automation-sprint",
+        priceCents: 60000,
+        billingType: "one_time",
+        deliveryTime: "10 business days",
+        features: [
+          "AI lead qualification and scoring",
+          "Automated follow-up message sequences",
+          "CRM or spreadsheet sync",
+          "Lead routing to WhatsApp or email",
+          "Setup documentation and handover",
+        ],
+      },
+      {
+        name: "AI Workflow Automation",
+        slug: "ai-workflow-automation",
+        priceCents: 120000,
+        billingType: "one_time",
+        deliveryTime: "15 business days",
+        features: [
+          "Document and invoice processing automation",
+          "Automated reports and dashboards",
+          "Smart notifications and alerts",
+          "Integrations with your existing tools",
+          "Workflow audit and implementation plan",
+        ],
+      },
+      {
+        name: "AI Operations Retainer",
+        slug: "ai-operations-retainer",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Monthly",
+        features: [
+          "Ongoing AI agent management and tuning",
+          "Knowledge base and prompt updates",
+          "New automation builds each month",
+          "Performance reporting and recommendations",
+          "From $400/month — scope confirmed on WhatsApp or Telegram",
+        ],
+      },
+    ],
+  },
+  {
+    categorySlug: "ai-automation",
+    name: "Custom AI Integration",
+    slug: "custom-ai-integration",
+    summary: "Custom AI builds for unique workflows: discovery sprint from $500, full integrations quoted per scope.",
+    description: "When off-the-shelf tools do not fit, we design and build custom AI integrations: document understanding, data extraction, internal copilots, and AI features inside your web or mobile apps. Every project starts with a fixed-price discovery sprint so you know exactly what it will take before committing.",
+    packages: [
+      {
+        name: "AI Discovery Sprint",
+        slug: "ai-discovery-sprint",
+        priceCents: 50000,
+        billingType: "one_time",
+        deliveryTime: "5 business days",
+        features: [
+          "Workflow and data audit",
+          "AI feasibility assessment",
+          "Architecture and cost proposal",
+          "Fixed build estimate and timeline",
+        ],
+      },
+      {
+        name: "Custom AI Build",
+        slug: "custom-ai-build",
+        priceCents: 0,
+        billingType: "custom_quote",
+        deliveryTime: "Custom",
+        features: [
+          "Custom AI features inside web or mobile apps",
+          "Document processing and data extraction",
+          "Internal AI copilots for your team",
+          "API and third-party integrations",
+          "Quoted per scope on WhatsApp or Telegram",
+        ],
+      },
+    ],
+  },
+];
+
 const SEO_GROWTH_SERVICES: CatalogItem[] = [
   {
     categorySlug: "technical-seo",
@@ -923,5 +1063,6 @@ export const CATALOG = [
   },
   ...WEBSITE_VERTICALS,
   ...ANDROID_APP_SERVICES,
+  ...AI_AUTOMATION_SERVICES,
   ...SEO_GROWTH_SERVICES,
 ];

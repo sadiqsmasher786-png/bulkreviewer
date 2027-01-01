@@ -37,7 +37,7 @@ Catalog pages (`/`, `/services`, `/services/[slug]`, `/google-reviews`, `/checko
 
 Static marketing pages (`/about`, guides, tools) send `s-maxage=31536000`: the edge caches them for a year. They only change on deploy, and a deploy + CDN purge refreshes them.
 
-`Vercel-CDN-Cache-Control` is pinned explicitly in `next.config.ts` for immutable assets, metadata routes, and ISR catalog paths so the Vercel edge TTL is auditable and survives rendering-mode changes. Cloudflare ignores that header and uses the standard `s-maxage`/`max-age` values instead, so both layers get the same policy.
+`Vercel-CDN-Cache-Control` is pinned explicitly in `next.config.ts` for immutable assets, metadata routes, and ISR catalog paths so the Vercel edge TTL is auditable and survives rendering-mode changes. `CDN-Cache-Control` (the Cloudflare-native edge TTL header) is emitted with the same values, so a Cloudflare proxy gets explicit edge TTLs even before any Cache Rule eligibility is configured. Cloudflare ignores `Vercel-CDN-Cache-Control` and vice versa — both layers get the same policy.
 
 ## The "3 year" question
 
