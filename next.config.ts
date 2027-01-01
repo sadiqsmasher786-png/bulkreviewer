@@ -46,7 +46,17 @@ const DAY_CACHE_HEADERS = [
   { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800" },
 ] as const;
 
+// Guide and blog pages use 7-day ISR; give CDNs a longer edge TTL with SWR so
+// content stays fresh at the edge while origin revalidates in background.
+const WEEK_CACHE_HEADERS = [
+  { key: "Cache-Control", value: "public, max-age=0, s-maxage=604800, stale-while-revalidate=31536000, stale-if-error=86400" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=31536000" },
+  { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=31536000, stale-if-error=86400" },
+] as const;
+
 const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
+
+const WEEK_CACHE_PATHS = ["/guides", "/guides/:path*", "/blog", "/blog/:path*"];
 
 // ISR catalog pages (/, /services*, /google-reviews, /checkout/[package]). Next.js emits
 // `s-maxage=3600, stale-while-revalidate=31532400` for these automatically; this header
@@ -57,7 +67,7 @@ const ISR_EDGE_HEADERS = [
   { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
 ] as const;
 
-const ISR_EDGE_PATHS = ["/", "/services", "/services/:path*", "/google-reviews", "/checkout/:path*"];
+const ISR_EDGE_PATHS = ["/", "/services", "/services/:path*", "/google-reviews", "/checkout/:path*", "/guides", "/guides/:path*", "/blog", "/blog/:path*"];
 
 // Private routes must never be stored by a CDN or browser cache. Account and admin
 // pages already emit this via dynamic rendering; pinning it here guarantees API
@@ -86,6 +96,10 @@ const nextConfig: NextConfig = {
       ...DAY_CACHE_PATHS.map((source) => ({
         source,
         headers: [...DAY_CACHE_HEADERS],
+      })),
+      ...WEEK_CACHE_PATHS.map((source) => ({
+        source,
+        headers: [...WEEK_CACHE_HEADERS],
       })),
       ...ISR_EDGE_PATHS.map((source) => ({
         source,

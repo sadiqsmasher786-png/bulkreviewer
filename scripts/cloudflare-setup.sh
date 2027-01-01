@@ -44,7 +44,8 @@ done
 echo "== Zone settings =="
 for kv in "ssl=strict" "always_use_https=on" "automatic_https_rewrites=on" \
           "min_tls_version=1.2" "tls_1_3=on" "security_level=medium" \
-          "browser_check=on" "development_mode=off"; do
+          "browser_check=on" "development_mode=off" "always_online=on" \
+          "brotli=on" "rocket_loader=on" "http3=on" "0rtt=on"; do
   k="${kv%%=*}"; v="${kv#*=}"
   cf -X PATCH "$API/settings/$k" "${AUTH[@]}" -d "{\"value\":\"$v\"}"
 done

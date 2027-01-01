@@ -3,8 +3,9 @@ import { existsSync, readdirSync } from "fs";
 import { join } from "path";
 import { getPublishedServices } from "@/lib/queries";
 import { DATA_GUIDES } from "@/data/guides";
+import { BLOG_POSTS } from "@/data/blog";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
@@ -12,6 +13,7 @@ const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/google-reviews", priority: 0.9, changeFrequency: "weekly" },
   { path: "/tools/review-score-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/guides", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
@@ -20,10 +22,10 @@ const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRo
 ];
 
 /**
- * Hand-written static guide pages live as folders under
+ * Hand written static guide pages live as folders under
  * src/app/(site)/guides/<slug>/page.tsx. Scan the directory at request time so a
  * new static guide is included in the sitemap automatically without editing
- * this file. Dynamic data-driven guides come from DATA_GUIDES below.
+ * this file. Dynamic data driven guides come from DATA_GUIDES below.
  */
 function staticGuideSlugs(): string[] {
   try {
@@ -48,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }));
 
-  // Static guide pages (hand-written folders) — auto-discovered.
+  // Static guide pages (hand written folders), auto discovered.
   const dataGuideSlugs = new Set(DATA_GUIDES.map((g) => g.slug));
   for (const slug of staticGuideSlugs()) {
     if (dataGuideSlugs.has(slug)) continue;
@@ -60,13 +62,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Data-driven guides (src/data/guides/*) served by /guides/[slug].
+  // Data driven guides (src/data/guides/*) served by /guides/[slug].
   for (const guide of DATA_GUIDES) {
     entries.push({
       url: `${base}/guides/${guide.slug}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
+    });
+  }
+
+  // Blog posts (src/data/blog.ts) served by /blog/[slug].
+  for (const post of BLOG_POSTS) {
+    entries.push({
+      url: `${base}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly",
+      priority: 0.6,
     });
   }
 

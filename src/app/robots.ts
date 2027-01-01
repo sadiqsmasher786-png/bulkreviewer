@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+export const revalidate = 86400;
+
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 // Paths that must never be crawled or indexed: authenticated areas, transactional
@@ -34,7 +36,7 @@ const BLOCKED_BOTS = [
   "Screaming Frog SEO Spider",
 ];
 
-// AI crawlers that power answer engines and send referral traffic — allowed.
+// AI crawlers that power answer engines and send referral traffic, allowed.
 // AI *training* crawlers that do not send visitors are blocked separately below.
 const AI_SEARCH_BOTS = [
   "OAI-SearchBot", // ChatGPT search
@@ -49,7 +51,7 @@ const AI_SEARCH_BOTS = [
   "meta-externalagent",
 ];
 
-// Pure AI training crawlers with no referral benefit — blocked to protect content.
+// Pure AI training crawlers with no referral benefit, blocked to protect content.
 const AI_TRAINING_BOTS = [
   "GPTBot",
   "ClaudeBot",
