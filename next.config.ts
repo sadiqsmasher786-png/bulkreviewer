@@ -64,6 +64,7 @@ const WEEK_CACHE_PATHS = ["/guides", "/guides/:path*", "/blog", "/blog/:path*"];
 // without serving meaningfully stale content. Guides and blog are intentionally
 // absent here: they have their own 7 day policy in WEEK_CACHE_PATHS above.
 const ISR_EDGE_HEADERS = [
+  { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=86400" },
   { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
   { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=86400" },
 ] as const;
@@ -92,7 +93,7 @@ const NO_STORE_HEADERS = [
   { key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" },
 ] as const;
 
-const NO_STORE_PATHS = ["/api/:path*", "/account/:path*"];
+const NO_STORE_PATHS = ["/api", "/api/:path*", "/account", "/account/:path*", "/track/:path*"];
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
