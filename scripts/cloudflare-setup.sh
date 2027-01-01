@@ -26,9 +26,9 @@ cf() {
   echo "$output" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK' if d.get('success') else 'FAIL', d.get('errors') or '')"
 }
 
-echo "== DNS records (Vercel, DNS-only / proxy OFF) =="
-# Delete all A/AAAA/CNAME records for @ and www (preserve TXT)
-for name in "@" "www"; do
+echo "== DNS records (Vercel, proxy ON for CDN) =="
+# Delete all A/AAAA/CNAME records for @, www, and hq (preserve TXT)
+for name in "@" "www" "hq"; do
   existing=$(curl -s "$API/dns_records?name=$name.bulkreviewer.com" "${AUTH[@]}" | python3 -c "import json,sys;d=json.load(sys.stdin);print(' '.join([r['id'] for r in d.get('result',[]) if r['type'] in ['A','AAAA','CNAME']]))")
   if [ -n "$existing" ]; then
     for id in $existing; do
@@ -36,9 +36,9 @@ for name in "@" "www"; do
     done
   fi
 done
-# Add CNAMEs
-for name in "@" "www"; do
-  cf -X POST "$API/dns_records" "${AUTH[@]}" -d "{\"type\":\"CNAME\",\"name\":\"$name\",\"content\":\"7adc65f49c034478.vercel-dns-017.com\",\"proxied\":false,\"ttl\":1}"
+# Add CNAMEs with proxy ON for Cloudflare CDN
+for name in "@" "www" "hq"; do
+  cf -X POST "$API/dns_records" "${AUTH[@]}" -d "{\"type\":\"CNAME\",\"name\":\"$name\",\"content\":\"7adc65f49c034478.vercel-dns-017.com\",\"proxied\":true,\"ttl\":1}"
 done
 
 echo "== Zone settings =="
