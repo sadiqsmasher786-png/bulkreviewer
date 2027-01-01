@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { existsSync, readdirSync } from "fs";
+import { join } from "path";
 import { getPublishedServices } from "@/lib/queries";
 import { DATA_GUIDES } from "@/data/guides";
 
@@ -10,31 +12,30 @@ const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/google-reviews", priority: 0.9, changeFrequency: "weekly" },
   { path: "/tools/review-score-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/guides", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/seo-ranking-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/instagram-organic-growth", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/facebook-page-growth", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/android-app-testing-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/android-release-qa-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/website-development-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/instagram-followers-explained", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/facebook-page-likes-vs-followers", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/social-media-growth-strategy", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/android-app-development-cost", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/website-redesign-seo-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/seo-content-writing-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/buy-google-reviews-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/technical-seo-checklist", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/google-reviews-local-seo", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/google-maps-setup-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/google-maps-ranking-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/app-development-guide", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/guides/assignment-project-guide", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
 ];
+
+/**
+ * Hand-written static guide pages live as folders under
+ * src/app/(site)/guides/<slug>/page.tsx. Scan the directory at request time so a
+ * new static guide is included in the sitemap automatically without editing
+ * this file. Dynamic data-driven guides come from DATA_GUIDES below.
+ */
+function staticGuideSlugs(): string[] {
+  try {
+    const dir = join(process.cwd(), "src/app/(site)/guides");
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name !== "[slug]")
+      .map((entry) => entry.name)
+      .filter((slug) => existsSync(join(dir, slug, "page.tsx")));
+  } catch {
+    return [];
+  }
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -47,8 +48,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }));
 
-  // Content guides are fully static; list them all so new guides are picked up
-  // automatically without editing this file.
+  // Static guide pages (hand-written folders) — auto-discovered.
+  const dataGuideSlugs = new Set(DATA_GUIDES.map((g) => g.slug));
+  for (const slug of staticGuideSlugs()) {
+    if (dataGuideSlugs.has(slug)) continue;
+    entries.push({
+      url: `${base}/guides/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  // Data-driven guides (src/data/guides/*) served by /guides/[slug].
   for (const guide of DATA_GUIDES) {
     entries.push({
       url: `${base}/guides/${guide.slug}`,

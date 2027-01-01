@@ -6,14 +6,12 @@ How every route type on BulkReviewer is cached, what is deliberately never cache
 
 | Route | Rendering | Cache-Control sent | Edge TTL | Browser TTL |
 | --- | --- | --- | --- | --- |
-| `/`, `/services`, `/google-reviews` | ISR (`revalidate = 3600`) | `s-maxage=3600, stale-while-revalidate=31532400` | 1 hour fresh, ~1 year stale-while-revalidate | revalidate each visit |
-| `/services/[slug]` (13 pages) | SSG + ISR | same as above | same | same |
-| `/checkout/[packageSlug]` | SSG + ISR | same as above | same | same |
-| `/sitemap.xml` | ISR + header override | `public, max-age=0, s-maxage=86400, stale-while-revalidate=604800` | 1 day | revalidate each visit |
-| `/robots.txt` | static + header override | same as sitemap | 1 day | revalidate each visit |
+| `/`, `/services`, `/google-reviews` | ISR (`revalidate = 3600`) | `s-maxage=3600, stale-while-revalidate=31532400` + `Vercel-CDN-Cache-Control` pin | 1 hour fresh, ~1 year stale-while-revalidate | revalidate each visit |
+| `/services/[slug]`, `/checkout/[packageSlug]` | SSG + ISR | same as above | same | same |
+| `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt` | ISR/static + header override | `public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800` + `Vercel-CDN-Cache-Control` | 1 day fresh, 7 days stale | revalidate each visit |
 | `/about`, `/guides*`, `/resources`, `/contact`, `/tools/*`, `/privacy-policy`, `/terms`, `/login`, `/register`, `/checkout/success`, `/checkout/cancel` | static | `s-maxage=31536000` | 1 year | revalidate each visit |
-| `/_next/static/*` (hashed JS/CSS) | build assets | `public, max-age=31536000, immutable` | 1 year, never revalidated | 1 year immutable |
-| `/icon.svg`, `/favicon.ico`, `/manifest.webmanifest`, `/opengraph-image` | metadata assets | `public, max-age=31536000, immutable` (set in `next.config.ts`) | 1 year | 1 year immutable |
+| `/_next/static/*` (hashed JS/CSS) | build assets | `public, max-age=31536000, immutable` + `Vercel-CDN-Cache-Control` | 1 year, never revalidated | 1 year immutable |
+| `/icon.svg`, `/favicon.ico`, `/manifest.webmanifest`, `/opengraph-image` | metadata assets | `public, max-age=31536000, immutable` + `Vercel-CDN-Cache-Control` (set in `next.config.ts`) | 1 year | 1 year immutable |
 | `/account*`, `/admin*` | dynamic | `private, no-cache, no-store` | never | never |
 | `/api/*` (checkout, leads, config, admin, stripe webhook) | dynamic | `private, no-cache, no-store, max-age=0, must-revalidate` (enforced in `next.config.ts`) | never | never |
 
@@ -38,6 +36,8 @@ Catalog pages (`/`, `/services`, `/services/[slug]`, `/google-reviews`, `/checko
 - Admin catalog edits, `npm run db:sync`, and seed changes propagate within 1 hour without a redeploy.
 
 Static marketing pages (`/about`, guides, tools) send `s-maxage=31536000`: the edge caches them for a year. They only change on deploy, and a deploy + CDN purge refreshes them.
+
+`Vercel-CDN-Cache-Control` is pinned explicitly in `next.config.ts` for immutable assets, metadata routes, and ISR catalog paths so the Vercel edge TTL is auditable and survives rendering-mode changes. Cloudflare ignores that header and uses the standard `s-maxage`/`max-age` values instead, so both layers get the same policy.
 
 ## The "3 year" question
 

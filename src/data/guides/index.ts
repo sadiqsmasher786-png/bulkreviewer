@@ -7,6 +7,7 @@ import { androidGuides } from "./android";
 import { iosGuides } from "./ios";
 import { webGuides } from "./web";
 import { softwareGuides } from "./software";
+import { verticalGuides } from "./verticals";
 
 export type { Guide, GuideSection, GuideFaq } from "./types";
 
@@ -46,6 +47,7 @@ export const DATA_GUIDES: Guide[] = [
   ...iosGuides,
   ...webGuides,
   ...softwareGuides,
+  ...verticalGuides,
 ];
 
 export function getDataGuideBySlug(slug: string): Guide | undefined {

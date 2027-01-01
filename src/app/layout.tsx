@@ -13,9 +13,13 @@ export const metadata: Metadata = {
     default: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
     template: "%s | BulkReviewer",
   },
-  description: "BulkReviewer helps businesses grow with Google review packages, technical and local SEO, organic social growth, Android app testing, POS software, and custom web development.",
+  description: "BulkReviewer helps businesses grow with websites for restaurants, hotels, and every industry, Android app development, Google review packages, technical and local SEO, organic social growth, and app testing.",
   keywords: [
     "bulkreviewer",
+    "restaurant website design",
+    "hotel website design",
+    "business website packages",
+    "android app development",
     "buy google reviews",
     "technical seo",
     "local seo",
@@ -29,13 +33,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "BulkReviewer",
-    title: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
-    description: "Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
+    title: "BulkReviewer | Websites, Android Apps, Reviews, SEO & Software Services",
+    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google reviews, local SEO, and organic social growth.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BulkReviewer | Reviews, SEO, Social Growth & Software Services",
-    description: "Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
+    title: "BulkReviewer | Websites, Android Apps, Reviews, SEO & Software Services",
+    description: "Websites for restaurants, hotels, and every industry from $300. Android apps from $1,500. Google reviews, local SEO, and organic social growth.",
   },
 };
 
@@ -56,7 +60,7 @@ const jsonLd = {
         "BulkReviewer helps businesses grow with Google review packages, technical and local SEO, organic social growth, app testing, and custom software services.",
       inLanguage: "en",
       areaServed: "Worldwide",
-      knowsAbout: ["SEO", "local SEO", "review management", "social media growth", "app testing", "software development"],
+      knowsAbout: ["website development", "restaurant websites", "hotel websites", "android app development", "SEO", "local SEO", "review management", "social media growth", "app testing", "software development"],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",

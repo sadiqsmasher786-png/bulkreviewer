@@ -5,14 +5,23 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+  { key: "X-Download-Options", value: "noopen" },
+  { key: "Origin-Agent-Cluster", value: "?1" },
+  // same-origin-allow-popups keeps Stripe/OAuth-style popups working while
+  // still isolating this origin from cross-origin window references.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ] as const;
 
 // Hashed build assets under /_next/static already get `public, max-age=31536000, immutable`
 // from the framework. These routes serve versioned or rarely changing files, so pin the same
-// long-lived policy explicitly for browsers and CDNs.
+// long-lived policy explicitly for browsers, the Vercel edge (Vercel-CDN-Cache-Control),
+// and any CDN sitting in front (Cloudflare reads the standard s-maxage/max-age values).
 const immutableCacheHeaders = [
   { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
 ] as const;
 
 const IMMUTABLE_ASSET_PATHS = [
@@ -25,13 +34,25 @@ const IMMUTABLE_ASSET_PATHS = [
   "/assets/:path*",
 ];
 
-// Metadata routes (sitemap/robots) do not emit s-maxage on their own; give CDNs a day of
-// edge caching while browsers still revalidate.
+// Metadata routes (sitemap/robots/security.txt) do not emit s-maxage on their own; give
+// CDNs a day of edge caching plus a week of stale-while-revalidate while browsers
+// still revalidate on every visit.
 const DAY_CACHE_HEADERS = [
-  { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800" },
+  { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
 ] as const;
 
-const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt"];
+const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
+
+// ISR catalog pages (/, /services*, /google-reviews, /checkout/[package]). Next.js emits
+// `s-maxage=3600, stale-while-revalidate=31532400` for these automatically; this header
+// pins the same policy explicitly for the Vercel edge so the TTL survives any future
+// rendering-mode change and is auditable in one place.
+const ISR_EDGE_HEADERS = [
+  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
+] as const;
+
+const ISR_EDGE_PATHS = ["/", "/services", "/services/:path*", "/google-reviews", "/checkout/:path*"];
 
 // Private routes must never be stored by a CDN or browser cache. Account and admin
 // pages already emit this via dynamic rendering; pinning it here guarantees API
@@ -45,6 +66,8 @@ const NO_STORE_PATHS = ["/api/:path*", "/admin/:path*", "/account/:path*"];
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  poweredByHeader: false,
+  compiler: process.env.NODE_ENV === "production" ? { removeConsole: { exclude: ["error", "warn"] } } : undefined,
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
@@ -58,6 +81,10 @@ const nextConfig: NextConfig = {
       ...DAY_CACHE_PATHS.map((source) => ({
         source,
         headers: [...DAY_CACHE_HEADERS],
+      })),
+      ...ISR_EDGE_PATHS.map((source) => ({
+        source,
+        headers: [...ISR_EDGE_HEADERS],
       })),
       ...NO_STORE_PATHS.map((source) => ({
         source,

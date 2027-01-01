@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { getServiceBySlug, getSiteConfig } from "@/lib/queries";
+import { envTelegramUsername } from "@/lib/contact-links";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
@@ -100,7 +101,7 @@ export default async function GoogleReviewsPage() {
   const [service, config] = await Promise.all([getServiceBySlug(SERVICE_SLUG), getSiteConfig()]);
   const phone = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || FALLBACK_PHONE;
   const waBase = `https://wa.me/${phone}`;
-  const tgBase = `https://t.me/${phone}`;
+  const tgBase = `https://t.me/${envTelegramUsername() || phone}`;
   const waText = encodeURIComponent("Hi, I'm interested in buying Google reviews. Please share package details.");
 
   const dbPackages = service?.packages ?? [];

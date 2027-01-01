@@ -13,6 +13,8 @@ export async function syncCatalog() {
     { name: "App Testing", slug: "app-testing", description: "Android QA, release validation, and regression testing.", sortOrder: 3 },
     { name: "Software Development", slug: "software-development", description: "POS systems, portals, and custom business software.", sortOrder: 4 },
     { name: "Social Media Growth", slug: "social-media-growth", description: "Organic profile SEO, content systems, and real audience growth.", sortOrder: 5 },
+    { name: "Website Packages", slug: "website-packages", description: "Industry ready business websites with transparent package pricing.", sortOrder: 6 },
+    { name: "Android App Development", slug: "android-apps", description: "Native Android apps, ordering and booking systems, and Play Store launch support.", sortOrder: 7 },
   ];
 
   for (const category of categories) {

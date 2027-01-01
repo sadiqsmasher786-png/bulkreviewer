@@ -6,10 +6,10 @@ import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "Buy Google Reviews, SEO, Social Growth & Software Services",
+  title: "Websites, Android Apps, Google Reviews, SEO & Software Services",
   description:
-    "BulkReviewer helps businesses grow with Google review packages from $12 each, technical and local SEO, organic Instagram, Facebook, and YouTube growth, Android app testing, POS software, and custom web development.",
-  keywords: ["buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
+    "BulkReviewer builds websites for restaurants, hotels, stores, clinics, and every industry from $300, Android apps from $1,500, plus Google review packages, local and technical SEO, organic social growth, and app testing.",
+  keywords: ["restaurant website design", "hotel website design", "business website packages", "android app development", "buy google reviews", "technical seo", "local seo", "ecommerce seo", "content seo", "organic social growth", "instagram growth", "youtube subscribers", "app testing", "software development", "google maps setup", "google business profile"],
   alternates: { canonical: "/" },
 };
 
@@ -202,6 +202,39 @@ export default async function HomePage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="container-x py-16">
+        <div className="max-w-2xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Website packages by industry</p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">A website built for your business, not a generic template.</h2>
+          <p className="mt-4 text-lg leading-8 text-slate-600">Transparent one-time pricing, WhatsApp and Telegram ordering built in, and local SEO ready to launch.</p>
+        </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { href: "/services/restaurant-website", title: "Restaurants & Cafes", price: "From $350", text: "HTML menus, WhatsApp ordering, table bookings." },
+            { href: "/services/hotel-website", title: "Hotels & Resorts", price: "From $500", text: "Room showcases and direct commission-free bookings." },
+            { href: "/services/ecommerce-website", title: "Online Stores", price: "From $600", text: "Cart checkout, COD or Stripe, product SEO." },
+            { href: "/services/clinic-website", title: "Clinics & Dental", price: "From $500", text: "Appointment booking and patient trust pages." },
+            { href: "/services/salon-website", title: "Salons & Spas", price: "From $400", text: "Service menus, galleries, instant booking." },
+            { href: "/services/real-estate-website", title: "Real Estate", price: "From $600", text: "Listings, property pages, agent lead routing." },
+            { href: "/services/construction-website", title: "Construction & Contractors", price: "From $450", text: "Portfolios, estimate forms, service-area SEO." },
+            { href: "/services/school-website", title: "Schools & Academies", price: "From $500", text: "Courses, admissions, faculty and prospectus." },
+            { href: "/services/android-app-development", title: "Android Apps", price: "From $1,500", text: "MVPs, business apps, ordering and booking apps." },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-lg font-bold text-slate-950 group-hover:text-blue-700">{item.title}</h3>
+                <span className="badge badge-blue whitespace-nowrap">{item.price}</span>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+              <p className="mt-5 text-sm font-semibold text-blue-600">View packages <ArrowRight className="ml-1 inline h-4 w-4" /></p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/services" className="text-sm font-semibold text-blue-600 hover:underline">See all industries and services <ArrowRight className="ml-1 inline h-4 w-4" /></Link>
         </div>
       </section>
 

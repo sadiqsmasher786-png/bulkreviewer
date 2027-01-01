@@ -19,6 +19,8 @@ Notes:
 - **1 year is the maximum** browsers and CDNs honor. There is no supported "3 year" TTL; `max-age=31536000` is the ceiling and is what immutable hashed assets use.
 - ISR pages regenerate at most once per hour. Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
 - Dynamic pages send `no-store`, so Cloudflare will never cache account, admin, or API responses even with aggressive cache rules. `/checkout/[package]` pages are ISR and safe to cache; the order itself is submitted to `/api/checkout`, which is never cached.
+- `/.well-known/security.txt` is served as plain text and edge cached for 1 day like `sitemap.xml` and `robots.txt`.
+- `next.config.ts` also emits `Vercel-CDN-Cache-Control` on immutable assets, metadata routes, and ISR catalog paths. Cloudflare ignores it and uses the standard `s-maxage`/`max-age` values, so both the Vercel edge and a Cloudflare proxy get identical TTLs.
 
 ## Cloudflare setup
 

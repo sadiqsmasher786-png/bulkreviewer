@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Clock3, PackageCheck, Send } from "lucide-react";
 import { getPublishedServices, getServiceBySlug, getSiteConfig } from "@/lib/queries";
+import { envTelegramUsername } from "@/lib/contact-links";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
@@ -27,6 +28,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.name,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: service.name,
+      description: service.summary,
+      url: `/services/${service.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.name,
+      description: service.summary,
+    },
   };
 }
 
@@ -49,6 +61,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const [service, config] = await Promise.all([getServiceBySlug(slug), getSiteConfig()]);
   if (!service) notFound();
   const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+  const telegram = envTelegramUsername() || whatsapp;
   const fixedPricePackages = service.packages.filter((pkg: any) => !isQuoteOnly(pkg) && !isPerformance(pkg) && pkg.priceCents > 0);
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -122,7 +135,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   {whatsapp ? (
                     <>
                       <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full"><WhatsAppIcon className="h-4 w-4" /> {isPerformance(pkg) ? "Start on WhatsApp" : "Request custom quote"}</a>
-                      <a href={`https://t.me/${whatsapp}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full"><Send className="h-4 w-4" /> {isPerformance(pkg) ? "Start on Telegram" : "Message on Telegram"}</a>
+                      <a href={`https://t.me/${telegram}?text=${encodeURIComponent(`Hi BulkReviewer, I'm interested in the ${pkg.name} package (${service.name}). Pricing is negotiable, please share details.`)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full"><Send className="h-4 w-4" /> {isPerformance(pkg) ? "Start on Telegram" : "Message on Telegram"}</a>
                     </>
                   ) : (
                     <Link href="/contact" className="btn-primary w-full">{isPerformance(pkg) ? "Contact us" : "Request custom quote"}</Link>

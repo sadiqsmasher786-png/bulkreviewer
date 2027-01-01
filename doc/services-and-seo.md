@@ -44,12 +44,22 @@ Long-form guides live under `src/app/(site)/guides/` and each ships with metadat
 
 ## Pricing notes (catalog source of truth: `scripts/catalog.ts`)
 
+- Website Packages (`website-packages` category): industry sites in three tiers — Starter $300 to $600, Business $650 to $1,200, Pro $1,200 to $2,500+ (custom quote). Verticals: restaurant ($350/$650/$1,200), hotel ($500/$900/$1,800), ecommerce ($600/$1,200/custom), clinic ($500/$900/$1,500), salon ($400/$750/$1,200), real estate ($600/$1,100/custom), construction ($450/$850/$1,400), school ($500/$950/$1,600), professional services ($450/$850/$1,500), gym ($400/$750/$1,250), automotive ($450/$850/$1,500), travel ($500/$950/$1,800), portfolio ($300/$600)
+- Android App Development (`android-apps` category): MVP Android App $1,500, Business Android App $3,000, Food Delivery / Hotel Booking App custom quote (from $4,500), Custom Marketplace App $5,000 to $8,000+, Maintenance Retainer from $350/mo, Play Store Release QA $20, Google Play Launch Pack $600
+- Restaurant & Hotel Local SEO (`technical-seo` category): Hospitality Local SEO Setup $300 one time, Monthly SEO & Social Retainer from $300/mo custom quote
 - Mobile App package: $1,500 one time
 - Business Website package: $650 one time (design, build, on page SEO, content writing)
 - Website + Infrastructure Bundle: $850 one time (adds domain/DNS, hosting, SSL, CDN, backups, CI/CD)
 - Organic social growth: $100 up to 5K followers / 30 days, $200 up to 10K / 60 days, content engine $150
 - Android Release QA: $20 one time; App Launch Pack: $600 one time
 - Google Maps Setup: $10 one time per business (Google Business Profile creation, optimization, verification support)
+- Technical SEO: audit $350, implementation sprint $750, ecommerce audit $400 / sprint $900, content plan $200 / pack $600, local SEO setup $250
+
+## Contact channels
+
+- WhatsApp number resolves from `siteConfig.whatsappE164`, then `NEXT_PUBLIC_WHATSAPP_NUMBER`, then a fallback.
+- Telegram links use `NEXT_PUBLIC_TELEGRAM_USERNAME` (a `t.me/<handle>` username, NOT a phone number). Set it in env; without it the code falls back to the WhatsApp number for backwards compatibility.
+- `src/lib/contact-links.ts` holds the shared URL builders used by FloatingContact, WhatsAppButton, TelegramButton, the service detail page, checkout, and the lead form success handoff.
 
 ## Compliance note
 

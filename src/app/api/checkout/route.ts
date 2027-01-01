@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth";
 import { getStripe } from "@/lib/stripe";
 import { formatMoney, publicRef } from "@/lib/utils";
 import { getClientIp, rateLimit, rateLimitedResponse } from "@/lib/rate-limit";
+import { envTelegramUsername } from "@/lib/contact-links";
 
 function stripeEnabled() {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_WEBHOOK_SECRET);
@@ -94,8 +95,9 @@ export async function POST(request: Request) {
       status: "pending",
       rawMeta: { channel, paymentMethod },
     });
+    const telegram = envTelegramUsername() || whatsapp;
     const url = channel === "telegram"
-      ? whatsapp ? `https://t.me/${whatsapp}` : `/account/orders/${order.publicRef}`
+      ? telegram ? `https://t.me/${telegram}?text=${encodeURIComponent(message)}` : `/account/orders/${order.publicRef}`
       : whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` : `/account/orders/${order.publicRef}`;
     return NextResponse.redirect(url, 303);
   }

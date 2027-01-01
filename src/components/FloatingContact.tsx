@@ -1,13 +1,19 @@
 import { Send } from "lucide-react";
 import { getSiteConfig } from "@/lib/queries";
+import { envTelegramUsername } from "@/lib/contact-links";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const FALLBACK_PHONE = "447424129299";
+const DEFAULT_MESSAGE = "Hi, I visited your website and would like a quote for a project.";
 
 export async function FloatingContact() {
   const config = await getSiteConfig();
   const phone = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || FALLBACK_PHONE;
-  const waText = encodeURIComponent("Hi, I have a question about your review services.");
+  // Telegram links need a username (t.me/<handle>), not a phone number.
+  // NEXT_PUBLIC_TELEGRAM_USERNAME is preferred; the phone is only a legacy fallback.
+  const telegram = envTelegramUsername() || phone;
+  const waText = encodeURIComponent(DEFAULT_MESSAGE);
+  const tgText = encodeURIComponent(DEFAULT_MESSAGE);
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
@@ -23,7 +29,7 @@ export async function FloatingContact() {
         <span className="hidden text-sm font-bold sm:inline">WhatsApp</span>
       </a>
       <a
-        href={`https://t.me/${phone}`}
+        href={`https://t.me/${telegram}?text=${tgText}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on Telegram"
