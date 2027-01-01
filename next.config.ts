@@ -58,13 +58,14 @@ const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
 
 const WEEK_CACHE_PATHS = ["/guides", "/guides/:path*", "/blog", "/blog/:path*"];
 
-// ISR catalog pages (/, /services*, /google-reviews, /checkout/[package]). Next.js emits
-// `s-maxage=3600, stale-while-revalidate=31532400` for these automatically; this header
-// pins the same policy explicitly for the Vercel edge so the TTL survives any future
-// rendering-mode change and is auditable in one place.
+// ISR catalog pages (/, /services*, /google-reviews, /checkout/[package], static
+// pages). Origin ISR revalidates hourly; giving the edge a full day of fresh TTL
+// plus a week of stale-while-revalidate keeps HTML fast at Cloudflare and Vercel
+// without serving meaningfully stale content. Guides and blog are intentionally
+// absent here: they have their own 7 day policy in WEEK_CACHE_PATHS above.
 const ISR_EDGE_HEADERS = [
-  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
-  { key: "CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=31536000" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+  { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=86400" },
 ] as const;
 
 const ISR_EDGE_PATHS = [
@@ -73,16 +74,14 @@ const ISR_EDGE_PATHS = [
   "/services/:path*",
   "/google-reviews",
   "/checkout/:path*",
-  "/guides",
-  "/guides/:path*",
-  "/blog",
-  "/blog/:path*",
   "/about",
   "/contact",
   "/resources",
   "/privacy-policy",
   "/terms",
   "/tools/:path*",
+  "/login",
+  "/register",
 ];
 
 // Private routes must never be stored by a CDN or browser cache. Account and admin
