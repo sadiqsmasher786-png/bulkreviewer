@@ -83,6 +83,8 @@ const faqJsonLd = {
   publisher: { "@type": "Organization", name: "BulkReviewer" },
 };
 
+export const revalidate = 604800;
+
 export default function AssignmentProjectGuidePage() {
   return (
     <div className="container-x py-16">

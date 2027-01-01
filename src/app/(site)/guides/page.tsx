@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { DATA_GUIDES, guideToIndexEntry } from "@/data/guides";
 
 export const metadata: Metadata = {
   title: "Guides | Technical SEO, Local SEO, Review Growth & Digital Marketing",
@@ -146,6 +147,10 @@ const GUIDES = [
   },
 ];
 
+const DATA_GUIDE_ENTRIES = DATA_GUIDES.map(guideToIndexEntry);
+
+const ALL_GUIDES = [...GUIDES, ...DATA_GUIDE_ENTRIES];
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bulkreviewer.com";
 
 const collectionJsonLd = {
@@ -157,7 +162,7 @@ const collectionJsonLd = {
   url: `${siteUrl}/guides`,
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: GUIDES.map((guide, i) => ({
+    itemListElement: ALL_GUIDES.map((guide, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: guide.title,
@@ -181,7 +186,7 @@ export default function GuidesPage() {
         </p>
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {GUIDES.map((guide) => (
+        {ALL_GUIDES.map((guide) => (
           <Link key={guide.href} href={guide.href} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
               <BookOpen className="h-5 w-5" />

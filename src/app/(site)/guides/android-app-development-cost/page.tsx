@@ -203,6 +203,8 @@ const faqJsonLd = {
   })),
 };
 
+export const revalidate = 604800;
+
 export default function AndroidAppDevelopmentCostPage() {
   return (
     <div className="container-x py-16">

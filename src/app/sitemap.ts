@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedServices } from "@/lib/queries";
+import { DATA_GUIDES } from "@/data/guides";
 
 export const revalidate = 3600;
 
@@ -45,6 +46,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+
+  // Content guides are fully static; list them all so new guides are picked up
+  // automatically without editing this file.
+  for (const guide of DATA_GUIDES) {
+    entries.push({
+      url: `${base}/guides/${guide.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
 
   try {
     const services = await getPublishedServices();
