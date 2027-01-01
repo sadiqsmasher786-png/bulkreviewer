@@ -3,7 +3,7 @@
 BulkReviewer is positioned as a service-commerce platform for:
 
 - Review growth: Google reviews, Trustpilot, Yelp, and Facebook
-- Technical SEO: audits, implementation sprints, local SEO, ecommerce SEO, content and blog SEO, and retainers
+- Technical SEO: audits, implementation sprints, local SEO, Google Maps setup ($10 one time), ecommerce SEO, content and blog SEO, and retainers
 - Review monitoring and response
 - Android app testing and release QA
 - Software development: web apps, mobile apps, custom business apps, POS software, business automation, website development
@@ -20,7 +20,7 @@ Key SEO surfaces:
 
 ## Content guides
 
-Long-form guides live under `src/app/(site)/guides/` and each ships with metadata, keywords, canonical URL, Article and FAQPage JSON-LD, OG/Twitter cards, and a sitemap entry:
+Long-form guides live under `src/app/(site)/guides/` and each ships with metadata, keywords, canonical URL, Article and FAQPage JSON-LD, OG/Twitter cards, and a sitemap entry. Newer guides also include BreadcrumbList JSON-LD, a Keep reading related guides section, and a CollectionPage + ItemList schema on the `/guides` index. The site footer links the flagship guides and the Google Maps setup service for internal linking.
 
 - `/guides/seo-ranking-guide` — complete SEO playbook: technical foundations, keyword research, content, links, local SEO, timelines, pricing
 - `/guides/instagram-organic-growth` — Instagram algorithm, profile SEO, Reels, hashtags, engagement, authentic growth, pricing
