@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getAllServiceCategories, getPublishedServices, getPublishedPackages } from "@/lib/queries";
+import { formatMoney } from "@/lib/utils";
 import ServicesBrowser from "@/components/ServicesBrowser";
+import { Testimonials } from "@/components/Testimonials";
 
 export const revalidate = 3600;
 
@@ -16,9 +18,24 @@ export const metadata: Metadata = {
 export default async function ServicesPage() {
   const [categories, services, packages] = await Promise.all([getAllServiceCategories(), getPublishedServices(), getPublishedPackages()]);
   const packageCounts: Record<number, number> = {};
+  const priceHints: Record<number, { text: string; quoteOnly: boolean }> = {};
+  const lowestByService = new Map<number, { cents: number; currency: string }>();
   for (const pkg of packages) {
     if (!pkg.isPublished) continue;
     packageCounts[pkg.serviceId] = (packageCounts[pkg.serviceId] || 0) + 1;
+    if (pkg.priceCents > 0 && pkg.billingType !== "custom_quote") {
+      const cur = lowestByService.get(pkg.serviceId);
+      if (!cur || pkg.priceCents < cur.cents) lowestByService.set(pkg.serviceId, { cents: pkg.priceCents, currency: pkg.currency || "usd" });
+    }
+  }
+  for (const svc of services) {
+    const low = lowestByService.get(svc.id);
+    const allCustom = (packageCounts[svc.id] || 0) > 0 && !low;
+    priceHints[svc.id] = low
+      ? { text: `From ${formatMoney(low.cents, low.currency)}`, quoteOnly: false }
+      : allCustom
+        ? { text: "Custom quote", quoteOnly: true }
+        : { text: "", quoteOnly: false };
   }
 
   return (
@@ -44,8 +61,18 @@ export default async function ServicesPage() {
           categories={categories.map((c: any) => ({ id: c.id, name: c.name, slug: c.slug }))}
           services={services.map((s: any) => ({ id: s.id, slug: s.slug, name: s.name, summary: s.summary, categoryId: s.categoryId }))}
           packageCounts={packageCounts}
+          priceHints={priceHints}
         />
       </Suspense>
+      <section className="mt-20 border-t border-slate-200 pt-14">
+        <div className="max-w-2xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Customer results</p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">What clients say after we deliver.</h2>
+        </div>
+        <div className="mt-10">
+          <Testimonials limit={3} />
+        </div>
+      </section>
     </div>
   );
 }

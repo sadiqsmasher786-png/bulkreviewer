@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Code2, MessageSquareText, Search, Share2, Smartphone } from "lucide-react";
+import { Bot, Code2, Globe, MessageSquareText, PenLine, Search, Share2, Smartphone } from "lucide-react";
+import { formatMoney } from "@/lib/utils";
 
 const categoryIcons: Record<string, any> = {
   "review-growth": MessageSquareText,
@@ -10,6 +11,10 @@ const categoryIcons: Record<string, any> = {
   "app-testing": Smartphone,
   "software-development": Code2,
   "social-media-growth": Share2,
+  "website-packages": Globe,
+  "android-apps": Smartphone,
+  "ai-automation": Bot,
+  "content-writing": PenLine,
 };
 
 type Category = { id: number; name: string; slug: string };
@@ -19,10 +24,12 @@ export default function ServicesBrowser({
   categories,
   services,
   packageCounts,
+  priceHints,
 }: {
   categories: Category[];
   services: ServiceItem[];
   packageCounts: Record<number, number>;
+  priceHints: Record<number, { text: string; quoteOnly: boolean }>;
 }) {
   const searchParams = useSearchParams();
   const category = searchParams.get("category") || "";
@@ -55,11 +62,15 @@ export default function ServicesBrowser({
             {visible.map((service) => {
               const Icon = categoryIcons[String(categorySlugById.get(service.categoryId) || "")] || Code2;
               const count = packageCounts[service.id] || 0;
+              const hint = priceHints[service.id];
               return (
                 <Link key={service.id} href={`/services/${service.slug}`} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"><Icon className="h-5 w-5" /></div>
-                    <span className="badge badge-blue">{count} {count === 1 ? "package" : "packages"}</span>
+                    <div className="flex flex-col items-end gap-1.5">
+                      {hint?.text ? <span className={`badge ${hint.quoteOnly ? "badge-amber" : "badge-blue"}`}>{hint.text}</span> : null}
+                      <span className="badge badge-blue">{count} {count === 1 ? "package" : "packages"}</span>
+                    </div>
                   </div>
                   <h2 className="mt-4 text-xl font-bold text-slate-950 group-hover:text-blue-700">{service.name}</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{service.summary}</p>

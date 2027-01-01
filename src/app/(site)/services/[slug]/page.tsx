@@ -50,6 +50,19 @@ function isPerformance(pkg: any) {
   return pkg.billingType === "performance";
 }
 
+// Best selling packages get a "Most popular" badge to give buyers a
+// decision shortcut. Update this list as sales data comes in.
+const POPULAR_PACKAGE_SLUGS = new Set([
+  "blog-growth-pack",
+  "website-copy-package",
+  "ecommerce-copy-pack",
+  "mvp-android-app",
+  "business-website-package",
+  "organic-growth-10k-followers",
+]);
+
+const TRUST_CHIPS = ["WhatsApp support", "Money back guarantee", "Secure checkout"];
+
 function priceLabel(pkg: any) {
   if (isPerformance(pkg)) return pkg.priceCents > 0 ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review` : "Per review rate";
   if (isQuoteOnly(pkg)) return "Custom quote";
@@ -118,7 +131,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <div key={pkg.id} className="card flex flex-col p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-950">{pkg.name}</h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-2xl font-bold text-slate-950">{pkg.name}</h2>
+                    {POPULAR_PACKAGE_SLUGS.has(pkg.slug) ? <span className="badge badge-green">Most popular</span> : null}
+                  </div>
                   <p className="mt-2 text-sm text-slate-500">{pkg.deliveryTime || "Custom timeline"}</p>
                 </div>
                 <div className="text-right">
@@ -130,6 +146,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <ul className="mt-5 space-y-2 text-sm text-slate-700">
                 {(pkg.features as string[]).map((feature: any) => <li key={feature} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />{feature}</li>)}
               </ul>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {TRUST_CHIPS.map((chip) => (
+                  <span key={chip} className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-600">{chip}</span>
+                ))}
+              </div>
               {quoteOnly || isPerformance(pkg) ? (
                 <div className="mt-6 flex flex-col gap-3">
                   {whatsapp ? (

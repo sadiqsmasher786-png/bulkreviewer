@@ -4,6 +4,8 @@ import { ArrowRight, CheckCircle2, Code2, MessageSquareText, MousePointerClick, 
 import { getFeaturedServices, getPublishedPackagesForServices, getSiteConfig } from "@/lib/queries";
 import { formatMoney } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { QuoteQuiz } from "@/components/QuoteQuiz";
+import { Testimonials } from "@/components/Testimonials";
 
 export const metadata: Metadata = {
   title: "Websites, Android Apps, Google Reviews, SEO & Software Services",
@@ -178,6 +180,19 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="py-16">
+        <div className="container-x">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Instant quote</p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Get a price in 60 seconds.</h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">Answer three quick questions and we will open WhatsApp or Telegram with your brief already filled in.</p>
+          </div>
+          <div className="mt-10">
+            <QuoteQuiz />
+          </div>
+        </div>
+      </section>
+
       <section className="bg-slate-50 py-20">
         <div className="container-x">
           <div className="max-w-2xl">
@@ -276,6 +291,19 @@ export default async function HomePage() {
               <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="container-x py-20">
+        <div className="max-w-2xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Customer results</p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Businesses that chose us and what changed.</h2>
+        </div>
+        <div className="mt-12">
+          <Testimonials limit={3} />
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/contact" className="text-sm font-semibold text-blue-600 hover:underline">Get your own results <ArrowRight className="ml-1 inline h-4 w-4" /></Link>
         </div>
       </section>
 

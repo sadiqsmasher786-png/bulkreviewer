@@ -16,7 +16,7 @@ export async function FloatingContact() {
   const tgText = encodeURIComponent(DEFAULT_MESSAGE);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-20 right-5 z-50 flex flex-col items-end gap-3">
       <a
         href={`https://wa.me/${phone}?text=${waText}`}
         target="_blank"
