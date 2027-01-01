@@ -1,18 +1,42 @@
 #!/usr/bin/env bash
 # Cloudflare setup for bulkreviewer.com (Vercel origin).
-# Requires a token with: Zone > DNS Edit, Zone > Cache Rules Edit,
-# Zone > Zone Settings Edit, Zone > Firewall Services Edit (rate limiting).
+# Requires either:
+#   - Bearer token with: Zone > DNS Edit, Zone > Cache Rules Edit,
+#     Zone > Zone Settings Edit, Zone > Firewall Services Edit (rate limiting)
+#   - Global API key + email
 # Usage: CLOUDFLARE_API_TOKEN=xxx ./scripts/cloudflare-setup.sh
+#        or CLOUDFLARE_GLOBAL_API_KEY=xxx CLOUDFLARE_EMAIL=xxx ./scripts/cloudflare-setup.sh
 set -euo pipefail
 
-TOKEN="${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN}"
 ZONE="${CLOUDFLARE_ZONE_ID:-e223a1720522cbede967b25c33a89d8f}"
 API="https://api.cloudflare.com/client/v4/zones/$ZONE"
-AUTH=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
 
-cf() { curl -sf "$@" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK' if d.get('success') else 'FAIL', d.get('errors') or '')"; }
+if [ -n "${CLOUDFLARE_GLOBAL_API_KEY:-}" ]; then
+  EMAIL="${CLOUDFLARE_EMAIL:?Set CLOUDFLARE_EMAIL with global key}"
+  KEY="$CLOUDFLARE_GLOBAL_API_KEY"
+  AUTH=(-H "X-Auth-Email: $EMAIL" -H "X-Auth-Key: $KEY" -H "Content-Type: application/json")
+else
+  TOKEN="${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN or CLOUDFLARE_GLOBAL_API_KEY}"
+  AUTH=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+fi
+
+cf() {
+  local output
+  output=$(curl -s "$@")
+  echo "$output" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK' if d.get('success') else 'FAIL', d.get('errors') or '')"
+}
 
 echo "== DNS records (Vercel, DNS-only / proxy OFF) =="
+# Delete all A/AAAA/CNAME records for @ and www (preserve TXT)
+for name in "@" "www"; do
+  existing=$(curl -s "$API/dns_records?name=$name.bulkreviewer.com" "${AUTH[@]}" | python3 -c "import json,sys;d=json.load(sys.stdin);print(' '.join([r['id'] for r in d.get('result',[]) if r['type'] in ['A','AAAA','CNAME']]))")
+  if [ -n "$existing" ]; then
+    for id in $existing; do
+      curl -s -X DELETE "$API/dns_records/$id" "${AUTH[@]}" > /dev/null
+    done
+  fi
+done
+# Add CNAMEs
 for name in "@" "www"; do
   cf -X POST "$API/dns_records" "${AUTH[@]}" -d "{\"type\":\"CNAME\",\"name\":\"$name\",\"content\":\"7adc65f49c034478.vercel-dns-017.com\",\"proxied\":false,\"ttl\":1}"
 done
@@ -30,14 +54,14 @@ cf -X PUT "$API/rulesets/phases/http_request_cache_settings/entrypoint" "${AUTH[
   "rules": [
     {
       "action": "set_cache_settings",
-      "expression": "(http.host eq \"bulkreviewer.com\" or http.host eq \"www.bulkreviewer.com\") and not http.request.uri.path matches \"^/(api|admin|account)/\"",
+      "expression": "(http.host eq \"bulkreviewer.com\" or http.host eq \"www.bulkreviewer.com\") and not (http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/admin\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/admin/\") or starts_with(http.request.uri.path, \"/account/\"))",
       "description": "cache public pages at edge",
       "enabled": true,
       "action_parameters": {"cache": true, "edge_ttl": {"mode": "respect_origin"}}
     },
     {
       "action": "set_cache_settings",
-      "expression": "http.request.uri.path matches \"^/(api|admin|account)/\"",
+      "expression": "http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/admin\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/admin/\") or starts_with(http.request.uri.path, \"/account/\")",
       "description": "bypass dynamic app routes",
       "enabled": true,
       "action_parameters": {"cache": false}
@@ -50,14 +74,14 @@ cf -X PUT "$API/rulesets/phases/http_ratelimit/entrypoint" "${AUTH[@]}" -d '{
   "rules": [
     {
       "action": "block",
-      "expression": "http.request.uri.path matches \"^/api/\"",
+      "expression": "http.request.uri.path eq \"/api\" or starts_with(http.request.uri.path, \"/api/\")",
       "description": "rate limit API endpoints",
       "enabled": true,
       "ratelimit": {
-        "characteristics": ["ip.src"],
+        "characteristics": ["cf.colo.id", "ip.src"],
         "period": 10,
         "requests_per_period": 100,
-        "mitigation_timeout": 60
+        "mitigation_timeout": 10
       }
     }
   ]
