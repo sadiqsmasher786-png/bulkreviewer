@@ -178,6 +178,33 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="bg-slate-50 py-20">
+        <div className="container-x">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Featured packages</p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Start with a focused package, then scale into retainers and custom builds.</h2>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {services.slice(0, 6).map((service: any) => {
+              const hint = priceHint(service.id);
+              return (
+                <div key={service.id} className="card flex flex-col p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="text-xl font-bold text-slate-950">{service.name}</h3>
+                    <span className={`badge ${hint.tone === "perf" ? "badge-green" : hint.tone === "fixed" ? "badge-blue" : "badge-amber"}`}>{hint.text}</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{service.summary}</p>
+                  <div className="mt-6 flex-1 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+                    {service.description.slice(0, 150)}...
+                  </div>
+                  <Link href={`/services/${service.slug}`} className="btn-secondary mt-6 w-full">View package <ArrowRight className="h-4 w-4" /></Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="container-x py-16">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">How ordering works</p>
@@ -214,33 +241,6 @@ export default async function HomePage() {
               <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-slate-50 py-20">
-        <div className="container-x">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Featured packages</p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Start with a focused package, then scale into retainers and custom builds.</h2>
-          </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {services.slice(0, 6).map((service: any) => {
-              const hint = priceHint(service.id);
-              return (
-                <div key={service.id} className="card flex flex-col p-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="text-xl font-bold text-slate-950">{service.name}</h3>
-                    <span className={`badge ${hint.tone === "perf" ? "badge-green" : hint.tone === "fixed" ? "badge-blue" : "badge-amber"}`}>{hint.text}</span>
-                  </div>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{service.summary}</p>
-                  <div className="mt-6 flex-1 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
-                    {service.description.slice(0, 150)}...
-                  </div>
-                  <Link href={`/services/${service.slug}`} className="btn-secondary mt-6 w-full">View package <ArrowRight className="h-4 w-4" /></Link>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </section>
 
