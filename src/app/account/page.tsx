@@ -9,7 +9,7 @@ export default async function AccountPage() {
   if (!session || session.role !== "client") redirect("/login");
   const [ordersList, config] = await Promise.all([getOrdersForUser(session.userId), getSiteConfig()]);
   return (
-    <div className="container-x py-16">
+    <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Client portal</p>

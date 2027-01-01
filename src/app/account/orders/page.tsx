@@ -9,7 +9,7 @@ export default async function OrdersPage() {
   if (!session || session.role !== "client") redirect("/login");
   const ordersList = await getOrdersForUser(session.userId);
   return (
-    <div className="container-x py-16">
+    <div>
       <h1 className="font-display text-4xl font-bold text-slate-950">Orders</h1>
       <div className="card mt-8 overflow-hidden">
         <div className="divide-y divide-slate-200">
