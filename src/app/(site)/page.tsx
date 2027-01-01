@@ -54,7 +54,7 @@ export default async function HomePage() {
                 Grow trust, search visibility, and revenue with systems that actually work.
               </h1>
               <p className="mt-5 max-w-[54ch] text-[1.0625rem] font-normal leading-[1.62] text-[#CBD5E1]">
-                {brand} helps businesses improve technical and local SEO, build compliant review-growth systems, grow Instagram, Facebook, and YouTube organically, test Android apps, and launch custom software with confidence.
+                {brand} helps businesses improve technical and local SEO, build compliant review growth systems, grow Instagram, Facebook, and YouTube organically, test Android apps, and launch custom software with confidence.
               </p>
               <p className="mt-3 max-w-[54ch] text-[0.9375rem] font-normal leading-[1.65] text-[#94A3B8]">
                 From Google review packages starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$12 each</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
@@ -166,7 +166,7 @@ export default async function HomePage() {
             {[
               { value: "500+", label: "Projects delivered" },
               { value: "4.9/5", label: "Client satisfaction" },
-              { value: "98%", label: "On-time delivery" },
+              { value: "98%", label: "On time delivery" },
               { value: "24/7", label: "Expert support" },
             ].map((stat) => (
               <div key={stat.label} className="bg-[#0B1120]/80 px-6 py-5 text-center backdrop-blur">
@@ -209,7 +209,7 @@ export default async function HomePage() {
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Website packages by industry</p>
           <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">A website built for your business, not a generic template.</h2>
-          <p className="mt-4 text-lg leading-8 text-slate-600">Transparent one-time pricing, WhatsApp and Telegram ordering built in, and local SEO ready to launch.</p>
+          <p className="mt-4 text-lg leading-8 text-slate-600">Transparent one time pricing, WhatsApp and Telegram ordering built in, and local SEO ready to launch.</p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -266,7 +266,7 @@ export default async function HomePage() {
             { icon: Search, title: "Technical SEO", text: "Fix crawlability, speed, schema, and indexation issues that hold rankings back." },
             { icon: MessageSquareText, title: "Review growth", text: "Build compliant review funnels and reputation workflows for real customers." },
             { icon: Share2, title: "Organic social growth", text: "Grow Instagram, Facebook, and YouTube with profile SEO, content systems, and real audience workflows." },
-            { icon: Smartphone, title: "App testing", text: "Validate Android releases with practical QA and store-readiness support." },
+            { icon: Smartphone, title: "App testing", text: "Validate Android releases with practical QA and store readiness support." },
             { icon: Code2, title: "Software development", text: "Custom POS systems, portals, and business software built around your workflow." },
           ].map((item: any) => (
             <div key={item.title} className="card p-6">
@@ -284,7 +284,7 @@ export default async function HomePage() {
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Why teams choose us</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Practical execution, transparent scope, and measurable deliverables.</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {["Clear deliverables", "Secure checkout", "Client portal", "Compliance-first review systems"].map((item: any) => (
+              {["Clear deliverables", "Secure checkout", "Client portal", "Compliance first review systems"].map((item: any) => (
                 <div key={item} className="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 text-sm font-semibold text-slate-700">
                   <ShieldCheck className="h-5 w-5 text-emerald-600" /> {item}
                 </div>

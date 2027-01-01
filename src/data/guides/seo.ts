@@ -273,7 +273,7 @@ export const seoGuides: Guide[] = [
         id: "robots-setup",
         title: "The correct robots.txt for a business site",
         bullets: [
-          "Allow everything by default. Only disallow genuinely private or wasteful paths: /admin, /account, /checkout, /api, internal search results.",
+          "Allow everything by default. Only disallow genuinely private or wasteful paths: /account, /checkout, /api, internal search results.",
           "Never disallow CSS, JS, or image paths. Google needs to render pages and blocked assets can hurt how your pages are understood.",
           "Never disallow your XML sitemap location.",
           "Point to your sitemap with a Sitemap: directive.",
@@ -528,7 +528,7 @@ export const seoGuides: Guide[] = [
         id: "verify",
         title: "Verify canonicals are working",
         bullets: [
-          "Use URL Inspection in Search Console: the 'Google-selected canonical' field shows which URL Google actually chose.",
+          "Use URL Inspection in Search Console: the 'Google selected canonical' field shows which URL Google actually chose.",
           "Crawl with Screaming Frog and audit the Canonical report for chains, loops, and canonicals to non 200 pages.",
           "Check that parameterized URLs on ecommerce sites consolidate properly after faceted navigation changes.",
         ],
@@ -992,7 +992,7 @@ export const seoGuides: Guide[] = [
         id: "refresh-process",
         title: "The refresh process step by step",
         bullets: [
-          "Re-research the keyword: check what ranks now versus when the page was written.",
+          "Research the keyword again: check what ranks now versus when the page was written.",
           "Rewrite or expand sections that lost relevance; do not just append an update note.",
           "Add at least one new differentiator: fresh data, a new example, or a section competitors lack.",
           "Fix all technical issues on the page: title, meta, headings, internal links, image alt text.",

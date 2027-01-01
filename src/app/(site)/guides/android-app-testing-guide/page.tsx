@@ -128,9 +128,9 @@ const SECTIONS = [
       "Every project starts with a clear scope, honest timeline, and fixed or milestone based pricing. Share your idea and we will recommend the right approach: native build, cross platform framework, or progressive web app depending on your budget and timeline.",
     ],
     bullets: [
-      "App Development package: $1,500 one-time, delivered in about 45 business days. Android and iOS app with backend and API, responsive web version, and app store submission support.",
+      "App Development package: $1,500 one time, delivered in about 45 business days. Android and iOS app with backend and API, responsive web version, and app store submission support.",
       "Custom Business App: from $8,000, custom timeline. Full discovery, multi module build, integrations and automations, team training, and a dedicated project manager.",
-      "App Launch Pack: $600 one-time, delivered in 10 business days. Listing checklist, policy review, test report, and submission support to get you through Play Store approval.",
+      "App Launch Pack: $600 one time, delivered in 10 business days. Listing checklist, policy review, test report, and submission support to get you through Play Store approval.",
     ],
   },
   {
@@ -140,10 +140,10 @@ const SECTIONS = [
       "QA should scale with your release schedule. Whether you need a one time pre launch check or ongoing testing for every release, we structure engagements around your risk and timeline.",
     ],
     bullets: [
-      "Release QA: $20 one-time entry point for a focused smoke test suite, crash and bug report, device compatibility notes, and a release recommendation.",
+      "Release QA: $20 one time entry point for a focused smoke test suite, crash and bug report, device compatibility notes, and a release recommendation.",
       "Full QA Engagement: custom quote based on app size, feature count, and device matrix. Covers the complete five type test plan above with documented bug reports and regression passes.",
       "Ongoing Testing Retainer: monthly testing for teams shipping regular updates, with priority turnaround and regression coverage on every release.",
-      "App Launch Pack: $600 one-time for store listing, policy compliance review, and submission support.",
+      "App Launch Pack: $600 one time for store listing, policy compliance review, and submission support.",
     ],
   },
 ];

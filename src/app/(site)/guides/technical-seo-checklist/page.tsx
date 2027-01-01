@@ -37,8 +37,8 @@ const SECTIONS = [
   },
   {
     id: "on-page",
-    title: "On-page SEO fundamentals",
-    body: ["On-page SEO helps search engines understand what each page is about and helps users decide whether to click."],
+    title: "On page SEO fundamentals",
+    body: ["On page SEO helps search engines understand what each page is about and helps users decide whether to click."],
     bullets: [
       "Write unique title tags and meta descriptions that match search intent and include the primary keyword naturally.",
       "Use one clear H1 per page and structure content with descriptive H2 and H3 headings.",
@@ -55,9 +55,9 @@ const SECTIONS = [
     ],
     bullets: [
       "Compress images, use modern formats, and set explicit dimensions to prevent layout shift.",
-      "Reduce render-blocking scripts and third-party tags on high-intent pages.",
+      "Reduce render-blocking scripts and third party tags on high intent pages.",
       "Use caching, CDN delivery, and efficient hosting for static assets.",
-      "Prioritize above-the-fold content and avoid heavy sliders or auto-playing media on landing pages.",
+      "Prioritize above the fold content and avoid heavy sliders or auto-playing media on landing pages.",
     ],
   },
   {
@@ -83,7 +83,7 @@ const SECTIONS = [
     ],
     bullets: [
       "Map keywords to specific pages instead of targeting the same term across multiple URLs.",
-      "Publish helpful guides that answer follow-up questions and link naturally to service pages.",
+      "Publish helpful guides that answer follow up questions and link naturally to service pages.",
       "Earn legitimate links through digital PR, partnerships, guest content, and useful tools.",
       "For local businesses, keep Google Business Profile, citations, reviews, and location pages aligned.",
     ],

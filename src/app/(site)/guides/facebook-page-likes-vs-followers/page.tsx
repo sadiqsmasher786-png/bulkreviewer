@@ -80,7 +80,7 @@ const SECTIONS: GuideSection[] = [
       rows: [
         ["Page likes", "Lightweight endorsement, visible social proof", "Lower, legacy signal", "One click on the like button"],
         ["Followers", "Explicit subscription to your content", "Higher, primary distribution signal", "Follow button, engaging content, recommendations"],
-        ["Check-ins and recommendations", "Real world or community validation", "Strong trust signal for local pages", "Visitors checking in, recommending the page"],
+        ["Check ins and recommendations", "Real world or community validation", "Strong trust signal for local pages", "Visitors checking in, recommending the page"],
       ],
     },
   },

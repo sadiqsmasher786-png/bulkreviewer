@@ -1,6 +1,6 @@
 const CONTACT_EMAIL = process.env.ADMIN_EMAIL || "security@bulkreviewer.com";
 
-// RFC 9116 security.txt — refresh yearly; update Expires if this file changes.
+// RFC 9116 security.txt, refresh yearly; update Expires if this file changes.
 const EXPIRES = "2028-01-01T00:00:00.000Z";
 
 export function GET() {

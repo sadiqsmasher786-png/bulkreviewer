@@ -23,9 +23,11 @@ export async function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">Guides</h3>
+          <h3 className="text-sm font-semibold text-white">Learn</h3>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/guides" className="hover:text-white">All guides</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Blog & news</Link></li>
+            <li><Link href="/resources" className="hover:text-white">Resources</Link></li>
             <li><Link href="/guides/seo-ranking-guide" className="hover:text-white">SEO guide</Link></li>
             <li><Link href="/guides/instagram-organic-growth" className="hover:text-white">Instagram growth</Link></li>
             <li><Link href="/guides/facebook-page-growth" className="hover:text-white">Facebook growth</Link></li>

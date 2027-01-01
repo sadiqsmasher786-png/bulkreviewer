@@ -34,5 +34,5 @@ export async function loginAction(formData: FormData) {
   if (!user || !user.isActive || !(await bcrypt.compare(parsed.data.password, user.hashedPassword))) redirect("/login?error=invalid");
   const token = await signSession({ userId: user.id, email: user.email, role: user.role === "admin" ? "admin" : "client" });
   await setAuthCookie(token);
-  redirect(user.role === "admin" ? "/admin/dashboard" : "/account");
+  redirect(user.role === "admin" ? "https://hq.bulkreviewer.com/dashboard" : "/account");
 }

@@ -16,7 +16,7 @@ const FALLBACK_EMAIL = "contact@bulkreviewer.com";
 
 const values = [
   { title: "Transparent pricing", text: "Clear package pricing with no hidden fees, and custom quotes scoped in writing before work begins." },
-  { title: "Measurable results", text: "Every engagement is built around outcomes you can track — rankings, reviews, downloads, and revenue." },
+  { title: "Measurable results", text: "Every engagement is built around outcomes you can track, rankings, reviews, downloads, and revenue."},
   { title: "Fast turnaround", text: "Most packages launch in days, not months. Our team is structured to deliver on committed timelines." },
   { title: "Dedicated support", text: "Real humans on WhatsApp and Telegram, with ongoing support after every delivery." },
 ];
@@ -61,9 +61,9 @@ export default async function AboutPage() {
         <div className="mt-8 space-y-5 text-lg leading-8 text-slate-600">
           <p>
             BulkReviewer is a growth and development studio powered by a team of over 300
-            professionals — SEO specialists, developers, QA engineers, content writers, and
+            professionals, SEO specialists, developers, QA engineers, content writers, and
             digital marketing experts. We bring that full team to every project, so you get
-            senior-level work at a fraction of the cost of hiring in-house.
+            senior level work at a fraction of the cost of hiring in house.
           </p>
           <p>
             From Google review growth and technical SEO to mobile app testing, custom software,
@@ -92,7 +92,7 @@ export default async function AboutPage() {
           Talk to a real person on our team.
         </h2>
         <p className="mt-4 text-lg leading-8 text-slate-600">
-          Reach us any way you prefer — email, phone, WhatsApp, or Telegram. We typically
+          Reach us any way you prefer, email, phone, WhatsApp, or Telegram. We typically
           respond within minutes during business hours.
         </p>
 

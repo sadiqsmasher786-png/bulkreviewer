@@ -9,11 +9,12 @@ import { webGuides } from "./web";
 import { softwareGuides } from "./software";
 import { verticalGuides } from "./verticals";
 import { aiGuides } from "./ai";
+import { trendGuides } from "./trends";
 
 export type { Guide, GuideSection, GuideFaq } from "./types";
 
 /**
- * Slugs that already exist as hand-written static pages under
+ * Slugs that already exist as hand written static pages under
  * src/app/(site)/guides/<slug>/page.tsx. The dynamic [slug] route skips
  * these so the richer static pages keep serving.
  */
@@ -50,13 +51,14 @@ export const DATA_GUIDES: Guide[] = [
   ...softwareGuides,
   ...verticalGuides,
   ...aiGuides,
+  ...trendGuides,
 ];
 
 export function getDataGuideBySlug(slug: string): Guide | undefined {
   return DATA_GUIDES.find((g) => g.slug === slug);
 }
 
-/** Guides served by the dynamic route (excludes hand-written static pages). */
+/** Guides served by the dynamic route (excludes hand written static pages). */
 export const DYNAMIC_GUIDES = DATA_GUIDES.filter((g) => !STATIC_GUIDE_SLUGS.has(g.slug));
 
 export function guideToIndexEntry(g: Guide) {

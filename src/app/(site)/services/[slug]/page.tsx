@@ -51,7 +51,7 @@ function isPerformance(pkg: any) {
 }
 
 function priceLabel(pkg: any) {
-  if (isPerformance(pkg)) return pkg.priceCents > 0 ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review` : "Per-review rate";
+  if (isPerformance(pkg)) return pkg.priceCents > 0 ? `${formatMoney(pkg.priceCents, pkg.currency)} / unique review` : "Per review rate";
   if (isQuoteOnly(pkg)) return "Custom quote";
   return formatMoney(pkg.priceCents, pkg.currency);
 }

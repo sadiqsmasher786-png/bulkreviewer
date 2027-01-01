@@ -258,10 +258,10 @@ export const localSeoGuides: Guide[] = [
         id: "local-query-types",
         title: "The four types of local search queries",
         bullets: [
-          "Service + city: 'dentist in Islamabad', 'plumber Karachi' — the core local terms.",
-          "Service + near me: 'pharmacy near me', 'urgent care near me' — Google resolves these by location.",
-          "Problem + location: 'emergency plumber Dubai Marina', 'kids dentist [area]' — hyper local intent.",
-          "Comparison + location: 'best [service] in [city]', '[service A] vs [service B] [city]' — high intent buyers.",
+          "Service + city: 'dentist in Islamabad', 'plumber Karachi' the core local terms.",
+          "Service + near me: 'pharmacy near me', 'urgent care near me' Google resolves these by location.",
+          "Problem + location: 'emergency plumber Dubai Marina', 'kids dentist [area]' hyper local intent.",
+          "Comparison + location: 'best [service] in [city]', '[service A] vs [service B] [city]' high intent buyers.",
         ],
       },
       {
@@ -496,7 +496,7 @@ export const localSeoGuides: Guide[] = [
         title: "The correct multi location architecture",
         paragraphs: [
           "Each physical location needs its own Google Business Profile, its own NAP, and its own location page on your website. The corporate site ties them together with a locations index page. This is the foundation; skip it and branches compete for the same entity signals.",
-          "URL structure matters: /locations/city-name or /branches/city-name, consistent and clean. Each location page targets 'service + city' for that specific branch.",
+          "URL structure matters: /locations/city name or /branches/city name, consistent and clean. Each location page targets 'service + city' for that specific branch.",
         ],
       },
       {

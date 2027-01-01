@@ -16,21 +16,21 @@ const GUIDES = [
     href: "/guides/seo-ranking-guide",
     title: "How to Rank #1 on Google: The Complete SEO Guide",
     description:
-      "Technical SEO, keyword research, content strategy, backlinks, local SEO, and honest timelines — what actually moves rankings and what it costs to do it right.",
+      "Technical SEO, keyword research, content strategy, backlinks, local SEO, and honest timelines, what actually moves rankings and what it costs to do it right.",
     tag: "SEO",
   },
   {
     href: "/guides/instagram-organic-growth",
     title: "Instagram Followers & Organic Growth Guide",
     description:
-      "Profile SEO, Reels strategy, hashtags, engagement systems, and authentic follower growth — why fake followers kill your reach and how to grow for real.",
+      "Profile SEO, Reels strategy, hashtags, engagement systems, and authentic follower growth, why fake followers kill your reach and how to grow for real.",
     tag: "Social media",
   },
   {
     href: "/guides/facebook-page-growth",
     title: "Facebook Page Growth: Likes, Followers & Organic Reach",
     description:
-      "Page setup, content that earns comments, groups, Facebook SEO, and authentic followers and likes — with honest pricing and timelines.",
+      "Page setup, content that earns comments, groups, Facebook SEO, and authentic followers and likes, with honest pricing and timelines.",
     tag: "Social media",
   },
   {

@@ -10,6 +10,8 @@ export async function Header() {
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
           <Link href="/services" className="hover:text-blue-600">Services</Link>
           <Link href="/google-reviews" className="hover:text-blue-600">Google Reviews</Link>
+          <Link href="/guides" className="hover:text-blue-600">Guides</Link>
+          <Link href="/blog" className="hover:text-blue-600">Blog</Link>
           <Link href="/resources" className="hover:text-blue-600">Resources</Link>
           <Link href="/about" className="hover:text-blue-600">About</Link>
           <Link href="/contact" className="hover:text-blue-600">Contact</Link>

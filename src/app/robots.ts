@@ -7,8 +7,6 @@ const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 // Paths that must never be crawled or indexed: authenticated areas, transactional
 // checkout flows, auth pages, and all API endpoints.
 const PRIVATE_PATHS = [
-  "/admin",
-  "/admin/",
   "/account",
   "/account/",
   "/api/",

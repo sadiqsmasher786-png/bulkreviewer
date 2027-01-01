@@ -55,14 +55,14 @@ cf -X PUT "$API/rulesets/phases/http_request_cache_settings/entrypoint" "${AUTH[
   "rules": [
     {
       "action": "set_cache_settings",
-      "expression": "(http.host eq \"bulkreviewer.com\" or http.host eq \"www.bulkreviewer.com\") and not (http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/admin\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/admin/\") or starts_with(http.request.uri.path, \"/account/\"))",
+      "expression": "(http.host eq \"bulkreviewer.com\" or http.host eq \"www.bulkreviewer.com\") and not (http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/account/\"))",
       "description": "cache public pages at edge",
       "enabled": true,
       "action_parameters": {"cache": true, "edge_ttl": {"mode": "respect_origin"}}
     },
     {
       "action": "set_cache_settings",
-      "expression": "http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/admin\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/admin/\") or starts_with(http.request.uri.path, \"/account/\")",
+      "expression": "http.request.uri.path eq \"/api\" or http.request.uri.path eq \"/account\" or starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/account/\")",
       "description": "bypass dynamic app routes",
       "enabled": true,
       "action_parameters": {"cache": false}

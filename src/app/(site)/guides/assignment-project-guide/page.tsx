@@ -58,7 +58,7 @@ const SECTIONS = [
     bullets: [
       "Does the code actually run? Ask for setup instructions and try it yourself.",
       "Is it documented? Comments, a README, and explanations matter as much as the output.",
-      "Does it match the brief? Re-read your original requirements and check each one.",
+      "Does it match the brief? Reread your original requirements and check each one.",
       "Are revisions included? Good providers offer at least one round of changes.",
       "Do you understand it? If you cannot explain the work in your own words, you may struggle if questions come up later.",
     ],

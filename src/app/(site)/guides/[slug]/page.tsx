@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = getDataGuideBySlug(slug);
-  // Hand-written static pages own these slugs; anything else unknown is a 404.
+  // Hand written static pages own these slugs; anything else unknown is a 404.
   if (!guide || STATIC_GUIDE_SLUGS.has(slug)) notFound();
 
   const articleJsonLd = {
@@ -153,7 +153,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h2 className="font-display text-2xl font-bold text-slate-950">{guide.ctaTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">{guide.ctaText}</p>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Order or get pricing instantly on WhatsApp or Telegram — just send us your requirements and we will reply with a clear quote.
+            Order or get pricing instantly on WhatsApp or Telegram, just send us your requirements and we will reply with a clear quote.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link href="/services" className="btn-primary">

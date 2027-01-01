@@ -42,6 +42,12 @@ const RESOURCES = [
     tag: "Guide",
   },
   {
+    href: "/blog",
+    title: "Blog & news",
+    description: "Service announcements, product updates, and articles on SEO, reviews, and app development.",
+    tag: "Hub",
+  },
+  {
     href: "/guides",
     title: "All guides",
     description: "Practical articles on local SEO, review growth, app QA, and software delivery.",

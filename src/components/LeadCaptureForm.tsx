@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 const PROJECT_TYPES = [
   "Restaurant Website",
   "Hotel / Resort Website",
-  "E-commerce / Online Store",
+  "Ecommerce / Online Store",
   "Clinic / Dental Website",
   "Salon / Spa Website",
   "Real Estate Website",
@@ -90,7 +90,7 @@ export function LeadCaptureForm({
       <div className="card space-y-4 p-6">
         <h3 className="text-lg font-bold text-slate-950">Quote request received</h3>
         <p className="text-sm leading-6 text-slate-600">
-          Thanks — your request is saved. For the fastest reply, send the summary below directly on WhatsApp or
+          Thanks, your request is saved. For the fastest reply, send the summary below directly on WhatsApp or
           Telegram right now.
         </p>
         <div className="flex flex-wrap gap-3">

@@ -7,24 +7,24 @@ export const verticalGuides: Guide[] = [
     h1: "How to Build a Restaurant Website in 2027: Features, Process, and Cost",
     title: "Restaurant Website Guide 2027 | Features, WhatsApp Ordering & Pricing",
     description:
-      "Complete guide to building a high-converting restaurant website: live HTML menus, commission-free WhatsApp ordering, Google Maps SEO, the build process, and transparent package pricing from $350.",
+      "Complete guide to building a high converting restaurant website: live HTML menus, commission free WhatsApp ordering, Google Maps SEO, the build process, and transparent package pricing from $350.",
     keywords:
       "restaurant website design, how to build a restaurant website, restaurant website cost, whatsapp food ordering website, restaurant online ordering system",
     intro:
-      "Third-party delivery apps often take 15% to 30% of every order, and many restaurants still rely on unreadable PDF menus shared on social media. A dedicated restaurant website fixes both problems: it puts your live menu on Google Search, routes direct orders to WhatsApp or checkout with zero commission, and makes booking a table effortless on mobile.",
+      "Third party delivery apps often take 15% to 30% of every order, and many restaurants still rely on unreadable PDF menus shared on social media. A dedicated restaurant website fixes both problems: it puts your live menu on Google Search, routes direct orders to WhatsApp or checkout with zero commission, and makes booking a table effortless on mobile.",
     readMinutes: 8,
     updated: "January 2027",
     sections: [
       {
         id: "essential-features",
-        title: "What every high-converting restaurant website needs",
+        title: "What every high converting restaurant website needs",
         paragraphs: [
           "Most restaurant visitors open your website on a smartphone while deciding where to eat right now. Every second of friction costs you a table or a takeaway order. Focus on the elements that drive immediate revenue.",
         ],
         bullets: [
           "Categorized HTML menu: fast, readable dish names, descriptions, and prices that Google can crawl and index for local food searches. Never a PDF.",
-          "One-tap WhatsApp ordering: buttons that open a prefilled order message straight to your kitchen or counter, with no aggregator fees.",
-          "Live opening hours and Google Maps embed: walk-in diners can tap for directions and check hours above the fold.",
+          "One tap WhatsApp ordering: buttons that open a prefilled order message straight to your kitchen or counter, with no aggregator fees.",
+          "Live opening hours and Google Maps embed: walk in diners can tap for directions and check hours above the fold.",
           "Table reservation and catering forms: capture party size, date, time, and phone number without forcing an account login.",
           "Restaurant structured data (JSON-LD): tells Google your cuisine type, price range, hours, and menu URL so you stand out in local results.",
           "Social proof: highlighted Google reviews and real food photography that build trust in seconds.",
@@ -32,10 +32,10 @@ export const verticalGuides: Guide[] = [
       },
       {
         id: "whatsapp-ordering",
-        title: "How commission-free WhatsApp ordering works",
+        title: "How commission free WhatsApp ordering works",
         paragraphs: [
-          "For cafes, takeaways, and growing dine-in restaurants, WhatsApp ordering is the fastest way to reclaim the margin that delivery marketplaces take. Customers browse your mobile menu, tap Order on WhatsApp, and send their items plus delivery address straight to your staff phone.",
-          "When order volume grows, you can upgrade seamlessly to a built-in cart checkout with cash on delivery, card payments, or a dedicated Android food delivery app connected to the same menu.",
+          "For cafes, takeaways, and growing dine in restaurants, WhatsApp ordering is the fastest way to reclaim the margin that delivery marketplaces take. Customers browse your mobile menu, tap Order on WhatsApp, and send their items plus delivery address straight to your staff phone.",
+          "When order volume grows, you can upgrade seamlessly to a built in cart checkout with cash on delivery, card payments, or a dedicated Android food delivery app connected to the same menu.",
         ],
       },
       {
@@ -46,33 +46,33 @@ export const verticalGuides: Guide[] = [
         ],
         bullets: [
           "Menu and brand collection (Day 1): you send your current menu, logo, branch locations, hours, and preferred ordering channel.",
-          "Mobile-first design and menu build (Days 2-3): your menu becomes fast, searchable web pages matched to your brand, with compressed food imagery.",
-          "Ordering, maps, and local SEO setup (Days 4-5): WhatsApp and Telegram buttons, Google Maps embeds, SSL, reservation forms, and Restaurant JSON-LD schema.",
-          "Testing and domain launch (Days 6-7 for starters, up to 14 days for Pro): you review the live preview on your phone, we connect your domain and submit your sitemap to Google.",
+          "Mobile first design and menu build (Days 2 to 3): your menu becomes fast, searchable web pages matched to your brand, with compressed food imagery.",
+          "Ordering, maps, and local SEO setup (Days 4 to 5): WhatsApp and Telegram buttons, Google Maps embeds, SSL, reservation forms, and Restaurant JSON-LD schema.",
+          "Testing and domain launch (Days 6 to 7 for starters, up to 14 days for Pro): you review the live preview on your phone, we connect your domain and submit your sitemap to Google.",
         ],
       },
       {
         id: "pricing",
         title: "Restaurant website pricing breakdown",
         paragraphs: [
-          "Every package includes mobile-first design, SSL security, WhatsApp and Telegram buttons, on-page SEO, and launch support with no hidden monthly lock-ins.",
+          "Every package includes mobile first design, SSL security, WhatsApp and Telegram buttons, on page SEO, and launch support with no hidden monthly lock ins.",
         ],
         bullets: [
-          "Starter Menu Site — $350 one time: best for cafes, takeaways, and single-location eateries needing a fast digital menu, Google Maps location, and instant WhatsApp ordering. Launches in 3 to 5 days.",
-          "Restaurant Business Site — $650 one time: multi-page menu, online order and table inquiry forms, reviews showcase, and local on-page SEO. Launches in 7 to 10 days.",
-          "Restaurant Pro — $1,200 one time: full online ordering cart, table reservations, multi-branch pages, Restaurant JSON-LD schema, and an SEO blog. Launches in 10 to 18 days.",
-          "Optional add-ons: Restaurant & Hotel Local SEO setup ($300) or a custom food delivery Android app (quoted on WhatsApp, from $4,500).",
+          "Starter Menu Site, $350 one time: best for cafes, takeaways, and single location eateries needing a fast digital menu, Google Maps location, and instant WhatsApp ordering. Launches in 3 to 5 days.",
+          "Restaurant Business Site, $650 one time: multi page menu, online order and table inquiry forms, reviews showcase, and local on page SEO. Launches in 7 to 10 days.",
+          "Restaurant Pro, $1,200 one time: full online ordering cart, table reservations, multi branch pages, Restaurant JSON-LD schema, and an SEO blog. Launches in 10 to 18 days.",
+          "Optional add ons: Restaurant & Hotel Local SEO setup ($300) or a custom food delivery Android app (quoted on WhatsApp, from $4,500).",
         ],
       },
     ],
     faqs: [
       {
         q: "How much does a restaurant website cost?",
-        a: "A fast mobile menu site starts at $350 one time. A full multi-page Restaurant Business website with local SEO is $650, and a complete online ordering and multi-location system is $1,200.",
+        a: "A fast mobile menu site starts at $350 one time. A full multi page Restaurant Business website with local SEO is $650, and a complete online ordering and multi location system is $1,200.",
       },
       {
         q: "Can customers order food directly on WhatsApp?",
-        a: "Yes. Every restaurant package supports direct WhatsApp ordering so customers can tap to send their order straight to your staff without paying third-party app commissions.",
+        a: "Yes. Every restaurant package supports direct WhatsApp ordering so customers can tap to send their order straight to your staff without paying third party app commissions.",
       },
       {
         q: "How long does it take to launch?",
@@ -103,11 +103,11 @@ export const verticalGuides: Guide[] = [
     h1: "Hotel & Resort Website Guide: Direct Bookings, Features, and Cost",
     title: "Hotel Website Guide 2027 | Direct Bookings, Features & Pricing",
     description:
-      "How to build a hotel or resort website that wins direct commission-free room bookings: brochure vs booking sites, essential pages, the build process, and packages from $500.",
+      "How to build a hotel or resort website that wins direct commission free room bookings: brochure vs booking sites, essential pages, the build process, and packages from $500.",
     keywords:
       "hotel website design, hotel booking website cost, resort website development, direct hotel bookings website",
     intro:
-      "Online travel agencies bring initial visibility, but they charge 15% to 25% commission on every reservation — and many guests who find you on an OTA then search your property name on Google looking for a better direct rate. A fast, credible hotel website captures that high-intent traffic and converts it into bookings without middleman fees.",
+      "Online travel agencies bring initial visibility, but they charge 15% to 25% commission on every reservation, and many guests who find you on an OTA then search your property name on Google looking for a better direct rate. A fast, credible hotel website captures that high intent traffic and converts it into bookings without middleman fees.",
     readMinutes: 7,
     updated: "January 2027",
     sections: [
@@ -116,14 +116,14 @@ export const verticalGuides: Guide[] = [
         title: "Brochure site vs direct booking website",
         paragraphs: [
           "Boutique guesthouses and smaller resorts often convert best with a fast room showcase paired with a structured booking inquiry form and an instant WhatsApp concierge button. Larger hotels benefit from integrating a live booking engine or channel manager alongside multi-room pages.",
-          "Both models share the same foundation: clear room pricing or rate ranges, transparent check-in policies, location advantages, and zero clutter on mobile devices.",
+          "Both models share the same foundation: clear room pricing or rate ranges, transparent check in policies, location advantages, and zero clutter on mobile devices.",
         ],
       },
       {
         id: "must-have-pages",
-        title: "Essential sections for a high-converting hotel website",
+        title: "Essential sections for a high converting hotel website",
         bullets: [
-          "Dedicated room type pages: clear occupancy limits, bed sizes, room amenities, and compressed high-resolution galleries.",
+          "Dedicated room type pages: clear occupancy limits, bed sizes, room amenities, and compressed high resolution galleries.",
           "Direct booking perks banner: highlight free breakfast, flexible cancellation, or best-rate guarantees when booking directly.",
           "Location and attractions guide: embedded Google Map plus exact travel times to airports, beaches, or city centers.",
           "Guest reviews and social proof: verified ratings and real guest quotes positioned next to booking CTAs.",
@@ -134,19 +134,19 @@ export const verticalGuides: Guide[] = [
         id: "build-process",
         title: "How we build and launch your hotel website",
         bullets: [
-          "Property details and room inventory (Days 1-2): room categories, amenities, high-resolution photos, policies, and your preferred reservation channel.",
-          "Editorial design and image optimization (Days 3-5): clean room showcase layouts with all gallery photography compressed to WebP for fast global loading.",
-          "Booking flow and local SEO setup (Days 6-8): room inquiry forms, WhatsApp and Telegram buttons, Google Maps, and Hotel structured data.",
-          "Testing and domain launch (Days 9-10): we verify mobile booking flows across iOS and Android, launch on your domain, and connect Google Search Console.",
+          "Property details and room inventory (Days 1 to 2): room categories, amenities, high resolution photos, policies, and your preferred reservation channel.",
+          "Editorial design and image optimization (Days 3 to 5): clean room showcase layouts with all gallery photography compressed to WebP for fast global loading.",
+          "Booking flow and local SEO setup (Days 6 to 8): room inquiry forms, WhatsApp and Telegram buttons, Google Maps, and Hotel structured data.",
+          "Testing and domain launch (Days 9 to 10): we verify mobile booking flows across iOS and Android, launch on your domain, and connect Google Search Console.",
         ],
       },
       {
         id: "pricing",
         title: "Hotel and resort website packages",
         bullets: [
-          "Hotel Starter — $500 one time: ideal for guesthouses, lodges, and boutique stays needing a clean direct presence with a room showcase, gallery, and WhatsApp inquiry. Launches in 3 to 5 days.",
-          "Hotel Business — $900 one time: dedicated room pages, structured booking inquiry flow, guest reviews, and local hotel SEO with Google Maps setup. Launches in 7 to 12 days.",
-          "Hotel Pro — $1,800 one time: booking engine integration prep, multi-room and seasonal rate layouts, multilingual-ready structure, and full Hotel JSON-LD SEO. Launches in 14 to 21 days.",
+          "Hotel Starter, $500 one time: ideal for guesthouses, lodges, and boutique stays needing a clean direct presence with a room showcase, gallery, and WhatsApp inquiry. Launches in 3 to 5 days.",
+          "Hotel Business, $900 one time: dedicated room pages, structured booking inquiry flow, guest reviews, and local hotel SEO with Google Maps setup. Launches in 7 to 12 days.",
+          "Hotel Pro, $1,800 one time: booking engine integration prep, multi-room and seasonal rate layouts, multilingual-ready structure, and full Hotel JSON-LD SEO. Launches in 14 to 21 days.",
         ],
       },
     ],
@@ -165,7 +165,7 @@ export const verticalGuides: Guide[] = [
       },
       {
         q: "Will a website really reduce our OTA commissions?",
-        a: "It gives guests a commission-free way to book you directly and captures the high-intent searches guests make after seeing your property on an OTA. Pair it with our $300 hospitality local SEO package to rank for those searches.",
+        a: "It gives guests a commission free way to book you directly and captures the high intent searches guests make after seeing your property on an OTA. Pair it with our $300 hospitality local SEO package to rank for those searches.",
       },
     ],
     ctaTitle: "Turn OTA shoppers into direct guests",
@@ -184,7 +184,7 @@ export const verticalGuides: Guide[] = [
     h1: "Restaurant SEO Guide: How to Rank on Google Maps and Local Search",
     title: "Restaurant SEO Guide 2027 | Rank Higher on Google Maps",
     description:
-      "Step-by-step restaurant SEO playbook: Google Business Profile optimization, dish keywords, HTML menus, review funnels, and our $300 Restaurant & Hotel Local SEO package.",
+      "Step by step restaurant SEO playbook: Google Business Profile optimization, dish keywords, HTML menus, review funnels, and our $300 Restaurant & Hotel Local SEO package.",
     keywords:
       "restaurant seo, restaurant local seo, rank restaurant on google maps, google business profile for restaurants",
     intro:
@@ -202,7 +202,7 @@ export const verticalGuides: Guide[] = [
           "Choose the most specific primary category (Italian Restaurant, Pakistani Restaurant, Coffee Shop) and add relevant secondary categories.",
           "Keep Name, Address, and Phone number identical across your website, Google profile, social pages, and directories.",
           "Upload fresh, well-lit photos of signature dishes, dining areas, and exterior signage every month.",
-          "Fill out dining attributes: dine-in, takeaway, delivery, outdoor seating, reservation links, and menu links.",
+          "Fill out dining attributes: dine in, takeaway, delivery, outdoor seating, reservation links, and menu links.",
         ],
       },
       {
@@ -230,17 +230,17 @@ export const verticalGuides: Guide[] = [
         id: "pricing",
         title: "Restaurant and hotel SEO packages",
         bullets: [
-          "Local SEO Setup — $250 one time: Google Business Profile optimization, NAP citation consistency, LocalBusiness schema, and local title/meta fixes. For any local business.",
-          "Restaurant & Hotel Local SEO — $300 one time: menu dish and room keyword mapping, full GBP menu and attribute setup, Restaurant or Hotel JSON-LD, and a direct review link plus QR funnel. Delivered in 4 to 6 days.",
-          "Monthly SEO & Social Retainer — from $300/month: 2 to 4 SEO articles or area pages monthly, weekly GBP posts, and Search Console reporting. The $600 scale tier adds a social content calendar.",
-          "Technical SEO Audit — $350 one time: full crawl, Core Web Vitals, indexation, and a prioritized fix roadmap if your site already exists.",
+          "Local SEO Setup, $250 one time: Google Business Profile optimization, NAP citation consistency, LocalBusiness schema, and local title/meta fixes. For any local business.",
+          "Restaurant & Hotel Local SEO, $300 one time: menu dish and room keyword mapping, full GBP menu and attribute setup, Restaurant or Hotel JSON-LD, and a direct review link plus QR funnel. Delivered in 4 to 6 days.",
+          "Monthly SEO & Social Retainer, from $300/month: 2 to 4 SEO articles or area pages monthly, weekly GBP posts, and Search Console reporting. The $600 scale tier adds a social content calendar.",
+          "Technical SEO Audit, $350 one time: full crawl, Core Web Vitals, indexation, and a prioritized fix roadmap if your site already exists.",
         ],
       },
     ],
     faqs: [
       {
         q: "How fast does local SEO work for a restaurant?",
-        a: "Google Business Profile and on-page menu improvements often show noticeable Map Pack movement within 2 to 6 weeks, with stronger compounding gains over 3 months as new reviews come in.",
+        a: "Google Business Profile and on page menu improvements often show noticeable Map Pack movement within 2 to 6 weeks, with stronger compounding gains over 3 months as new reviews come in.",
       },
       {
         q: "Do I need a website to rank on Google Maps?",
@@ -298,14 +298,14 @@ export const verticalGuides: Guide[] = [
           "Travel and Tour Agency: $500 Starter | $950 Business | $1,800 Pro",
           "Hotel and Resort: $500 Starter | $900 Business | $1,800 Pro",
           "Real Estate Agency: $600 Starter | $1,100 Business | $2,000+ Pro",
-          "E-commerce Online Store: $600 Starter | $1,200 Business | $2,500+ Pro",
+          "Ecommerce Online Store: $600 Starter | $1,200 Business | $2,500+ Pro",
         ],
       },
       {
         id: "what-every-tier-includes",
         title: "What should always be included at no extra charge",
         paragraphs: [
-          "Never pay extra for basic web standards. Every website we deliver includes mobile responsiveness, SSL security, fast image optimization, Google Maps integration where relevant, direct WhatsApp and Telegram contact buttons, and foundational on-page SEO. Post-launch handover and support are included in every tier.",
+          "Never pay extra for basic web standards. Every website we deliver includes mobile responsiveness, SSL security, fast image optimization, Google Maps integration where relevant, direct WhatsApp and Telegram contact buttons, and foundational on page SEO. Post launch handover and support are included in every tier.",
         ],
       },
       {
@@ -313,15 +313,15 @@ export const verticalGuides: Guide[] = [
         title: "Starter vs Business vs Pro: which tier fits you",
         bullets: [
           "Starter ($300 to $600): fast launch for new businesses, cafes, freelancers, and local shops that need a credible online presence this week.",
-          "Business ($600 to $1,200): the sweet spot for established businesses focused on Google leads — multi-page structure, forms, reviews, and local SEO.",
-          "Pro ($1,200 to $2,500+): online ordering, booking systems, large catalogs, admin dashboards, or multi-location support. Quoted per scope on WhatsApp or Telegram.",
+          "Business ($600 to $1,200): the sweet spot for established businesses focused on Google leads, multi page structure, forms, reviews, and local SEO.",
+          "Pro ($1,200 to $2,500+): online ordering, booking systems, large catalogs, admin dashboards, or multi location support. Quoted per scope on WhatsApp or Telegram.",
         ],
       },
       {
         id: "when-to-add-seo-or-app",
         title: "When to pair your website with local SEO or an Android app",
         paragraphs: [
-          "If your business relies on local walk-in customers or neighborhood calls, adding a $250 to $300 local SEO setup at launch helps Google index and rank your site much faster. If you already have repeat buyers ordering weekly, a native Android app — starting at $1,500 for an MVP or $3,000 for a full business app — keeps your brand directly on their home screen.",
+          "If your business relies on local walk in customers or neighborhood calls, adding a $250 to $300 local SEO setup at launch helps Google index and rank your site much faster. If you already have repeat buyers ordering weekly, a native Android app, starting at $1,500 for an MVP or $3,000 for a full business app, keeps your brand directly on their home screen.",
           "Website + app bundles are quoted together so you get one coordinated backend, one brand system, and one support channel instead of two disconnected projects.",
         ],
       },
