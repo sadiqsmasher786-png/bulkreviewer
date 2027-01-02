@@ -363,7 +363,7 @@ const worker = {
           ctx.waitUntil(edgeCachePut(env, request, edgeSnapshot).catch(() => undefined));
         }
         const headers = new Headers(upstream.headers);
-        headers.set("x-bulkreviewer-edge-cache", "miss");
+        if (edgeCacheable) headers.set("x-bulkreviewer-edge-cache", "miss");
         return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });
       }
 
