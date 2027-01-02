@@ -4,23 +4,24 @@ How caching works on BulkReviewer and how to configure Cloudflare in front of th
 
 ## How the app caches
 
-Next.js sets `Cache-Control` per route automatically. What each route type sends:
+Next.js sets `Cache-Control` per route automatically, and `next.config.ts` adds `Vercel-CDN-Cache-Control` plus `CDN-Cache-Control` (Cloudflare's native edge TTL header) on top. What each route type sends:
 
-| Route type | Examples | Cache-Control | Edge behavior |
+| Route type | Examples | Edge TTL | Browser |
 | --- | --- | --- | --- |
-| Static pages | `/about`, `/guides`, `/tools/*`, legal pages | `s-maxage=31536000` | CDN caches for 1 year |
-| ISR pages (`revalidate = 3600`) | `/`, `/services`, `/services/[slug]`, `/google-reviews`, `/checkout/[packageSlug]`, `/sitemap.xml` | `s-maxage=3600, stale-while-revalidate` | CDN caches for 1 hour, serves stale while regenerating |
-| Dynamic pages | `/account`, `/admin`, `/api/*` | `private, no-cache, no-store` | Never cached |
-| Hashed assets | `/_next/static/*` | `public, max-age=31536000, immutable` | Cached 1 year, never revalidated |
-| Metadata assets | `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image` | `public, max-age=31536000, immutable` | Cached 1 year |
+| Programmatic SEO pages | `/solutions/*`, `/glossary/*`, `/answers/*`, `/compare/*`, `/cost/*`, `/templates/*` | `s-maxage=2592000` (30 days) + `stale-while-revalidate=31536000` (1 year) | `max-age=0`, revalidates every visit |
+| ISR catalog and content | `/`, `/services*`, `/google-reviews`, `/checkout/*`, `/about`, `/contact`, `/resources`, `/tools*`, legal pages | `s-maxage=86400` (1 day) + `stale-while-revalidate=604800` (1 week) | `max-age=0`, revalidates every visit |
+| Guides and blog | `/guides*`, `/blog*` | `s-maxage=604800` (7 days) + `stale-while-revalidate=31536000` (1 year) | `max-age=0`, revalidates every visit |
+| Metadata routes | `/sitemap.xml`, `/robots.txt`, `/.well-known/*` | `s-maxage=86400` (1 day) + `stale-while-revalidate=604800` | `max-age=0`, revalidates every visit |
+| Dynamic pages | `/account`, `/admin`, `/api/*`, `/track/*` | `private, no-cache, no-store` — never cached | never cached |
+| Hashed assets | `/_next/static/*`, `/icon.svg`, `/manifest.webmanifest`, `/opengraph-image`, `/images/*`, `/fonts/*` | `public, max-age=31536000, immutable` | cached 1 year, never revalidated |
 
 Notes:
 
 - **1 year is the maximum** browsers and CDNs honor. There is no supported "3 year" TTL; `max-age=31536000` is the ceiling and is what immutable hashed assets use.
-- ISR pages regenerate at most once per hour. Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
-- Dynamic pages send `no-store`, so Cloudflare will never cache account, admin, or API responses even with aggressive cache rules. `/checkout/[package]` pages are ISR and safe to cache; the order itself is submitted to `/api/checkout`, which is never cached.
+- ISR catalog pages regenerate at most once per hour (`revalidate = 3600`), programmatic SEO pages once per day (`revalidate = 86400`). Catalog changes made in `/admin` or via `npm run db:sync` appear within that window without a redeploy.
+- Dynamic pages send `no-store`, so Cloudflare will never cache account, admin, checkout submission, or API responses even with aggressive cache rules. `/checkout/[package]` pages themselves are ISR and safe to cache; the order is submitted to `/api/checkout`, which is never cached.
 - `/.well-known/security.txt` is served as plain text and edge cached for 1 day like `sitemap.xml` and `robots.txt`.
-- `next.config.ts` also emits `Vercel-CDN-Cache-Control` and `CDN-Cache-Control` (Cloudflare's native edge TTL header) on immutable assets, metadata routes, and ISR catalog paths. Cloudflare reads `CDN-Cache-Control` directly for the edge TTL; the standard `s-maxage`/`max-age` values remain as the fallback, so both the Vercel edge and a Cloudflare proxy get identical TTLs. The Cache Rules below are still required for HTML eligibility — Cloudflare does not cache HTML by default regardless of TTL headers.
+- `next.config.ts` emits `Vercel-CDN-Cache-Control` and `CDN-Cache-Control` on every public route family. Cloudflare reads `CDN-Cache-Control` directly for the edge TTL; the standard `s-maxage`/`max-age` values remain as the fallback, so both the Vercel edge and a Cloudflare proxy get identical TTLs. The Cache Rules below are still required for HTML eligibility — Cloudflare does not cache HTML by default regardless of TTL headers. In practice the `bulkreviewer-lkg` worker already caches the programmatic families via the Cache API, so the origin headers mainly govern catalog, guide, and blog HTML.
 
 ## Cloudflare setup
 
@@ -39,7 +40,7 @@ Cloudflare does **not** cache HTML pages by default, even when the origin sends 
 - **When incoming requests match**: `Hostname` equals your domain AND `URI Path` does not match regex `^/(api|admin|account)/`
 - **Then**: Cache eligibility `Eligible for cache`, Edge TTL `Respect origin`
 
-With Edge TTL set to respect origin, Cloudflare uses the `s-maxage` values the app already sends: 1 hour fresh plus stale while revalidate for catalog pages, 1 year for static pages, and 1 day plus 7 day stale window for `sitemap.xml` and `robots.txt`.
+With Edge TTL set to respect origin, Cloudflare uses the `s-maxage`/`CDN-Cache-Control` values the app already sends: 30 days fresh plus 1 year stale window for programmatic SEO pages, 1 day fresh plus 1 week stale for catalog pages, 7 days fresh plus 1 year stale for guides and blog, and 1 day plus 7 day stale window for `sitemap.xml` and `robots.txt`.
 
 **Rule 2: bypass private routes**
 
