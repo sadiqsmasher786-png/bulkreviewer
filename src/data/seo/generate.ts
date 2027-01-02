@@ -6,6 +6,7 @@ import type {
   CostPageEntry,
   GlossaryTerm,
   MatrixEntry,
+  ServiceProfile,
   TemplatePageEntry,
 } from "./types";
 import { GLOSSARY_TERMS_A } from "./glossary-a";
@@ -111,11 +112,40 @@ function serviceCta(serviceSlug: string) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Sibling internal links                                              */
+/* ------------------------------------------------------------------ */
+
+/** Pick `count` deterministic sibling entries spread across the family. */
+function siblingLinks<T>(
+  items: T[],
+  index: number,
+  href: (item: T) => string,
+  label: (item: T) => string,
+  count = 2,
+): { href: string; label: string }[] {
+  const self = href(items[index]);
+  const out: { href: string; label: string }[] = [];
+  for (let step = 1; out.length < count && step < items.length; step += 1) {
+    const item = items[(index + step * 13) % items.length];
+    const link = href(item);
+    if (link === self) continue;
+    out.push({ href: link, label: label(item) });
+  }
+  return out;
+}
+
+function shortLabel(text: string, max = 64): string {
+  return text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : text;
+}
+
+/* ------------------------------------------------------------------ */
 /* Matrix: industry x service solution pages                           */
 /* ------------------------------------------------------------------ */
 
 function matrixPages(existingPaths: Set<string>): SeoPage[] {
   const pages: SeoPage[] = [];
+  const liveMatrixPaths = new Set(MATRIX_ENTRIES.map((e) => `/solutions/${e.industry}/${e.service}`));
+  for (const p of existingPaths) liveMatrixPaths.add(p);
   for (const entry of MATRIX_ENTRIES) {
     const industry = getIndustry(entry.industry);
     const service = getService(entry.service);
@@ -177,6 +207,15 @@ function matrixPages(existingPaths: Set<string>): SeoPage[] {
         faqs,
         related: [
           { href: "/solutions", label: "All solutions" },
+          ...industry.services
+            .filter((slug) => slug !== service.slug)
+            .map((slug) => getService(slug))
+            .filter((s): s is ServiceProfile => Boolean(s) && liveMatrixPaths.has(`/solutions/${industry.slug}/${s!.slug}`))
+            .slice(0, 2)
+            .map((s) => ({
+              href: `/solutions/${industry.slug}/${s.slug}`,
+              label: `${s.name} for ${industry.label}`,
+            })),
           { href: `/services/${service.catalogSlug}`, label: `${service.name} packages` },
           { href: `/services/${industry.websiteSlug}`, label: `${industry.label} website package` },
           { href: "/google-reviews", label: "Google review growth packages" },
@@ -298,10 +337,14 @@ function answerPages(): SeoPage[] {
   const seenPaths = new Set<string>();
   const seenH1 = new Set<string>();
   const pages: SeoPage[] = [];
-  for (const entry of ALL_ANSWER_PAGES) {
+  const validEntries = ALL_ANSWER_PAGES.filter((entry) => {
     const path = `/answers/${entry.slug}`;
-    if (seenPaths.has(path)) continue;
+    if (seenPaths.has(path)) return false;
     seenPaths.add(path);
+    return true;
+  });
+  for (const [index, entry] of validEntries.entries()) {
+    const path = `/answers/${entry.slug}`;
 
     let h1 = entry.question;
     if (seenH1.has(h1.toLowerCase())) {
@@ -332,6 +375,12 @@ function answerPages(): SeoPage[] {
         faqs: [...entry.faqs],
         related: [
           { href: "/answers", label: "All questions and answers" },
+          ...siblingLinks(
+            validEntries,
+            index,
+            (item) => `/answers/${item.slug}`,
+            (item) => shortLabel(item.question),
+          ),
           { href: cta.href, label: `${cta.label} packages` },
           { href: "/resources", label: "Guides and tools" },
           { href: "/contact", label: "Contact us" },
@@ -351,7 +400,7 @@ function answerPages(): SeoPage[] {
 /* ------------------------------------------------------------------ */
 
 function comparePages(): SeoPage[] {
-  return COMPARE_PAGES.map((entry: ComparePageEntry) => {
+  return COMPARE_PAGES.map((entry: ComparePageEntry, index: number) => {
     const cta = serviceCta(entry.ctaServiceSlug);
     return pageBase({
       family: "compare",
@@ -368,6 +417,12 @@ function comparePages(): SeoPage[] {
       faqs: [...entry.faqs],
       related: [
         { href: "/compare", label: "All comparisons" },
+        ...siblingLinks(
+          COMPARE_PAGES,
+          index,
+          (item) => `/compare/${item.slug}`,
+          (item) => shortLabel(item.h1),
+        ),
         { href: cta.href, label: `${cta.label} packages` },
         { href: "/services", label: "All services" },
         { href: "/resources", label: "Guides and tools" },
@@ -386,7 +441,7 @@ function comparePages(): SeoPage[] {
 
 function costPages(): SeoPage[] {
   const seenH1 = new Set<string>();
-  return COST_PAGES.map((entry: CostPageEntry) => {
+  return COST_PAGES.map((entry: CostPageEntry, index: number) => {
     const cta = serviceCta(entry.ctaServiceSlug);
     let h1 = entry.h1;
     if (seenH1.has(h1.toLowerCase())) {
@@ -411,6 +466,12 @@ function costPages(): SeoPage[] {
       faqs: [...entry.faqs],
       related: [
         { href: "/cost", label: "All pricing guides" },
+        ...siblingLinks(
+          COST_PAGES,
+          index,
+          (item) => `/cost/${item.slug}`,
+          (item) => `${item.subject} cost`,
+        ),
         { href: cta.href, label: `${cta.label} packages` },
         { href: "/services", label: "All services" },
         { href: "/contact", label: "Get a custom quote" },
@@ -428,7 +489,7 @@ function costPages(): SeoPage[] {
 /* ------------------------------------------------------------------ */
 
 function templatePages(): SeoPage[] {
-  return TEMPLATE_PAGES.map((entry: TemplatePageEntry) => {
+  return TEMPLATE_PAGES.map((entry: TemplatePageEntry, index: number) => {
     return pageBase({
       family: "template",
       path: `/templates/${entry.slug}`,
@@ -441,6 +502,12 @@ function templatePages(): SeoPage[] {
       faqs: [...entry.faqs],
       related: [
         { href: "/templates", label: "All templates" },
+        ...siblingLinks(
+          TEMPLATE_PAGES,
+          index,
+          (item) => `/templates/${item.slug}`,
+          (item) => shortLabel(item.h1.replace(/\s*\(copy and paste\)\s*/i, " ").trim()),
+        ),
         { href: "/services", label: "Our services" },
         { href: "/resources", label: "Guides and tools" },
         { href: "/contact", label: "Contact us" },

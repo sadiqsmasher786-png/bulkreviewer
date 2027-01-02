@@ -59,7 +59,7 @@ export default async function HomePage() {
                 {brand} helps businesses improve technical and local SEO, build compliant review growth systems, grow Instagram, Facebook, and YouTube organically, test Android apps, and launch custom software with confidence.
               </p>
               <p className="mt-3 max-w-[54ch] text-[0.9375rem] font-normal leading-[1.65] text-[#94A3B8]">
-                From Google review growth systems starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$300</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
+                From Google review growth systems starting at <strong className="font-semibold tabular-nums text-[#F8FAFC]">$12</strong> to full technical SEO and custom software builds, every engagement is scoped, tracked, and delivered on time.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
