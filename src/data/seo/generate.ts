@@ -43,10 +43,25 @@ function fitDescription(text: string): string {
   return `${clean} Message us on WhatsApp for a clear quote and timeline.`;
 }
 
+// The root layout appends " | BulkReviewer" (15 chars) to every title, so the
+// stored title must stay <=55 chars for the rendered SERP title to stay <=70.
+const MAX_TITLE_LENGTH = 55;
+
 function fitTitle(text: string, fallback: string): string {
-  if (text.length >= 25 && text.length <= 70) return text;
-  if (fallback.length >= 25 && fallback.length <= 70) return fallback;
-  return text.length > 70 ? text.slice(0, 70).replace(/\s+\S*$/, "") : text;
+  const clean = (value: string) => {
+    const trimmed = value.replace(/\s+/g, " ").trim();
+    if (trimmed.length <= MAX_TITLE_LENGTH) return trimmed;
+    const cut = trimmed.slice(0, MAX_TITLE_LENGTH);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut)
+      .replace(/[,:;&|]+$/, "")
+      .replace(/\s+(and|the|for|with|a|an|to|of|in|on|your)$/i, "")
+      .trim();
+  };
+  const primary = clean(text);
+  if (primary.length >= 25) return primary;
+  const alternate = clean(fallback);
+  return alternate.length >= 25 ? alternate : primary;
 }
 
 function pageBase(input: {
