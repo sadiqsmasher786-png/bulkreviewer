@@ -66,6 +66,13 @@ cf -X PUT "$API/rulesets/phases/http_request_cache_settings/entrypoint" "${AUTH[
       "description": "bypass dynamic app routes",
       "enabled": true,
       "action_parameters": {"cache": false}
+    },
+    {
+      "action": "set_cache_settings",
+      "expression": "http.host eq \"assets.bulkreviewer.com\"",
+      "description": "cache R2 static assets at edge",
+      "enabled": true,
+      "action_parameters": {"cache": true, "edge_ttl": {"mode": "respect_origin"}}
     }
   ]
 }'

@@ -58,11 +58,13 @@ const DAY_CACHE_PATHS = ["/sitemap.xml", "/robots.txt", "/.well-known/:path*"];
 
 const WEEK_CACHE_PATHS = ["/guides", "/guides/:path*", "/blog", "/blog/:path*"];
 
-// ISR catalog pages (/, /services*, /google-reviews, /checkout/[package], static
-// pages). Origin ISR revalidates hourly; giving the edge a full day of fresh TTL
-// plus a week of stale-while-revalidate keeps HTML fast at Cloudflare and Vercel
-// without serving meaningfully stale content. Guides and blog are intentionally
-// absent here: they have their own 7 day policy in WEEK_CACHE_PATHS above.
+// ISR catalog and content pages (/, /services*, /solutions*, /tools*,
+// /google-reviews, /checkout/[package], static pages). Services revalidate
+// hourly while programmatic SEO pages revalidate daily; giving the edge a full
+// day of fresh TTL plus a week of stale-while-revalidate keeps HTML fast at
+// Cloudflare and Vercel without serving meaningfully stale content. Guides and
+// blog are intentionally absent here: they have their own 7 day policy in
+// WEEK_CACHE_PATHS above.
 const ISR_EDGE_HEADERS = [
   { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=86400" },
   { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
@@ -78,11 +80,39 @@ const ISR_EDGE_PATHS = [
   "/about",
   "/contact",
   "/resources",
+  "/tools",
+  "/tools/:path*",
   "/privacy-policy",
   "/terms",
-  "/tools/:path*",
   "/login",
   "/register",
+];
+
+// Programmatic SEO pages are fully static between deploys: content only changes
+// when the site is redeployed or data files are updated. Give the edge a long
+// fresh TTL plus a year of stale while revalidate so Cloudflare and the Vercel
+// edge serve these pages from cache almost always. HTML can never be truly
+// immutable for years safely, so 30 days fresh + 1 year SWR is the practical
+// maximum; deploys and the daily ISR revalidate keep content correct.
+const PROGRAMMATIC_CACHE_HEADERS = [
+  { key: "Cache-Control", value: "public, max-age=0, s-maxage=2592000, stale-while-revalidate=31536000, stale-if-error=2592000" },
+  { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=2592000, stale-while-revalidate=31536000" },
+  { key: "CDN-Cache-Control", value: "public, s-maxage=2592000, stale-while-revalidate=31536000, stale-if-error=2592000" },
+] as const;
+
+const PROGRAMMATIC_CACHE_PATHS = [
+  "/solutions",
+  "/solutions/:path*",
+  "/glossary",
+  "/glossary/:path*",
+  "/answers",
+  "/answers/:path*",
+  "/compare",
+  "/compare/:path*",
+  "/cost",
+  "/cost/:path*",
+  "/templates",
+  "/templates/:path*",
 ];
 
 // Private routes must never be stored by a CDN or browser cache. Account and admin
@@ -95,7 +125,10 @@ const NO_STORE_HEADERS = [
 
 const NO_STORE_PATHS = ["/api", "/api/:path*", "/account", "/account/:path*", "/track/:path*"];
 
+const assetPrefix = process.env.NEXT_PUBLIC_ASSET_PREFIX?.replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  ...(assetPrefix ? { assetPrefix } : {}),
   reactCompiler: true,
   poweredByHeader: false,
   compiler: process.env.NODE_ENV === "production" ? { removeConsole: { exclude: ["error", "warn"] } } : undefined,
@@ -120,6 +153,10 @@ const nextConfig: NextConfig = {
       ...ISR_EDGE_PATHS.map((source) => ({
         source,
         headers: [...ISR_EDGE_HEADERS],
+      })),
+      ...PROGRAMMATIC_CACHE_PATHS.map((source) => ({
+        source,
+        headers: [...PROGRAMMATIC_CACHE_HEADERS],
       })),
       ...NO_STORE_PATHS.map((source) => ({
         source,

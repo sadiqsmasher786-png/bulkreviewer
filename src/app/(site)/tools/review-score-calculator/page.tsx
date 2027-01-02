@@ -70,7 +70,8 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-        { "@type": "ListItem", position: 2, name: "Tools", item: "/tools/review-score-calculator" },
+        { "@type": "ListItem", position: 2, name: "Tools", item: "/tools" },
+        { "@type": "ListItem", position: 3, name: "Review Score Calculator", item: "/tools/review-score-calculator" },
       ],
     },
   ],

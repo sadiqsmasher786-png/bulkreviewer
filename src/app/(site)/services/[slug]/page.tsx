@@ -69,6 +69,41 @@ function priceLabel(pkg: any) {
   return formatMoney(pkg.priceCents, pkg.currency);
 }
 
+function serviceFaqs(service: any) {
+  const priced = service.packages.filter((pkg: any) => !isQuoteOnly(pkg) && !isPerformance(pkg) && pkg.priceCents > 0);
+  const lowest = priced.length
+    ? priced.reduce((min: any, pkg: any) => (pkg.priceCents < min.priceCents ? pkg : min), priced[0])
+    : null;
+  const delivery = service.packages[0]?.deliveryTime || "Custom timeline";
+  return [
+    {
+      q: `How much does ${service.name} cost?`,
+      a: lowest
+        ? `Fixed packages start at ${formatMoney(lowest.priceCents, lowest.currency)}. Custom scopes are quoted on WhatsApp or Telegram after we confirm your goals.`
+        : `Pricing for ${service.name} is custom. Message us on WhatsApp or Telegram with your scope and we will send a clear quote.`,
+    },
+    {
+      q: `How long does ${service.name} take?`,
+      a:
+        delivery === "Custom timeline"
+          ? `Scope and timeline are confirmed before work starts. Message us on WhatsApp or Telegram for ${service.name}.`
+          : `Listed packages show delivery times on this page, and ${service.name} is usually ready in ${delivery.toLowerCase()}. Larger scopes are confirmed before work starts.`,
+    },
+    {
+      q: `How do I order ${service.name}?`,
+      a: `Choose a fixed package and use checkout, or message us on WhatsApp or Telegram with your details for a custom quote.`,
+    },
+    {
+      q: `Can ${service.name} be customized for my business?`,
+      a: `Yes. Tell us your goals, location, timeline, and budget. We will recommend the smallest package that fits and confirm scope before work starts.`,
+    },
+    {
+      q: `Is ${service.name} safe and compliant?`,
+      a: `We confirm scope before work starts, share clear deliverables, and keep claims honest. Growth packages focus on real customers and transparent reporting.`,
+    },
+  ];
+}
+
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [service, config] = await Promise.all([getServiceBySlug(slug), getSiteConfig()]);
@@ -76,6 +111,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const whatsapp = config?.whatsappE164 || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
   const telegram = envTelegramUsername() || whatsapp;
   const fixedPricePackages = service.packages.filter((pkg: any) => !isQuoteOnly(pkg) && !isPerformance(pkg) && pkg.priceCents > 0);
+  const faqs = serviceFaqs(service);
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -97,9 +133,31 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       : {}),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+      { "@type": "ListItem", position: 3, name: service.name, item: `${siteUrl}/services/${service.slug}` },
+    ],
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq: any) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
     <div className="container-x py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <div className="max-w-4xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">Service</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-slate-950 sm:text-5xl">{service.name}</h1>
@@ -180,6 +238,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           );
         })}
       </div>
+      <section className="mt-14">
+        <h2 className="font-display text-2xl font-bold text-slate-950 sm:text-3xl">Frequently asked questions</h2>
+        <div className="mt-6 space-y-4">
+          {faqs.map((faq: any) => (
+            <details key={faq.q} className="card group p-5">
+              <summary className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden">
+                {faq.q}
+              </summary>
+              <p className="mt-3 text-sm leading-7 text-slate-600">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

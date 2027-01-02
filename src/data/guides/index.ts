@@ -14,6 +14,9 @@ import { contentGuides } from "./content";
 
 export type { Guide, GuideSection, GuideFaq } from "./types";
 
+/** Fallback ISO date for guides that do not set their own updatedAt. */
+export const DEFAULT_GUIDE_UPDATED_AT = "2027-01-01T00:00:00.000Z";
+
 /**
  * Slugs that already exist as hand written static pages under
  * src/app/(site)/guides/<slug>/page.tsx. The dynamic [slug] route skips

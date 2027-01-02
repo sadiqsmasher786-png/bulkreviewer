@@ -64,6 +64,18 @@ Next.js client-side navigation sends custom headers (`rsc`, `next-router-state-t
 - After a deploy that changes page content, purge everything once: **Caching → Purge Everything** (or purge by URL/hostname). ISR pages self-heal within an hour regardless.
 - Cloudflare free plan includes 30 custom cache purges per month via API if you automate deploy hooks later.
 
+## Programmatic SEO edge cache (Worker)
+
+The `bulkreviewer-lkg` worker adds a second caching layer for the static programmatic families (`/solutions`, `/glossary`, `/answers`, `/compare`, `/cost`, `/templates`):
+
+- **Edge HTML cache (Cache API)**: eligible GET HTML responses are stored in the Cloudflare edge cache for `EDGE_CACHE_MAX_AGE_S` (default 30 days). On a hit the worker returns the stored body with browser safe headers (`max-age=0` plus the same s-maxage/SWR values the origin sends), so browsers never pin HTML while the edge serves the copy. Cache misses add `x-bulkreviewer-edge-cache: miss`, hits add `hit`.
+- **R2 last known good**: unchanged. Every eligible HTML response is also written to R2 (throttled by `LKG_WRITE_MIN_INTERVAL_S`) and served for up to `LKG_EMERGENCY_MAX_AGE_S` (90 days) when the origin fails or returns 5xx/402/429.
+- **Warm cron**: the scheduled handler rotates through `sitemap.xml` URLs in batches so every programmatic page stays warm in both caches.
+
+Catalog paths (`/services`, `/guides`, `/blog`, `/tools`) intentionally skip the edge HTML cache because their content changes hourly via ISR; they still get the R2 safety net.
+
+Why not "1 to 3 years" for HTML: browsers and CDNs cap meaningful HTML caching well below that, and immutable HTML would serve stale content forever after deploys. The practical maximum is long edge TTL + stale while revalidate (implemented as 30 days fresh + 1 year SWR in `next.config.ts` `CDN-Cache-Control`/`s-maxage` headers) plus the R2 copy. Only content hashed assets (`/_next/static`, images, fonts) get true 1 year immutable caching.
+
 ## What is intentionally not cached for a year
 
 Only truly immutable files (content-hashed JS/CSS and stable brand assets) get the 1-year browser TTL. HTML pages rely on `s-maxage` so a stale page can never be pinned in a visitor's browser for a year — browsers revalidate HTML on the next visit while the CDN serves the edge copy.

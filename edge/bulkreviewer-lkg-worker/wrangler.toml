@@ -1,0 +1,44 @@
+name = "bulkreviewer-lkg"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "bulkreviewer.com/", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/services*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/google-reviews", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/guides*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/blog*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/tools*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/about", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/contact", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/resources", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/solutions*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/glossary*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/templates*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/compare*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/answers*", zone_name = "bulkreviewer.com" },
+  { pattern = "bulkreviewer.com/cost*", zone_name = "bulkreviewer.com" },
+]
+
+[[r2_buckets]]
+binding = "LKG"
+bucket_name = "bulkreviewer-html-lkg"
+
+[triggers]
+crons = ["17 2 * * *", "17 10 * * *", "17 18 * * *"]
+
+[vars]
+ORIGIN_TIMEOUT_MS = "8000"
+LKG_EMERGENCY_MAX_AGE_S = "7776000"
+LKG_WRITE_MIN_INTERVAL_S = "21600"
+LKG_MIN_BYTES = "8000"
+WARM_BATCH_SIZE = "18"
+EDGE_CACHE_MAX_AGE_S = "2592000"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

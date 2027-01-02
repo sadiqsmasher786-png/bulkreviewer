@@ -2,24 +2,38 @@ import type { MetadataRoute } from "next";
 import { existsSync, readdirSync } from "fs";
 import { join } from "path";
 import { getPublishedServices } from "@/lib/queries";
-import { DATA_GUIDES } from "@/data/guides";
+import { DATA_GUIDES, DEFAULT_GUIDE_UPDATED_AT } from "@/data/guides";
 import { BLOG_POSTS } from "@/data/blog";
+import { SEO_PAGES } from "@/data/seo-pages";
 
 export const revalidate = 86400;
 
-const BASE_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
-  { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/services", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/google-reviews", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/tools/review-score-calculator", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/guides", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/resources", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/about", priority: 0.5, changeFrequency: "yearly" },
-  { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://bulkreviewer.com";
+
+const STATIC_ROUTES: { path: string; lastModified: string; priority: number }[] = [
+  { path: "", lastModified: "2027-01-02T00:00:00.000Z", priority: 1 },
+  { path: "/services", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.9 },
+  { path: "/google-reviews", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.9 },
+  { path: "/solutions", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.85 },
+  { path: "/tools", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.85 },
+  { path: "/tools/review-score-calculator", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/guides", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/blog", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/glossary", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/answers", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/compare", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/cost", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.8 },
+  { path: "/templates", lastModified: "2027-01-02T00:00:00.000Z", priority: 0.7 },
+  { path: "/resources", lastModified: "2027-01-01T00:00:00.000Z", priority: 0.7 },
+  { path: "/about", lastModified: "2027-01-01T00:00:00.000Z", priority: 0.6 },
+  { path: "/contact", lastModified: "2027-01-01T00:00:00.000Z", priority: 0.6 },
 ];
+
+function safeIsoDate(value?: string | Date | null): Date | undefined {
+  if (!value) return undefined;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
 
 /**
  * Hand written static guide pages live as folders under
@@ -40,45 +54,52 @@ function staticGuideSlugs(): string[] {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const now = new Date();
+  const entries: MetadataRoute.Sitemap = [];
 
-  const entries: MetadataRoute.Sitemap = BASE_ROUTES.map((route) => ({
-    url: `${base}${route.path}`,
-    lastModified: now,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  for (const route of STATIC_ROUTES) {
+    entries.push({
+      url: `${SITE_URL}${route.path}`,
+      lastModified: safeIsoDate(route.lastModified),
+      changeFrequency: route.path === "" ? "weekly" : "monthly",
+      priority: route.priority,
+    });
+  }
 
-  // Static guide pages (hand written folders), auto discovered.
-  const dataGuideSlugs = new Set(DATA_GUIDES.map((g) => g.slug));
+  const dataGuideSlugs = new Set(DATA_GUIDES.map((guide) => guide.slug));
   for (const slug of staticGuideSlugs()) {
     if (dataGuideSlugs.has(slug)) continue;
     entries.push({
-      url: `${base}/guides/${slug}`,
-      lastModified: now,
+      url: `${SITE_URL}/guides/${slug}`,
+      lastModified: safeIsoDate(DEFAULT_GUIDE_UPDATED_AT),
       changeFrequency: "monthly",
       priority: 0.7,
     });
   }
 
-  // Data driven guides (src/data/guides/*) served by /guides/[slug].
   for (const guide of DATA_GUIDES) {
     entries.push({
-      url: `${base}/guides/${guide.slug}`,
-      lastModified: now,
+      url: `${SITE_URL}/guides/${guide.slug}`,
+      lastModified: safeIsoDate(guide.updatedAt ?? DEFAULT_GUIDE_UPDATED_AT),
       changeFrequency: "monthly",
       priority: 0.7,
     });
   }
 
-  // Blog posts (src/data/blog.ts) served by /blog/[slug].
   for (const post of BLOG_POSTS) {
     entries.push({
-      url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: safeIsoDate(post.date),
       changeFrequency: "monthly",
       priority: 0.6,
+    });
+  }
+
+  for (const page of SEO_PAGES) {
+    entries.push({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: safeIsoDate(page.updatedAt),
+      changeFrequency: "monthly",
+      priority: page.family === "solution" || page.family === "tool" ? 0.8 : 0.7,
     });
   }
 
@@ -86,8 +107,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const services = await getPublishedServices();
     for (const service of services as any[]) {
       entries.push({
-        url: `${base}/services/${service.slug}`,
-        lastModified: service.updatedAt ? new Date(service.updatedAt) : now,
+        url: `${SITE_URL}/services/${service.slug}`,
+        lastModified: safeIsoDate(service.updatedAt),
         changeFrequency: "weekly",
         priority: 0.8,
       });
@@ -96,5 +117,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // DB unavailable at build time; static routes still emit.
   }
 
-  return entries;
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of entries) {
+    unique.set(entry.url, entry);
+  }
+  return Array.from(unique.values());
 }

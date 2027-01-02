@@ -6,6 +6,12 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const socialSameAs = [
+  process.env.NEXT_PUBLIC_LINKEDIN_URL,
+  process.env.NEXT_PUBLIC_FACEBOOK_URL,
+  process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+  process.env.NEXT_PUBLIC_YOUTUBE_URL,
+].filter(Boolean) as string[];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,16 +61,24 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       name: "BulkReviewer",
       url: siteUrl,
-      logo: `${siteUrl}/icon.svg`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+      },
       description:
         "BulkReviewer helps businesses grow with Google review growth systems, technical and local SEO, organic social growth, app testing, and custom software services.",
       inLanguage: "en",
       areaServed: "Worldwide",
+      sameAs: socialSameAs,
       knowsAbout: ["website development", "restaurant websites", "hotel websites", "android app development", "SEO", "local SEO", "review management", "social media growth", "app testing", "software development"],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
         url: `${siteUrl}/contact`,
+        email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+        telephone: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
         availableLanguage: "English",
       },
     },

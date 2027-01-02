@@ -35,6 +35,11 @@ export async function Footer() {
             <li><Link href="/guides/website-development-guide" className="hover:text-white">Website development</Link></li>
             <li><Link href="/guides/google-maps-setup-guide" className="hover:text-white">Google Maps setup</Link></li>
             <li><Link href="/guides/google-maps-ranking-guide" className="hover:text-white">Maps ranking</Link></li>
+            <li><Link href="/glossary" className="hover:text-white">SEO glossary</Link></li>
+            <li><Link href="/answers" className="hover:text-white">Questions and answers</Link></li>
+            <li><Link href="/compare" className="hover:text-white">Comparisons</Link></li>
+            <li><Link href="/cost" className="hover:text-white">Pricing guides</Link></li>
+            <li><Link href="/templates" className="hover:text-white">Templates</Link></li>
           </ul>
         </div>
         <div>

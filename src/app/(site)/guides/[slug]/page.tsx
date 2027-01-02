@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
-import { DYNAMIC_GUIDES, getDataGuideBySlug, STATIC_GUIDE_SLUGS } from "@/data/guides";
+import { DYNAMIC_GUIDES, DEFAULT_GUIDE_UPDATED_AT, getDataGuideBySlug, STATIC_GUIDE_SLUGS } from "@/data/guides";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TelegramButton } from "@/components/TelegramButton";
 import { GuideOfferBox } from "@/components/GuideOfferBox";
@@ -41,15 +41,19 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // Hand written static pages own these slugs; anything else unknown is a 404.
   if (!guide || STATIC_GUIDE_SLUGS.has(slug)) notFound();
 
+  const guideUpdatedAt = guide.updatedAt ?? DEFAULT_GUIDE_UPDATED_AT;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.h1,
     description: guide.description,
-    dateModified: guide.updated,
-    author: { "@type": "Organization", name: "BulkReviewer" },
-    publisher: { "@type": "Organization", name: "BulkReviewer" },
+    datePublished: guideUpdatedAt,
+    dateModified: guideUpdatedAt,
+    author: { "@type": "Organization", name: "BulkReviewer", url: siteUrl },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    image: `${siteUrl}/opengraph-image`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${siteUrl}/guides/${guide.slug}` },
+    articleSection: guide.tag,
   };
 
   const faqJsonLd = {

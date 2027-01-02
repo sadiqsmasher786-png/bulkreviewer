@@ -65,6 +65,36 @@ const RESOURCES = [
     description: "Browse review growth, technical and local SEO, organic social growth, app testing, and software development packages.",
     tag: "Services",
   },
+  {
+    href: "/glossary",
+    title: "SEO glossary",
+    description: "Plain English definitions for SEO, local SEO, reviews, social media, and marketing terms.",
+    tag: "Reference",
+  },
+  {
+    href: "/answers",
+    title: "Questions and answers",
+    description: "Direct answers to common questions about SEO, reviews, websites, apps, and pricing.",
+    tag: "Reference",
+  },
+  {
+    href: "/compare",
+    title: "Comparisons",
+    description: "Honest side by side comparisons of services, packages, and marketing approaches.",
+    tag: "Reference",
+  },
+  {
+    href: "/cost",
+    title: "Pricing guides",
+    description: "Transparent pricing guides for SEO, reviews, websites, apps, and marketing services.",
+    tag: "Reference",
+  },
+  {
+    href: "/templates",
+    title: "Templates",
+    description: "Copy and paste templates for WhatsApp, review requests, social bios, and follow ups.",
+    tag: "Reference",
+  },
 ];
 
 export default function ResourcesPage() {

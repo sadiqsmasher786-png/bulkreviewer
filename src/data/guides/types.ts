@@ -28,6 +28,8 @@ export type Guide = {
   readMinutes: number;
   /** e.g. "January 2027" */
   updated: string;
+  /** ISO date for sitemap lastmod and Article schema. Falls back to DEFAULT_GUIDE_UPDATED_AT. */
+  updatedAt?: string;
   sections: GuideSection[];
   faqs: GuideFaq[];
   /** Bottom CTA */
