@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "How to Rank Higher on Google Maps: Local SEO Guide for Businesses",
-  description:
-    "Learn how Google Maps ranking works and how to reach the top 3: relevance, distance, and prominence explained, plus profile optimization, reviews, photos, and citations. Includes our $10 Google Maps setup offer.",
+  title: "How to Rank Higher on Google Maps | Local SEO Guide",
+  description: "Learn how Google Maps ranking works and how to reach the top 3: relevance, distance, and prominence explained, plus profile optimization, reviews, photos, and.",
   keywords: [
     "how to rank higher on google maps",
     "google maps ranking factors",
@@ -30,8 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guides/google-maps-ranking-guide" },
   openGraph: {
     title: "How to Rank Higher on Google Maps: Local SEO Guide",
-    description:
-      "The three ranking factors Google uses, how to optimize your profile, earn reviews that count, and build citations that stick. Plus a $10 done for you Google Maps setup.",
+    description: "The three ranking factors Google uses, how to optimize your profile, earn reviews that count, and build citations that stick. Plus a $10 done for you Google Maps.",
     type: "article",
     url: "/guides/google-maps-ranking-guide",
   },

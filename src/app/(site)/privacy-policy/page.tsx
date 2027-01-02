@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | BulkReviewer",
+  title: "Privacy Policy",
   description: "How BulkReviewer collects, uses, shares, and protects your personal information, and the rights you have over your data.",
   alternates: { canonical: "/privacy-policy" },
   robots: { index: false, follow: true },

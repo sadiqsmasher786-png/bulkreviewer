@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Android Release QA Guide: Pre Launch App Testing from $20",
-  description:
-    "A practical guide to Android release QA: what professional pre launch testing covers, why crashes and device issues kill apps, what our $20 Release QA engagement delivers, and how it connects to our $600 launch pack.",
+  title: "Android Release QA Guide: Pre Launch Testing $20",
+  description: "A practical guide to Android release QA: what professional pre launch testing covers, why crashes and device issues kill apps, what our $20 Release QA engagement.",
   keywords: [
     "android release qa",
     "app release testing service",

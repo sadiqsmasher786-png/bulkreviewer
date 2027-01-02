@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     keywords: post.keywords.split(",").map((k) => k.trim()),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: post.title,
+      title: `${post.title} | BulkReviewer`,
       description: post.description,
       url: `/blog/${post.slug}`,
       type: "article",

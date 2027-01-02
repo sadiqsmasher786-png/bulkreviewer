@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Instagram Followers Explained: Real vs Fake, Quality vs Quantity",
-  description:
-    "A researched guide to Instagram followers: what follower count actually means, how real and fake followers differ, engagement rate benchmarks, safe ways to grow, and honest pricing for authentic growth.",
+  title: "Instagram Followers Explained: Real vs Fake",
+  description: "A researched guide to Instagram followers: what follower count actually means, how real and fake followers differ, engagement rate benchmarks, safe ways to grow.",
   keywords: [
     "instagram followers explained",
     "real vs fake instagram followers",

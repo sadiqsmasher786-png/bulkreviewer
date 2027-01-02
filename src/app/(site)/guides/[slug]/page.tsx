@@ -13,6 +13,28 @@ export const revalidate = 604800;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bulkreviewer.com";
 
+// The root layout appends " | BulkReviewer" to titles, so stored titles must
+// stay <=55 chars for the rendered SERP title to stay <=70. Descriptions cap
+// at 165 chars. Both clamp at word boundaries.
+function fitMetaTitle(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= 55) return clean;
+  const cut = clean.slice(0, 55);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut)
+    .replace(/[,:;&|]+$/, "")
+    .replace(/(\s+(and|the|for|with|a|an|to|of|in|on|your))+$/i, "")
+    .trim();
+}
+
+function fitMetaDescription(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= 165) return clean;
+  const cut = clean.slice(0, 164);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 90 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:]+$/, "")}.`;
+}
+
 export function generateStaticParams() {
   return DYNAMIC_GUIDES.map((g) => ({ slug: g.slug }));
 }
@@ -21,14 +43,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getDataGuideBySlug(slug);
   if (!guide) return {};
+  const metaTitle = fitMetaTitle(guide.title);
+  const metaDescription = fitMetaDescription(guide.description);
   return {
-    title: guide.title,
-    description: guide.description,
+    title: metaTitle,
+    description: metaDescription,
     keywords: guide.keywords.split(",").map((k) => k.trim()),
     alternates: { canonical: `/guides/${guide.slug}` },
     openGraph: {
-      title: guide.title,
-      description: guide.description,
+      title: `${metaTitle} | BulkReviewer`,
+      description: metaDescription,
       url: `/guides/${guide.slug}`,
       type: "article",
     },

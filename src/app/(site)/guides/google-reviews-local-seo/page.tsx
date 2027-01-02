@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Star, TrendingUp } from "lucide-react
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "How Google Reviews Affect Local SEO Rankings | Complete Guide",
-  description:
-    "Learn how Google reviews influence local pack rankings, what Google looks for in review quality and velocity, and how to grow your Google Business Profile safely. Includes a practical review growth plan.",
+  title: "Google Reviews and Local SEO Rankings | Guide",
+  description: "Learn how Google reviews influence local pack rankings, what Google looks for in review quality and velocity, and how to grow your Google Business Profile safely.",
   keywords: [
     "google reviews local seo",
     "how google reviews affect rankings",

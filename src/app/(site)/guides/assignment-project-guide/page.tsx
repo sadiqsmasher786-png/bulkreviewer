@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Lightbulb, ShieldCheck, Star, Trendin
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Assignment & Project Help Guide | How to Get Work Done Right",
-  description:
-    "A practical guide to getting assignment and project help that actually works: how to brief a provider, what to expect on price and timelines, and how to avoid scams and low quality work.",
+  title: "Assignment & Project Help Guide | Done Right",
+  description: "A practical guide to getting assignment and project help that actually works: how to brief a provider, what to expect on price and timelines, and how to avoid.",
   keywords: [
     "assignment help guide",
     "project assistance",

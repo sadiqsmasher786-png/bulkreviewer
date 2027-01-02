@@ -13,9 +13,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Google Maps Setup for Your Business: Complete Step by Step Guide",
-  description:
-    "How to set up Google Maps for your business the right way: Google Business Profile creation, verification, categories, photos, and common mistakes. Or get it done for you for $10 one time on WhatsApp or Telegram.",
+  title: "Google Maps Setup Guide: Step by Step for Business",
+  description: "How to set up Google Maps for your business the right way: Google Business Profile creation, verification, categories, photos, and common mistakes. Or get it done.",
   keywords: [
     "google maps setup for business",
     "google business profile setup",
@@ -29,8 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guides/google-maps-setup-guide" },
   openGraph: {
     title: "Google Maps Setup for Your Business: Complete Guide",
-    description:
-      "Create and verify your Google Business Profile step by step, avoid the mistakes that get listings suspended, or order our $10 done for you setup on WhatsApp or Telegram.",
+    description: "Create and verify your Google Business Profile step by step, avoid the mistakes that get listings suspended, or order our $10 done for you setup on WhatsApp or.",
     type: "article",
     url: "/guides/google-maps-setup-guide",
   },

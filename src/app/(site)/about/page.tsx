@@ -6,7 +6,7 @@ import { envTelegramUsername, buildWhatsAppUrl, buildTelegramUrl } from "@/lib/c
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "About Us | BulkReviewer",
+  title: "About Us",
   description:
     "BulkReviewer is a team of 300+ professionals helping businesses grow through technical SEO, Google reviews, app testing, custom software, and digital marketing.",
   alternates: { canonical: "/about" },

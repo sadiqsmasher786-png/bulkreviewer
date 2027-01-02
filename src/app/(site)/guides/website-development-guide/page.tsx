@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Website Development & Web Infrastructure Guide | $650 Site, $850 Full Bundle",
-  description:
-    "A researched guide to website development pricing, what a $650 business website includes, and the full web infrastructure stack: domain and DNS, edge security, hosting, managed services, and CI/CD for a complete $850 launch bundle.",
+  title: "Website Development Guide | $650 Site, $850 Bundle",
+  description: "A researched guide to website development pricing, what a $650 business website includes, and the full web infrastructure stack: domain and DNS, edge security.",
   keywords: [
     "website development cost",
     "website development pricing",

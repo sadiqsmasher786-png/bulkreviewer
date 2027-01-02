@@ -4,7 +4,7 @@ import { ArrowRight, CalendarDays, Clock3, Newspaper } from "lucide-react";
 import { BLOG_CATEGORIES, SORTED_BLOG_POSTS, blogPostToIndexEntry } from "@/data/blog";
 
 export const metadata: Metadata = {
-  title: "Blog & News | BulkReviewer",
+  title: "Blog & News",
   description:
     "News, product updates, and practical articles from BulkReviewer: SEO tips, review growth strategies, app development insights, and service announcements.",
   keywords: ["bulkreviewer blog", "seo news", "digital marketing articles", "app development news"],

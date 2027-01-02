@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Facebook, Send, TrendingUp } from "lu
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Facebook Page Growth Guide 2026 | Likes, Followers & Organic Reach",
-  description:
-    "The complete researched Facebook page growth guide for 2026: algorithm signals, page setup, content strategy, groups, Facebook SEO, authentic followers and likes, pricing, and how to grow without fake engagement.",
+  title: "Facebook Page Growth Guide | Likes & Organic Reach",
+  description: "The complete researched Facebook page growth guide for 2026: algorithm signals, page setup, content strategy, groups, Facebook SEO, authentic followers and likes.",
   keywords: [
     "facebook page likes",
     "facebook followers",
@@ -181,8 +180,7 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Facebook Page Growth Guide 2026: Likes, Followers & Organic Reach",
-  description:
-    "A researched Facebook page growth guide covering the algorithm, page setup, content strategy, groups, Facebook SEO, authentic followers and likes, and honest pricing.",
+  description: "A researched Facebook page growth guide covering the algorithm, page setup, content strategy, groups, Facebook SEO, authentic followers and likes, and honest.",
   author: { "@type": "Organization", name: "BulkReviewer" },
   publisher: { "@type": "Organization", name: "BulkReviewer" },
 };

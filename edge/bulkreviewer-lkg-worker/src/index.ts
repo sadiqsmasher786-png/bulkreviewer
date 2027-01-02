@@ -35,6 +35,7 @@ interface Env {
   LKG_MIN_BYTES?: string;
   WARM_BATCH_SIZE?: string;
   EDGE_CACHE_MAX_AGE_S?: string;
+  EDGE_CACHE_VERSION?: string;
 }
 
 const COMPLETE_MARKER = "</html>";
@@ -225,6 +226,15 @@ function edgeCacheStore(): EdgeCache {
   return (caches as unknown as { default: EdgeCache }).default;
 }
 
+// Cache API keys on the request URL. Appending a version param gives us a
+// cheap global invalidation: bump EDGE_CACHE_VERSION after a deploy that
+// changes page HTML and every stored copy becomes unreachable immediately.
+function edgeCacheKey(request: Request, env: Env): Request {
+  const url = new URL(request.url);
+  url.searchParams.set("__bulkreviewer_edge_v", String(num(env, "EDGE_CACHE_VERSION", 1)));
+  return new Request(url.toString(), request);
+}
+
 async function edgeCachePut(env: Env, request: Request, response: Response): Promise<void> {
   if (response.headers.has("set-cookie")) return;
   if (/vary:\s*\*/i.test(response.headers.get("vary") || "")) return;
@@ -238,12 +248,12 @@ async function edgeCachePut(env: Env, request: Request, response: Response): Pro
 
   const body = await response.arrayBuffer();
   if (body.byteLength < 2000) return;
-  await edgeCacheStore().put(request, new Response(body, { status: 200, headers }));
+  await edgeCacheStore().put(edgeCacheKey(request, env), new Response(body, { status: 200, headers }));
 }
 
-async function edgeCacheMatch(request: Request): Promise<Response | null> {
+async function edgeCacheMatch(request: Request, env: Env): Promise<Response | null> {
   try {
-    const hit = await edgeCacheStore().match(request);
+    const hit = await edgeCacheStore().match(edgeCacheKey(request, env));
     if (!hit) return null;
     const headers = new Headers(hit.headers);
     headers.set("cache-control", BROWSER_CACHE_CONTROL);
@@ -342,7 +352,7 @@ const worker = {
     const timeoutMs = num(env, "ORIGIN_TIMEOUT_MS", 8000);
 
     if (edgeCacheable && !isWarm) {
-      const cached = await edgeCacheMatch(request);
+      const cached = await edgeCacheMatch(request, env);
       if (cached) return cached;
     }
 

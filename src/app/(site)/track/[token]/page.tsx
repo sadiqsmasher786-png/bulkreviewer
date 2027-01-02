@@ -6,7 +6,7 @@ import { formatMoney } from "@/lib/utils";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Track Your Order | BulkReviewer",
+  title: "Track Your Order",
   description: "Check the status of your BulkReviewer order.",
   robots: { index: false, follow: false },
 };

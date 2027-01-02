@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Website Redesign SEO Guide: Rebuild Without Losing Google Rankings",
-  description:
-    "A researched guide to redesigning a website without losing SEO rankings: redirect strategy, content migration, technical SEO checklist, timeline, pricing, and how to brief a developer correctly.",
+  title: "Website Redesign SEO Guide | Keep Your Rankings",
+  description: "A researched guide to redesigning a website without losing SEO rankings: redirect strategy, content migration, technical SEO checklist, timeline, pricing, and how.",
   keywords: [
     "website redesign seo",
     "rebuild website without losing rankings",

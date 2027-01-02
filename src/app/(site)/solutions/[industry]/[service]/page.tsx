@@ -30,14 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: [page.h1, "google review growth", "local seo", "customer reviews", "google business profile"],
     alternates: { canonical: page.path },
     openGraph: {
-      title: page.title,
+      title: `${page.title} | BulkReviewer`,
       description: page.description,
       url: page.path,
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
+      title: `${page.title} | BulkReviewer`,
       description: page.description,
     },
   };

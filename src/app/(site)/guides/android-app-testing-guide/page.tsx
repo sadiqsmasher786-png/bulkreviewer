@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Send, Smartphone, TestTube2, Trending
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Android App Testing Guide | QA, Release Checks & App Store Approval",
-  description:
-    "A practical researched guide to Android app testing: functional, compatibility, performance, and security testing, the pre release checklist, common store rejection reasons, pricing, and how professional QA protects your launch.",
+  title: "Android App Testing Guide | QA & Release Checks",
+  description: "A practical researched guide to Android app testing: functional, compatibility, performance, and security testing, the pre release checklist, common store.",
   keywords: [
     "android app testing",
     "app testing services",

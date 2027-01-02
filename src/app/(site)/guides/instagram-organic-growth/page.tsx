@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Instagram Organic Growth Guide: Real Followers, Reels & Search SEO",
-  description:
-    "A deeply researched, future proof Instagram growth playbook covering ranking signals, profile conversion, Reels retention, Instagram Search SEO, Stories funnels, analytics, avoiding fake followers, and transparent pricing.",
+  title: "Instagram Organic Growth Guide | Real Followers",
+  description: "A deeply researched, future proof Instagram growth playbook covering ranking signals, profile conversion, Reels retention, Instagram Search SEO, Stories funnels.",
   keywords: [
     "instagram organic growth guide",
     "how to grow instagram followers naturally",

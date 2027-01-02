@@ -36,7 +36,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "News",
     date: "2027-01-01",
     h1: "BulkReviewer Now Powered by a Team of 300+ Professionals",
-    title: "BulkReviewer Now Powered by a Team of 300+ Professionals | News",
+    title: "BulkReviewer Now Powered by 300+ Professionals",
     description:
       "Every BulkReviewer project is now backed by a 300+ person team of SEO specialists, developers, QA engineers, and marketers. Senior work at startup prices.",
     keywords: "bulkreviewer news, seo team, app development team, digital marketing agency",
@@ -176,7 +176,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Article",
     date: "2026-12-15",
     h1: "Buying Google Reviews vs Earning Them: What Actually Works",
-    title: "Buying vs Earning Google Reviews: What Works | BulkReviewer",
+    title: "Buying vs Earning Google Reviews: What Works",
     description:
       "A practical breakdown of buying Google reviews, earning them organically, and using a safe review growth system without risking your Google Business Profile.",
     keywords: "buy google reviews, google review growth, fake reviews risk, local seo reviews",
@@ -568,7 +568,7 @@ export const BLOG_POSTS: BlogPost[] = [
     h1: "New Year Update: Refreshed Pricing and Faster Delivery Across All Packages",
     title: "New Year Pricing Update 2027 | BulkReviewer",
     description:
-      "BulkReviewer refreshed package pricing and delivery timelines for 2027. Websites from $350, apps from $1,500, review growth systems from $300, all with faster turnaround.",
+      "BulkReviewer refreshed package pricing and delivery timelines for 2027. Websites from $350, apps from $1,500, review growth systems from $300, all with faster.",
     keywords: "bulkreviewer pricing, website packages 2027, new year update, service pricing",
     intro:
       "We have updated our 2027 packages: sharper pricing, faster delivery windows, and clearer scopes across websites, apps, reviews, and marketing.",
@@ -616,7 +616,7 @@ export const BLOG_POSTS: BlogPost[] = [
     h1: "Five New Guides on AI Search, WhatsApp Commerce, Video SEO, and Local Rankings",
     title: "5 New Trending Guides Published | BulkReviewer",
     description:
-      "We published five new in depth guides covering generative engine optimization, Google Business Profile ranking factors, WhatsApp catalogs, short form video SEO, and zero click search.",
+      "We published five new in depth guides covering generative engine optimization, Google Business Profile ranking factors, WhatsApp catalogs, short form video SEO.",
     keywords: "bulkreviewer guides, new seo guides, ai search guide, local seo guide",
     intro:
       "Our guides library just got five new additions covering the topics businesses are searching most in 2027. All free, all practical, all written by people who do the work.",
@@ -712,7 +712,7 @@ export const BLOG_POSTS: BlogPost[] = [
     h1: "AI Automation Line Expands: Chatbots, Workflow Automation, and Custom Integrations",
     title: "AI Automation Services Expanded | BulkReviewer",
     description:
-      "BulkReviewer expanded its AI services: website chatbots from $400, WhatsApp AI assistants from $800, workflow automation sprints from $600, and custom AI integrations.",
+      "BulkReviewer expanded its AI services: website chatbots from $400, WhatsApp AI assistants from $800, workflow automation sprints from $600, and custom AI.",
     keywords: "ai automation services, ai chatbot services, business automation, whatsapp ai assistant",
     intro:
       "Our AI services line grew again this month. We now cover the full path from a simple website chatbot to fully custom AI agents wired into your existing tools.",

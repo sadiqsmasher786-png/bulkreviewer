@@ -4,7 +4,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TelegramButton } from "@/components/TelegramButton";
 
 export const metadata: Metadata = {
-  title: "Contact Us | BulkReviewer",
+  title: "Contact Us",
   description:
     "Get in touch with BulkReviewer for Google review growth systems, technical SEO, app testing, and custom software quotes. We typically respond within minutes on WhatsApp and Telegram.",
   alternates: { canonical: "/contact" },

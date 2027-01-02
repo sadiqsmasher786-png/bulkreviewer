@@ -15,9 +15,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TelegramButton } from "@/components/TelegramButton";
 
 export const metadata: Metadata = {
-  title: "Is Buying Google Reviews Safe? What Works Instead | BulkReviewer",
-  description:
-    "Thinking about buying Google reviews? Learn why fake reviews get removed, how Google warning badges work, and the safer review growth system that brings in real customer reviews.",
+  title: "Is Buying Google Reviews Safe? What Works Instead",
+  description: "Thinking about buying Google reviews? Learn why fake reviews get removed, how Google warning badges work, and the safer review growth system that brings in real.",
   keywords: [
     "buy google reviews",
     "is it safe to buy google reviews",

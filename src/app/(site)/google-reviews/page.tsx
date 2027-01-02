@@ -115,7 +115,7 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: "Thinking About Buying Google Reviews? Safe Review Growth Systems | BulkReviewer",
+  title: "Thinking About Buying Google Reviews? Safe Review Growth Systems",
   description:
     "Before you buy Google reviews and risk a profile warning, see how BulkReviewer helps local businesses earn real customer reviews with Google Business Profile optimization, QR kits, and WhatsApp review flows.",
   keywords: [

@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "How Much Does Android App Development Cost? Full 2026 Price Breakdown",
-  description:
-    "A researched guide to Android app development costs: what drives pricing, realistic price ranges, our $1,500 app package and $8,000 custom builds, timelines, hidden costs, and how to budget correctly.",
+  title: "Android App Development Cost: 2026 Price Guide",
+  description: "A researched guide to Android app development costs: what drives pricing, realistic price ranges, our $1,500 app package and $8,000 custom builds, timelines.",
   keywords: [
     "android app development cost",
     "how much does an app cost",

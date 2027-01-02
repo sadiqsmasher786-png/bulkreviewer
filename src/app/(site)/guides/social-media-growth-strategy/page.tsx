@@ -15,9 +15,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Social Media Growth Strategy: Instagram + Facebook for Small Business",
-  description:
-    "A researched guide to growing Instagram and Facebook together: platform differences, content repurposing, posting systems, authentic follower growth, realistic timelines, and honest pricing for done for you growth.",
+  title: "Social Media Growth Strategy | Instagram + Facebook",
+  description: "A researched guide to growing Instagram and Facebook together: platform differences, content repurposing, posting systems, authentic follower growth, realistic.",
   keywords: [
     "social media growth strategy",
     "instagram and facebook marketing",

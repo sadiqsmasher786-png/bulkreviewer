@@ -15,9 +15,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "SEO Content Writing Guide: How to Write Content That Ranks on Google",
-  description:
-    "A researched guide to SEO content writing: search intent, E-E-A-T, structure, keyword placement, content briefs, refreshing old posts, and our content SEO packages with honest pricing.",
+  title: "SEO Content Writing Guide | Rank on Google",
+  description: "A researched guide to SEO content writing: search intent, E-E-A-T, structure, keyword placement, content briefs, refreshing old posts, and our content SEO.",
   keywords: [
     "seo content writing",
     "how to write seo content",

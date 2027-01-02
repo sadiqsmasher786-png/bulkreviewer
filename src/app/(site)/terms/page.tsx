@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | BulkReviewer",
+  title: "Terms of Service",
   description: "The terms that govern purchases and services provided by BulkReviewer.",
   alternates: { canonical: "/terms" },
   robots: { index: false, follow: true },

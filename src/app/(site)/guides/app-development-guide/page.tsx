@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Lightbulb, Star, TrendingUp } from "l
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "App Development Guide | Costs, Types, Process and What to Expect",
-  description:
-    "A practical guide to app development: web apps vs mobile apps vs custom software, what drives cost, how the build process works, and how to pick a developer you can trust.",
+  title: "App Development Guide | Costs, Types & Process",
+  description: "A practical guide to app development: web apps vs mobile apps vs custom software, what drives cost, how the build process works, and how to pick a developer you.",
   keywords: [
     "app development guide",
     "how much does app development cost",

@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Complete SEO Guide: How to Rank First on Google | Technical, Content & Authority",
-  description:
-    "A deeply researched, future proof SEO guide covering Google ranking systems, technical audits, Core Web Vitals, search intent, EEAT content, digital PR, local SEO, ecommerce architecture, AI search visibility, and transparent pricing.",
+  title: "Complete SEO Guide: Rank First on Google",
+  description: "A deeply researched, future proof SEO guide covering Google ranking systems, technical audits, Core Web Vitals, search intent, EEAT content, digital PR, local.",
   keywords: [
     "complete seo guide",
     "how to rank first on google",
@@ -345,8 +344,7 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Complete SEO Guide: How to Rank First on Google",
-  description:
-    "A deeply researched, future proof SEO guide covering Google ranking systems, technical SEO, Core Web Vitals, search intent, EEAT content, digital PR, local SEO, ecommerce architecture, AI search visibility, and transparent pricing.",
+  description: "A deeply researched, future proof SEO guide covering Google ranking systems, technical SEO, Core Web Vitals, search intent, EEAT content, digital PR, local SEO.",
   datePublished: "2026-12-30",
   dateModified: "2026-12-30",
   author: { "@type": "Organization", name: "BulkReviewer" },

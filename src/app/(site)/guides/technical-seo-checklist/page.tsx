@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, Clock3, Search, TrendingUp } from "lucide-rea
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Technical SEO Checklist for Websites | Crawlability, Speed & Schema",
-  description:
-    "A practical technical SEO checklist for websites: crawlability, indexation, canonicals, sitemap, robots.txt, Core Web Vitals, mobile usability, structured data, and measurement.",
+  title: "Technical SEO Checklist | Crawlability, Speed & Schema",
+  description: "A practical technical SEO checklist for websites: crawlability, indexation, canonicals, sitemap, robots.txt, Core Web Vitals, mobile usability, structured data.",
   keywords: [
     "technical seo checklist",
     "website seo audit",
@@ -109,8 +108,7 @@ const jsonLd = {
     {
       "@type": "Article",
       headline: "Technical SEO Checklist for Websites",
-      description:
-        "A practical technical SEO checklist covering crawlability, indexation, canonicals, sitemap, robots.txt, Core Web Vitals, mobile usability, structured data, and measurement.",
+      description: "A practical technical SEO checklist covering crawlability, indexation, canonicals, sitemap, robots.txt, Core Web Vitals, mobile usability, structured data, and.",
       author: { "@type": "Organization", name: "BulkReviewer" },
       publisher: { "@type": "Organization", name: "BulkReviewer" },
     },

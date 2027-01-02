@@ -14,9 +14,8 @@ import {
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Facebook Page Likes vs Followers: What Is the Difference & How to Grow Both",
-  description:
-    "A researched guide to Facebook page likes vs followers, what each metric means in 2026, how the algorithm uses them, safe ways to grow both, authentic like packages, and honest pricing.",
+  title: "Facebook Likes vs Followers: What Is the Difference?",
+  description: "A researched guide to Facebook page likes vs followers, what each metric means in 2026, how the algorithm uses them, safe ways to grow both, authentic like.",
   keywords: [
     "facebook page likes vs followers",
     "facebook page followers",
