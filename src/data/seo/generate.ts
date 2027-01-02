@@ -56,7 +56,7 @@ function fitTitle(text: string, fallback: string): string {
     const lastSpace = cut.lastIndexOf(" ");
     return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut)
       .replace(/[,:;&|]+$/, "")
-      .replace(/\s+(and|the|for|with|a|an|to|of|in|on|your)$/i, "")
+      .replace(/(\s+(and|the|for|with|a|an|to|of|in|on|your))+$/i, "")
       .trim();
   };
   const primary = clean(text);
